@@ -1,0 +1,5 @@
+# Métricas
+
+Ventas = total final de pedidos completados en período de finalización, por moneda. Recaudo = pagos registrados netos de correcciones en su período. Ticket = ventas / completados. Origen IA y captura sin intervención humana separados; aceptación operativa no invalida captura. Conversión conversacional = sesiones elegibles con pedido / sesiones elegibles; sesión termina por cierre o 60 min de inactividad configurable. Atribuir pedido a sesión de confirmación; carrito a cohorte de creación. Excluir Playground de métricas productivas.
+
+Duraciones por transiciones efectivamente realizadas; no imputar cero a pendientes. Productos mult categorÍa no aditivos; combos no duplican importe de componentes. Agregar numeradores y denominadores, no promedios de promedios. Días según zona horaria de reporte explícita. Costes internos solo plataforma; separar estimados/reportados sin doble conteo. MRR, churn, reconocimiento de ingresos SaaS y elegibilidad exacta de sesiones pendientes. Facts locales y agregaciones diarias; reconciliación por API pública. Objetivo de frescura 60s propuesto, no medido.
