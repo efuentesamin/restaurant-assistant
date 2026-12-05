@@ -1,0 +1,25 @@
+{
+    "printWidth": 100,
+    "tabWidth": 4,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": true,
+    "trailingComma": "all",
+    "endOfLine": "lf",
+    "sortPackageJson": true,
+    "ignorePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/coverage/**",
+        "**/.nx/**",
+        "**/.git/**",
+        "**/.cache/**",
+        "**/.vite/**",
+        "**/tmp/**",
+        "**/test-results/**",
+        "**/playwright-report/**",
+        "**/*.tsbuildinfo",
+        "**/bun.lock"
+    ]
+}

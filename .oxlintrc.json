@@ -1,0 +1,35 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["typescript", "unicorn", "oxc"],
+    "categories": {
+        "correctness": "error",
+        "suspicious": "warn",
+        "perf": "warn"
+    },
+    "rules": {
+        "@nx/enforce-module-boundaries": [
+            "error",
+            {
+                "allow": [],
+                "depConstraints": []
+            }
+        ],
+        "@nx/directive-checks": "error"
+    },
+    "jsPlugins": ["@nx/oxlint/boundaries-plugin"],
+    "env": {
+        "builtin": true
+    },
+    "ignorePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/coverage/**",
+        "**/.nx/**",
+        "**/.cache/**",
+        "**/.vite/**",
+        "**/tmp/**",
+        "**/test-results/**",
+        "**/playwright-report/**"
+    ]
+}
