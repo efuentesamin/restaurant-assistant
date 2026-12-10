@@ -1,0 +1,21 @@
+{
+    "name": "@project/core-api-e2e",
+    "version": "0.0.1",
+    "private": true,
+    "dependencies": {
+        "axios": "^1.6.0"
+    },
+    "nx": {
+        "implicitDependencies": [
+            "@project/core-api"
+        ],
+        "targets": {
+            "e2e": {
+                "dependsOn": [
+                    "@project/core-api:build",
+                    "@project/core-api:serve"
+                ]
+            }
+        }
+    }
+}

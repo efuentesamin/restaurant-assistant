@@ -1,0 +1,111 @@
+{
+    "name": "@project/core-api",
+    "version": "0.0.1",
+    "private": true,
+    "scripts": {
+        "serve": "bun --watch src/main.ts",
+        "start": "bun src/main.ts"
+    },
+    "dependencies": {
+        "express": "^5.1.0"
+    },
+    "nx": {
+        "targets": {
+            "serve": {
+                "cache": false,
+                "continuous": true,
+                "dependsOn": [
+                    "^build"
+                ],
+                "readyWhen": {
+                    "signal": true
+                }
+            },
+            "start": {
+                "cache": false,
+                "continuous": true,
+                "dependsOn": [
+                    "build"
+                ]
+            },
+            "build": {
+                "executor": "@nx/esbuild:esbuild",
+                "outputs": [
+                    "{options.outputPath}"
+                ],
+                "defaultConfiguration": "production",
+                "options": {
+                    "platform": "node",
+                    "outputPath": "apps/core-api/dist",
+                    "format": [
+                        "cjs"
+                    ],
+                    "bundle": false,
+                    "main": "apps/core-api/src/main.ts",
+                    "tsConfig": "apps/core-api/tsconfig.app.json",
+                    "assets": [
+                        "apps/core-api/src/assets"
+                    ],
+                    "esbuildOptions": {
+                        "sourcemap": true,
+                        "outExtension": {
+                            ".js": ".js"
+                        }
+                    }
+                },
+                "configurations": {
+                    "development": {},
+                    "production": {
+                        "esbuildOptions": {
+                            "sourcemap": false,
+                            "outExtension": {
+                                ".js": ".js"
+                            }
+                        }
+                    }
+                }
+            },
+            "prune-lockfile": {
+                "dependsOn": [
+                    "build"
+                ],
+                "cache": true,
+                "executor": "@nx/js:prune-lockfile",
+                "inputs": [
+                    "default",
+                    "^default",
+                    "{workspaceRoot}/package.json"
+                ],
+                "outputs": [
+                    "{workspaceRoot}/apps/core-api/dist/package.json",
+                    "{workspaceRoot}/apps/core-api/dist/bun.lock",
+                    "{workspaceRoot}/apps/core-api/dist/patches",
+                    "{workspaceRoot}/apps/core-api/dist/local_path_modules"
+                ],
+                "options": {
+                    "buildTarget": "build"
+                }
+            },
+            "copy-workspace-modules": {
+                "dependsOn": [
+                    "build"
+                ],
+                "cache": true,
+                "outputs": [
+                    "{workspaceRoot}/apps/core-api/dist/workspace_modules"
+                ],
+                "executor": "@nx/js:copy-workspace-modules",
+                "options": {
+                    "buildTarget": "build"
+                }
+            },
+            "prune": {
+                "dependsOn": [
+                    "prune-lockfile",
+                    "copy-workspace-modules"
+                ],
+                "executor": "nx:noop"
+            }
+        }
+    }
+}

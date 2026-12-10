@@ -30,6 +30,7 @@
                 "targetName": "lint"
             }
         },
+        "@nx/js/tsx",
         {
             "plugin": "@nx/vitest",
             "options": {
@@ -37,11 +38,21 @@
                 "ciTargetName": "test-ci",
                 "testMode": "watch"
             },
-            "exclude": ["apps/core-api-e2e/**/*"]
+            "exclude": ["apps/core-api-e2e/**/*", "apps/worker-e2e/**/*"]
         },
         {
             "plugin": "@nx/vitest",
             "include": ["apps/core-api-e2e/**/*"],
+            "options": {
+                "testTargetName": "e2e",
+                "ciTargetName": "e2e-ci",
+                "testMode": "run"
+            },
+            "exclude": ["apps/worker-e2e/**/*"]
+        },
+        {
+            "plugin": "@nx/vitest",
+            "include": ["apps/worker-e2e/**/*"],
             "options": {
                 "testTargetName": "e2e",
                 "ciTargetName": "e2e-ci",
@@ -57,10 +68,36 @@
         "e2e-ci--**/**": [
             {
                 "filter": {
-                    "projects": ["@restaurant-assistant/core-api-e2e"]
+                    "projects": ["@project/core-api-e2e"]
                 },
-                "dependsOn": ["@restaurant-assistant/core-api:build", "@restaurant-assistant/core-api:serve"]
+                "dependsOn": ["@project/core-api:build", "@project/core-api:serve"]
+            },
+            {
+                "filter": {
+                    "projects": ["@project/worker-e2e"]
+                },
+                "dependsOn": ["@project/worker:build", "@project/worker:serve"]
             }
-        ]
+        ],
+        "@nx/esbuild:esbuild": {
+            "cache": true,
+            "dependsOn": ["^build"],
+            "inputs": [
+                "production",
+                "^production",
+                {
+                    "json": "{workspaceRoot}/tsconfig.json",
+                    "fields": ["extends", "files", "include"]
+                },
+                {
+                    "dependentTasksOutputFiles": "**/*",
+                    "transitive": true
+                },
+                {
+                    "json": "{workspaceRoot}/package.json",
+                    "fields": ["trustedDependencies", "patchedDependencies"]
+                }
+            ]
+        }
     }
 }

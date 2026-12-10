@@ -1,0 +1,18 @@
+{
+    "name": "@project/worker-e2e",
+    "version": "0.0.1",
+    "private": true,
+    "nx": {
+        "implicitDependencies": [
+            "@project/worker"
+        ],
+        "targets": {
+            "e2e": {
+                "dependsOn": [
+                    "@project/worker:build",
+                    "@project/worker:serve"
+                ]
+            }
+        }
+    }
+}
