@@ -1,3 +1,124 @@
+# Restaurant Platform
+
+Multi-tenant SaaS for restaurant ordering and WhatsApp conversational agents.
+
+## Stack
+
+- Nx, Bun workspaces, TypeScript (strict, ESM, project references).
+- Backend: Bun runtime, Express 5, Zod, Pino, Socket.IO, Better Auth.
+- Frontend: React 19, Vite, TanStack Router/Query, Tailwind CSS, shadcn/ui.
+- Data: PostgreSQL 18, pg, Drizzle ORM/Kit, Redis, BullMQ, S3-compatible storage.
+- AI and channels: LangGraph.js, PostgreSQL checkpointer, Meta WhatsApp Cloud API.
+- Tooling: Oxlint, Oxfmt, tsc, Vitest, Supertest, Testing Library, Playwright, Testcontainers.
+- Bun executes backend TypeScript directly; Vite bundles frontends. Node.js 24 is the tooling/fallback runtime.
+- Use [STACK](docs/architecture/STACK.md) for stack details. Do not substitute technologies without approval.
+
+## Commands
+
+Inspect package.json, Nx targets and tool configs before running commands; the scaffold may evolve.
+
+- Install: `bun install` (CI: `bun install --frozen-lockfile`).
+- Inspect projects: `bun nx show projects`; targets: `bun nx show project <project>`.
+- Dev: `bun nx run <project>:dev` (or the configured serve target).
+- Build: `bun nx run-many -t build`.
+- Test: `bun nx run-many -t test`.
+- Typecheck: `bun nx run-many -t typecheck`.
+- Lint: `bun nx run-many -t lint`.
+- Lint fix: `bun oxlint --fix`.
+- Format: `bun oxfmt`.
+- Format check: `bun oxfmt --check`.
+- Focused test: `bun nx run <project>:test`; use the target's supported file filter.
+- Affected checks: `bun nx affected -t lint typecheck test build` with the appropriate base/head.
+- Use Vitest, not `bun test`. Report missing targets; do not silently replace tooling.
+
+## Code Style
+
+- Follow Oxlint/Oxfmt and existing conventions. Prefer const; use let only for reassignment.
+- Prefer named exports; allow default exports required by framework/tooling conventions.
+- React components are functional with hooks. Domain aggregates may use classes.
+- Avoid `any`, unsafe casts and non-null assertions that bypass invariants.
+- Validate untrusted HTTP, webhook, configuration and agent tool inputs with Zod.
+- Use explicit constructor injection and composition roots; no service locator or DI container.
+- Keep domain terminology consistent with the documented [ubiquitous language](docs/domain/UBIQUITOUS-LANGUAGE.md).
+
+## Error Handling
+
+- Use typed domain/application errors; translate them at transport boundaries.
+- Let errors propagate to centralized Express error middleware or worker failure handling.
+- Catch only to recover, translate, compensate or clean up; never swallow failures.
+- Log structured errors with correlation IDs; redact secrets and unnecessary PII.
+
+## Architecture
+
+- Modular monolith, DDD and logical CQRS; no event sourcing or premature microservices.
+- `apps/`: core-api, worker, restaurant-portal, admin-portal and their e2e projects.
+- `libs/`: domain-first packages, created incrementally; shared infrastructure only when needed.
+- Domain depends on no framework, ORM, transport or other context's internals.
+- Application orchestrates domain through ports; infrastructure implements ports.
+- Apps compose modules; controllers, jobs, UI and AI tools contain no business invariants.
+- Cross-context access uses public contracts and consumer-owned ports/adapters.
+- Never import another context's internal repositories, entities or use cases.
+- Payment/Fulfillment belong to Orders; Usage belongs to Billing.
+- Enforce Nx module boundaries; never disable checks to make an import work.
+
+## Persistence & Messaging
+
+- One PostgreSQL database, schema per bounded context; no cross-context FK, JOIN or transaction.
+- Use app-generated UUIDv7, bigint minor units for money, numeric for technical costs, timestamptz.
+- Use explicit Unit of Work, AsyncLocalStorage, identity map and deferred writes.
+- Nested local commands reuse the transaction; failure marks it rollback-only even if caught.
+- Optimistic locking and READ COMMITTED by default; stronger locks/isolation only where justified.
+- Derive trusted tenant scope; enforce authorization, repository scoping and fail-closed RLS.
+- Aggregates record domain events; drain local handlers FIFO before commit.
+- Persist integration events atomically in outbox; publish only after commit.
+- Use durable fan-out, transactional inbox and semantic idempotency; no exactly-once assumption.
+- No external HTTP, LLM or Redis calls inside business transactions.
+- Use Drizzle Kit migrations and explicit SQL where needed; never push schema changes to production.
+
+## Testing
+
+In integration tests, prefer faker doubles when possible over moking methods.
+
+## Documentation
+
+Read only the documents relevant to the task, not the entire docs tree.
+
+| Task                        | Required reference                                                                                                            |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Business behavior           | `docs/domain/contexts/<context>.md`, relevant `docs/product/PRD.md` sections                                                  |
+| Module boundaries/contracts | `docs/architecture/CONTEXT-MAP.md`, `docs/domain/MODULE-CONTRACTS.md`                                                         |
+| Persistence                 | `docs/persistence/DATABASE-CONVENTIONS.md`, `docs/persistence/contexts/<context>.md`, relevant `V32-REVIEW.md` in persistence |
+| Transactions                | `docs/architecture/PERSISTENCE-ARCHITECTURE.md`                                                                               |
+| Events/jobs                 | `docs/integration/MESSAGING-INFRASTRUCTURE.md`, relevant `docs/domain/INTEGRATION-EVENTS.md` sections                         |
+| Shared foundations          | `docs/architecture/ENGINEERING-GUIDELINES.md`, `docs/persistence/INFRASTRUCTURE.md`                                           |
+
+Use `docs/README.md` to locate additional references and relevant ADRs.
+Approved decisions override older proposals. Physical design examples are not validated DDL.
+If references conflict or a material decision is missing, report it and ask before proceeding.
+
+## Boundaries
+
+- Implement only the requested vertical slice; do not scaffold unrelated modules or empty layers.
+- POCs live outside this repository; do not add experimental projects or copy POC code blindly.
+- Do not change dependencies, toolchain, public contracts, security or business rules without approval.
+- No NestJS, n8n, Supabase, private WhatsApp APIs or direct LLM database access.
+- Do not configure external services, production infrastructure or credentials.
+- Never commit secrets, edit generated artifacts manually or weaken tests/security to pass checks.
+- Preserve unrelated user changes; no destructive commands or broad refactors without approval.
+
+## Definition of Done
+
+- Add focused tests for changed behavior, invariants and relevant failure/isolation cases.
+- Run affected lint, typecheck, tests and build where targets exist; verify architecture boundaries.
+- Report changed files, validation results, blockers and unexecuted checks. Never claim unrun tests passed.
+- Update affected contracts/docs when behavior changes; do not rewrite unrelated documentation.
+
+## Git
+
+- Do not push or merge unless requested.
+- Preserve the working tree; never reset or revert unrelated changes.
+- When requested, use Conventional Commits: feat:, fix:, refactor:, test:, docs:, chore:.
+
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
 
