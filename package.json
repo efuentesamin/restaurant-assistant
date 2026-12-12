@@ -15,7 +15,9 @@
         "format:check": "oxfmt --check",
         "typecheck": "nx run-many -t typecheck",
         "test": "nx run-many -t test",
-        "build": "nx run-many -t build"
+        "build": "nx run-many -t build",
+        "architecture:check": "node tools/architecture/check.mjs",
+        "architecture:test": "node --test tools/architecture/check.test.mjs"
     },
     "dependencies": {
         "react": "^19.0.0",

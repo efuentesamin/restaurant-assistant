@@ -36,6 +36,13 @@ Inspect package.json, Nx targets and tool configs before running commands; the s
 For implementation and review tasks, consult
 `.agents/SKILLS.md` and load only matching `SKILL.md` files.
 
+For development tasks, follow `.agents/WORKFLOWS.md`
+and load only the selected workflow and skills.
+
+Follow `.agents/GUARDRAILS.md`; run architecture checks
+and relevant configured tests. Never weaken guardrails
+to pass a task.
+
 ## Code Style
 
 - Follow Oxlint/Oxfmt and existing conventions. Prefer const; use let only for reassignment.
