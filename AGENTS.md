@@ -31,6 +31,11 @@ Inspect package.json, Nx targets and tool configs before running commands; the s
 - Affected checks: `bun nx affected -t lint typecheck test build` with the appropriate base/head.
 - Use Vitest, not `bun test`. Report missing targets; do not silently replace tooling.
 
+## Implementation Plan
+
+For implementation and review tasks, consult
+`.agents/SKILLS.md` and load only matching `SKILL.md` files.
+
 ## Code Style
 
 - Follow Oxlint/Oxfmt and existing conventions. Prefer const; use let only for reassignment.
@@ -118,6 +123,7 @@ If references conflict or a material decision is missing, report it and ask befo
 - Do not push or merge unless requested.
 - Preserve the working tree; never reset or revert unrelated changes.
 - When requested, use Conventional Commits: feat:, fix:, refactor:, test:, docs:, chore:.
+- In this repo, new feature and low priority bug fixes branches should be created from dev. Hot fixes branches can be created from main.
 
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
