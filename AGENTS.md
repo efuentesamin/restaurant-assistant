@@ -11,37 +11,23 @@ Multi-tenant SaaS for restaurant ordering and WhatsApp conversational agents.
 - AI and channels: LangGraph.js, PostgreSQL checkpointer, Meta WhatsApp Cloud API.
 - Tooling: Oxlint, Oxfmt, tsc, Vitest, Supertest, Testing Library, Playwright, Testcontainers.
 - Bun executes backend TypeScript directly; Vite bundles frontends. Node.js 24 is the tooling/fallback runtime.
-- Use [STACK](docs/architecture/STACK.md) for stack details. Do not substitute technologies without approval.
+- Use `docs/STACK.md` for stack details. Do not substitute technologies without approval.
 
 ## Commands
 
 Inspect package.json, Nx targets and tool configs before running commands; the scaffold may evolve.
 
 - Install: `bun install` (CI: `bun install --frozen-lockfile`).
-- Inspect projects: `bun nx show projects`; targets: `bun nx show project <project>`.
-- Dev: `bun nx run <project>:dev` (or the configured serve target).
-- Build: `bun nx run-many -t build`.
-- Test: `bun nx run-many -t test`.
-- Typecheck: `bun nx run-many -t typecheck`.
-- Lint: `bun nx run-many -t lint`.
-- Lint fix: `bun oxlint --fix`.
-- Format: `bun oxfmt`.
-- Format check: `bun oxfmt --check`.
-- Focused test: `bun nx run <project>:test`; use the target's supported file filter.
-- Affected checks: `bun nx affected -t lint typecheck test build` with the appropriate base/head.
+- Inspect projects: `bunx nx show projects`; targets: `bunx nx show project <project>`.
+- Dev: `bunx nx run <project>:dev` (or the configured serve target).
+- Build: `bunx nx run-many -t build`.
+- Test: `bunx nx run-many -t test`.
+- Typecheck: `bunx nx run-many -t typecheck`.
+- Lint: `bunx nx run-many -t lint`.
+- Format check: `bunx oxfmt --check`.
+- Focused test: `bunx nx run <project>:test`; use the target's supported file filter.
+- Affected checks: `bunx nx affected -t lint typecheck test build` with the appropriate base/head.
 - Use Vitest, not `bun test`. Report missing targets; do not silently replace tooling.
-
-## Implementation Plan
-
-For implementation and review tasks, consult
-`.agents/SKILLS.md` and load only matching `SKILL.md` files.
-
-For development tasks, follow `.agents/WORKFLOWS.md`
-and load only the selected workflow and skills.
-
-Follow `.agents/GUARDRAILS.md`; run architecture checks
-and relevant configured tests. Never weaken guardrails
-to pass a task.
 
 ## Code Style
 
@@ -51,7 +37,7 @@ to pass a task.
 - Avoid `any`, unsafe casts and non-null assertions that bypass invariants.
 - Validate untrusted HTTP, webhook, configuration and agent tool inputs with Zod.
 - Use explicit constructor injection and composition roots; no service locator or DI container.
-- Keep domain terminology consistent with the documented [ubiquitous language](docs/domain/UBIQUITOUS-LANGUAGE.md).
+- Keep domain terminology consistent with the documented ubiquitous language.
 
 ## Error Handling
 
@@ -94,6 +80,10 @@ In integration tests, prefer faker doubles when possible over moking methods.
 ## Documentation
 
 Read only the documents relevant to the task, not the entire docs tree.
+
+- Route tasks through `.agents/WORKFLOWS.md`; load matching skills via `.agents/SKILLS.md`.
+- Follow `.agents/GUARDRAILS.md`; never weaken checks to pass a task.
+- For agent setup and smoke checks, see `.agents/AGENT-INTEGRATION.md`.
 
 | Task                        | Required reference                                                                                                            |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |

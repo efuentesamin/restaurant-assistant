@@ -3,7 +3,7 @@
 28 noviembre 2026. Baseline conceptual consolidada; no implementación ni pruebas.
 
 - [PRD](product/PRD.md) · [MVP](product/MVP-SCOPE.md) · [Decisiones iniciales](product/PRODUCT-DECISIONS.md)
-- [STACK](architecture/STACK.md) · [SAD](architecture/SAD.md) · [Context Map](architecture/CONTEXT-MAP.md) · [Revisión transversal](architecture/CROSS-CONTEXT-REVIEW.md) · [ADRs](architecture/adr/README.md)
+- [STACK](STACK.md) · [SAD](architecture/SAD.md) · [Context Map](architecture/CONTEXT-MAP.md) · [Revisión transversal](architecture/CROSS-CONTEXT-REVIEW.md) · [ADRs](architecture/adr/README.md)
 - [Modelo de dominio y 12 contextos](domain/DOMAIN-MODEL.md) · [Reglas aprobadas](domain/BUSINESS-RULES.md) · [Lenguaje ubicuo](domain/UBIQUITOUS-LANGUAGE.md)
 - [Commands](domain/COMMANDS.md) · [Queries](domain/QUERIES.md) · [Domain Events](domain/DOMAIN-EVENTS.md) · [Integration Events](domain/INTEGRATION-EVENTS.md) · [Contratos candidatos](domain/MODULE-CONTRACTS.md)
 - [Estados](domain/STATE-MACHINES.md) · [Métricas](domain/METRIC-DEFINITIONS.md) · [Trazabilidad](domain/TRACEABILITY.md)
