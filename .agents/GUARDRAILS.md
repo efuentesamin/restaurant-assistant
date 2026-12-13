@@ -42,3 +42,6 @@ The checker is a first-pass AST guardrail, not a security boundary. It does not 
 ## Completion
 
 Report exact commands, exit codes, affected projects, skipped/blocked checks and remaining review findings. An implemented task cannot become COMPLETED until required checks pass on the integrated target under the integration workflow.
+
+## Frontend-specific gates
+For relevant UI changes follow [FRONTEND-GUARDRAILS.md](FRONTEND-GUARDRAILS.md). Backend-only work has no visual gate.

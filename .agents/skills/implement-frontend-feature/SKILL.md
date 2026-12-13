@@ -15,9 +15,12 @@ description: Implement React portal features with TanStack Router and Query. Use
 - `docs/domain/MODULE-CONTRACTS.md` (relevant sections only).
 - If a required source is absent or conflicts with an approved decision, report the gap; stop only the affected work.
 
+- Read `.agents/FRONTEND-GUARDRAILS.md` and the approved screen reference or reusable pattern.
+- For missing design, follow `.agents/workflows/UI-DESIGN.md`; block only the affected UI task.
+
 ## Procedure
 
-1. Inspect existing routes and UI conventions.
+1. Inspect existing routes, approved design references and reusable components.
 2. Use typed API client and serializable DTOs.
 3. Implement loading/error/empty/success states.
 4. Scope query keys by tenant and resource.
@@ -40,6 +43,7 @@ Read `examples/pattern.md` only if a concrete pattern is needed.
 ## Completion criteria
 
 - Test loading, failure, success and tenant switch.
+- Apply review-ui; capture screenshots and check keyboard and responsive behavior where relevant.
 - Run relevant configured checks; report failures and unexecuted checks.
 - Record minor implementation choices; request approval for material changes.
 - Do not mark a task complete until its acceptance criteria and integration requirements are satisfied.

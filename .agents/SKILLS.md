@@ -33,3 +33,9 @@ Before editing: identify task, inspect integrated prerequisites, check scope and
 - [review-implementation](skills/review-implementation/SKILL.md): Review feature correctness, security, tests and acceptance criteria.
 - [refactor-implementation](skills/refactor-implementation/SKILL.md): Refactor existing code without changing approved behavior.
 - [update-documentation](skills/update-documentation/SKILL.md): Update affected docs and record implementation decisions.
+
+- [design-screen](skills/design-screen/SKILL.md): Design a portal screen or wireframe from approved product behavior.
+- [extend-design-system](skills/extend-design-system/SKILL.md): Extend shared visual tokens, components and interaction patterns incrementally.
+- [review-ui](skills/review-ui/SKILL.md): Review portal UI against approved references, accessibility and behavior.
+
+For UI design use design-screen or extend-design-system; for visual review use review-ui. Additional personal skills are permitted.
