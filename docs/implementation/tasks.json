@@ -12,7 +12,18 @@
                 "tsconfig.base.json",
                 "tools",
                 ".oxlintrc.json",
-                ".oxfmtrc.json"
+                ".oxfmtrc.json",
+                ".agents",
+                ".claude/settings.json",
+                ".codex/config.toml",
+                ".github",
+                ".opencode/skills/monitor-ci/scripts/ci-poll-decide.mjs",
+                ".opencode/skills/monitor-ci/scripts/ci-state-update.mjs",
+                ".oxfmtrc.json",
+                ".oxlintrc.json",
+                "opencode.json",
+                "skills-lock.json",
+                "tools/architecture"
             ],
             "priority": 1,
             "spec": "tasks/F01/F01-T01.md"
