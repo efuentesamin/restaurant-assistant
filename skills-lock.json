@@ -1,19 +1,19 @@
 {
-  "skills": {
-    "nodejs-backend-patterns": {
-      "commit": "5f9deaac0f4162d47171d2ba67981ef7ddac9252",
-      "computedHash": "e478380e9c9d245d0c4caf6574d00934aca71fc62101e571262cdd26f958f4f1",
-      "skillPath": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
-      "source": "wshobson/agents",
-      "sourceType": "github"
+    "skills": {
+        "nodejs-backend-patterns": {
+            "commit": "5f9deaac0f4162d47171d2ba67981ef7ddac9252",
+            "computedHash": "e478380e9c9d245d0c4caf6574d00934aca71fc62101e571262cdd26f958f4f1",
+            "skillPath": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
+            "source": "wshobson/agents",
+            "sourceType": "github"
+        },
+        "vercel-react-best-practices": {
+            "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+            "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+            "skillPath": "skills/react-best-practices/SKILL.md",
+            "source": "vercel-labs/agent-skills",
+            "sourceType": "github"
+        }
     },
-    "vercel-react-best-practices": {
-      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
-      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
-      "skillPath": "skills/react-best-practices/SKILL.md",
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github"
-    }
-  },
-  "version": 2
+    "version": 2
 }
