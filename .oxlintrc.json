@@ -254,6 +254,64 @@
         ],
         "@nx/directive-checks": "error"
     },
+    "overrides": [
+        {
+            "files": [
+                "apps/core-api/**/*",
+                "apps/worker/**/*",
+                "apps/core-api-e2e/**/*",
+                "apps/worker-e2e/**/*"
+            ],
+            "rules": {
+                "@nx/enforce-module-boundaries": [
+                    "error",
+                    {
+                        "allow": [],
+                        "depConstraints": [
+                            {
+                                "sourceTag": "npm:private",
+                                "onlyDependOnLibsWithTags": [
+                                    "type:domain",
+                                    "type:application",
+                                    "type:infrastructure",
+                                    "type:public-api",
+                                    "type:composition",
+                                    "type:shared"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "apps/restaurant-portal/**/*",
+                "apps/admin-portal/**/*",
+                "apps/restaurant-portal-e2e/**/*",
+                "apps/admin-portal-e2e/**/*"
+            ],
+            "rules": {
+                "@nx/enforce-module-boundaries": [
+                    "error",
+                    {
+                        "allow": [],
+                        "depConstraints": [
+                            {
+                                "sourceTag": "npm:private",
+                                "onlyDependOnLibsWithTags": [
+                                    "type:public-api",
+                                    "type:ui",
+                                    "type:api-client",
+                                    "type:shared"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ],
     "jsPlugins": ["@nx/oxlint/boundaries-plugin"],
     "env": {
         "builtin": true
