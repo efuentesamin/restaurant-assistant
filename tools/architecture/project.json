@@ -1,0 +1,21 @@
+{
+    "name": "architecture-guards",
+    "targets": {
+        "test": {
+            "executor": "nx:run-commands",
+            "options": {
+                "commands": [
+                    "node --test tools/architecture/check.test.mjs",
+                    "vitest run --config tools/architecture/vitest.config.mts"
+                ],
+                "parallel": false
+            }
+        },
+        "lint": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "oxlint tools/architecture"
+            }
+        }
+    }
+}

@@ -11,7 +11,245 @@
             "error",
             {
                 "allow": [],
-                "depConstraints": []
+                "depConstraints": [
+                    {
+                        "sourceTag": "type:domain",
+                        "onlyDependOnLibsWithTags": ["type:domain", "type:shared"]
+                    },
+                    {
+                        "sourceTag": "type:application",
+                        "onlyDependOnLibsWithTags": [
+                            "type:domain",
+                            "type:public-api",
+                            "type:shared"
+                        ]
+                    },
+                    {
+                        "sourceTag": "type:infrastructure",
+                        "onlyDependOnLibsWithTags": [
+                            "type:domain",
+                            "type:application",
+                            "type:public-api",
+                            "type:shared"
+                        ]
+                    },
+                    {
+                        "sourceTag": "type:public-api",
+                        "onlyDependOnLibsWithTags": ["type:shared"]
+                    },
+                    {
+                        "sourceTag": "type:composition",
+                        "onlyDependOnLibsWithTags": [
+                            "type:domain",
+                            "type:application",
+                            "type:infrastructure",
+                            "type:public-api",
+                            "type:shared"
+                        ]
+                    },
+                    {
+                        "sourceTag": "type:ui",
+                        "onlyDependOnLibsWithTags": [
+                            "type:ui",
+                            "type:api-client",
+                            "type:public-api",
+                            "type:shared"
+                        ]
+                    },
+                    {
+                        "sourceTag": "type:api-client",
+                        "onlyDependOnLibsWithTags": [
+                            "type:ui",
+                            "type:api-client",
+                            "type:public-api",
+                            "type:shared"
+                        ]
+                    },
+                    {
+                        "sourceTag": "scope:shared",
+                        "onlyDependOnLibsWithTags": ["scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:identity",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:identity",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:identity",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:identity", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:tenancy",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:tenancy",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:tenancy",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:tenancy", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:restaurants",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:restaurants",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:restaurants",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:restaurants", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:catalog",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:catalog",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:catalog",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:catalog", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:customers",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:customers",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:customers",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:customers", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:orders",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:orders",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:orders",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:orders", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:channels",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:channels",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:channels",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:channels", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:conversations",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:conversations",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:conversations",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:conversations", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:agents",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:agents",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:agents",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:agents", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:billing",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:billing",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:billing",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:billing", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:notifications",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:notifications",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:notifications",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:notifications", "scope:shared"]
+                    },
+                    {
+                        "sourceTag": "scope:analytics",
+                        "onlyDependOnLibsWithTags": [
+                            "scope:analytics",
+                            "scope:shared",
+                            "type:public-api"
+                        ]
+                    },
+                    {
+                        "allSourceTags": [
+                            "scope:analytics",
+                            "/^type:(domain|application|public-api|composition)$/"
+                        ],
+                        "onlyDependOnLibsWithTags": ["scope:analytics", "scope:shared"]
+                    }
+                ]
             }
         ],
         "@nx/directive-checks": "error"
