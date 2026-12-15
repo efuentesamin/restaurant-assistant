@@ -122,6 +122,11 @@ If references conflict or a material decision is missing, report it and ask befo
 - When requested, use Conventional Commits: feat:, fix:, refactor:, test:, docs:, chore:.
 - In this repo, new feature and low priority bug fixes branches should be created from dev. Hot fixes branches can be created from main.
 
+## Implementation plan
+
+- For next-task requests follow `.agents/workflows/NEXT-TASK.md` and `docs/implementation/COORDINATION.md`.
+- Reserve through the shared CLI; do not treat local implementation as integrated completion.
+
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
 

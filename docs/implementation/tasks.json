@@ -1,0 +1,323 @@
+{
+    "version": 1,
+    "tasks": [
+        {
+            "id": "F01-T01",
+            "title": "Validate scaffold and boundaries",
+            "dependencies": [],
+            "scope": [
+                "package.json",
+                "bun.lock",
+                "nx.json",
+                "tsconfig.base.json",
+                "tools",
+                ".oxlintrc.json",
+                ".oxfmtrc.json"
+            ],
+            "priority": 1,
+            "spec": "tasks/F01/F01-T01.md"
+        },
+        {
+            "id": "F01-T02",
+            "title": "Shared kernel",
+            "dependencies": ["F01-T01"],
+            "scope": ["libs/shared/kernel", "package.json", "bun.lock", "tsconfig.base.json"],
+            "priority": 2,
+            "spec": "tasks/F01/F01-T02.md"
+        },
+        {
+            "id": "F01-T03",
+            "title": "Command and query dispatch",
+            "dependencies": ["F01-T02"],
+            "scope": ["libs/shared/application", "package.json", "bun.lock", "tsconfig.base.json"],
+            "priority": 3,
+            "spec": "tasks/F01/F01-T03.md"
+        },
+        {
+            "id": "F01-T04",
+            "title": "PostgreSQL foundation",
+            "dependencies": ["F01-T01"],
+            "scope": ["libs/shared/persistence", "package.json", "bun.lock", "tsconfig.base.json"],
+            "priority": 4,
+            "spec": "tasks/F01/F01-T04.md"
+        },
+        {
+            "id": "F01-T05",
+            "title": "Unit of Work and identity map",
+            "dependencies": ["F01-T02", "F01-T03", "F01-T04"],
+            "scope": ["libs/shared/persistence", "libs/shared/application"],
+            "priority": 5,
+            "spec": "tasks/F01/F01-T05.md"
+        },
+        {
+            "id": "F01-T06",
+            "title": "Trusted execution scope and RLS",
+            "dependencies": ["F01-T05"],
+            "scope": ["libs/shared/application", "libs/shared/persistence"],
+            "priority": 6,
+            "spec": "tasks/F01/F01-T06.md"
+        },
+        {
+            "id": "F01-T07",
+            "title": "Local domain event pipeline",
+            "dependencies": ["F01-T05"],
+            "scope": ["libs/shared/application", "libs/shared/kernel"],
+            "priority": 7,
+            "spec": "tasks/F01/F01-T07.md"
+        },
+        {
+            "id": "F01-T08",
+            "title": "Durable outbox and inbox",
+            "dependencies": ["F01-T06", "F01-T07"],
+            "scope": [
+                "libs/shared/messaging",
+                "libs/shared/persistence",
+                "package.json",
+                "bun.lock",
+                "tsconfig.base.json"
+            ],
+            "priority": 8,
+            "spec": "tasks/F01/F01-T08.md"
+        },
+        {
+            "id": "F01-T09",
+            "title": "Durable delivery and worker foundation",
+            "dependencies": ["F01-T08"],
+            "scope": ["libs/shared/messaging", "apps/worker", "package.json", "bun.lock", "tsconfig.base.json"],
+            "priority": 9,
+            "spec": "tasks/F01/F01-T09.md"
+        },
+        {
+            "id": "F01-T10",
+            "title": "HTTP and composition foundation",
+            "dependencies": ["F01-T03", "F01-T06"],
+            "scope": ["apps/core-api", "libs/shared/infrastructure", "package.json", "bun.lock", "tsconfig.base.json"],
+            "priority": 10,
+            "spec": "tasks/F01/F01-T10.md"
+        },
+        {
+            "id": "UX-T01",
+            "title": "Portal information architecture and visual foundations",
+            "dependencies": [],
+            "scope": ["docs/design"],
+            "priority": 11,
+            "spec": "tasks/UX/UX-T01.md"
+        },
+        {
+            "id": "UX-T02",
+            "title": "Reusable layouts and CRUD wireframes",
+            "dependencies": ["UX-T01"],
+            "scope": ["docs/design"],
+            "priority": 12,
+            "spec": null
+        },
+        {
+            "id": "F02-T01",
+            "title": "Identity and Better Auth integration",
+            "dependencies": ["F01-T06", "F01-T10"],
+            "scope": ["libs/identity", "apps/core-api"],
+            "priority": 13,
+            "spec": null
+        },
+        {
+            "id": "F02-T02",
+            "title": "Tenancy membership and activation",
+            "dependencies": ["F02-T01", "F01-T08"],
+            "scope": ["libs/tenancy", "apps/core-api"],
+            "priority": 14,
+            "spec": null
+        },
+        {
+            "id": "F02-T03",
+            "title": "Portal login and organization selection",
+            "dependencies": ["F02-T02", "UX-T02"],
+            "scope": ["apps/admin-portal", "apps/restaurant-portal", "libs/ui"],
+            "priority": 15,
+            "spec": null
+        },
+        {
+            "id": "F03-T01",
+            "title": "Restaurants and locations",
+            "dependencies": ["F02-T02"],
+            "scope": ["libs/restaurants", "apps/core-api"],
+            "priority": 16,
+            "spec": null
+        },
+        {
+            "id": "F03-T02",
+            "title": "Catalog and availability",
+            "dependencies": ["F03-T01"],
+            "scope": ["libs/catalog", "apps/core-api"],
+            "priority": 17,
+            "spec": null
+        },
+        {
+            "id": "F03-T03",
+            "title": "Catalog CSV import",
+            "dependencies": ["F03-T02", "F01-T09"],
+            "scope": ["libs/catalog", "apps/worker"],
+            "priority": 18,
+            "spec": null
+        },
+        {
+            "id": "F03-T04",
+            "title": "Restaurant and catalog UI",
+            "dependencies": ["F03-T02", "F02-T03", "UX-T02"],
+            "scope": ["apps/restaurant-portal"],
+            "priority": 19,
+            "spec": null
+        },
+        {
+            "id": "F04-T01",
+            "title": "Customers and consent",
+            "dependencies": ["F02-T02"],
+            "scope": ["libs/customers", "apps/core-api"],
+            "priority": 20,
+            "spec": null
+        },
+        {
+            "id": "F04-T02",
+            "title": "Billing plans subscriptions and usage reservations",
+            "dependencies": ["F02-T02", "F01-T08"],
+            "scope": ["libs/billing", "apps/core-api"],
+            "priority": 21,
+            "spec": null
+        },
+        {
+            "id": "F04-T03",
+            "title": "Cart quotation and confirmation",
+            "dependencies": ["F03-T02", "F04-T01"],
+            "scope": ["libs/orders", "apps/core-api"],
+            "priority": 22,
+            "spec": null
+        },
+        {
+            "id": "F04-T04",
+            "title": "Order placement and quota settlement",
+            "dependencies": ["F04-T03", "F04-T02", "F01-T09"],
+            "scope": ["libs/orders", "apps/core-api", "apps/worker"],
+            "priority": 23,
+            "spec": null
+        },
+        {
+            "id": "F04-T05",
+            "title": "Acceptance revisions payment fulfillment",
+            "dependencies": ["F04-T04"],
+            "scope": ["libs/orders", "apps/core-api"],
+            "priority": 24,
+            "spec": null
+        },
+        {
+            "id": "UX-T03",
+            "title": "Order operations wireframes",
+            "dependencies": ["UX-T02"],
+            "scope": ["docs/design"],
+            "priority": 25,
+            "spec": null
+        },
+        {
+            "id": "F04-T06",
+            "title": "Manual order and operations UI",
+            "dependencies": ["F04-T05", "UX-T03", "F02-T03"],
+            "scope": ["apps/restaurant-portal"],
+            "priority": 26,
+            "spec": null
+        },
+        {
+            "id": "F05-T01",
+            "title": "WhatsApp connections and messaging",
+            "dependencies": ["F03-T01", "F01-T09"],
+            "scope": ["libs/channels", "apps/core-api", "apps/worker"],
+            "priority": 27,
+            "spec": null
+        },
+        {
+            "id": "F05-T02",
+            "title": "Conversations and human authority",
+            "dependencies": ["F05-T01", "F04-T01"],
+            "scope": ["libs/conversations", "apps/core-api", "apps/worker"],
+            "priority": 28,
+            "spec": null
+        },
+        {
+            "id": "UX-T04",
+            "title": "Conversation workspace wireframe",
+            "dependencies": ["UX-T02"],
+            "scope": ["docs/design"],
+            "priority": 29,
+            "spec": null
+        },
+        {
+            "id": "F05-T03",
+            "title": "Conversation workspace UI",
+            "dependencies": ["F05-T02", "UX-T04", "F02-T03"],
+            "scope": ["apps/restaurant-portal"],
+            "priority": 30,
+            "spec": null
+        },
+        {
+            "id": "F06-T01",
+            "title": "Agent configuration FAQ and execution",
+            "dependencies": ["F05-T02", "F04-T05", "F04-T02"],
+            "scope": ["libs/agents", "apps/worker"],
+            "priority": 31,
+            "spec": null
+        },
+        {
+            "id": "F06-T02",
+            "title": "Agent tools and isolated playground",
+            "dependencies": ["F06-T01"],
+            "scope": ["libs/agents", "apps/core-api", "apps/worker"],
+            "priority": 32,
+            "spec": null
+        },
+        {
+            "id": "UX-T05",
+            "title": "Agent configuration and playground wireframes",
+            "dependencies": ["UX-T02"],
+            "scope": ["docs/design"],
+            "priority": 33,
+            "spec": null
+        },
+        {
+            "id": "F06-T03",
+            "title": "Agent portal UI",
+            "dependencies": ["F06-T02", "UX-T05", "F02-T03"],
+            "scope": ["apps/restaurant-portal", "apps/admin-portal"],
+            "priority": 34,
+            "spec": null
+        },
+        {
+            "id": "F07-T01",
+            "title": "Notifications and inbox",
+            "dependencies": ["F05-T02", "F04-T05", "F01-T09"],
+            "scope": ["libs/notifications", "apps/worker", "apps/core-api"],
+            "priority": 35,
+            "spec": null
+        },
+        {
+            "id": "F07-T02",
+            "title": "Analytics facts and CSV exports",
+            "dependencies": ["F06-T02", "F04-T05", "F01-T09"],
+            "scope": ["libs/analytics", "apps/worker", "apps/core-api"],
+            "priority": 36,
+            "spec": null
+        },
+        {
+            "id": "F07-T03",
+            "title": "Administration billing and reporting UI",
+            "dependencies": ["F07-T02", "F07-T01", "F04-T02", "F02-T03", "UX-T02"],
+            "scope": ["apps/admin-portal", "apps/restaurant-portal"],
+            "priority": 37,
+            "spec": null
+        },
+        {
+            "id": "F08-T01",
+            "title": "MVP end-to-end validation",
+            "dependencies": ["F03-T03", "F03-T04", "F04-T06", "F05-T03", "F06-T03", "F07-T03"],
+            "scope": ["apps", "docs"],
+            "priority": 38,
+            "spec": null
+        }
+    ]
+}

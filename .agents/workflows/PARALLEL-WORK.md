@@ -9,3 +9,6 @@ Each agent works only in its assigned worktree and task. Never edit another work
 Before handoff record task, baseline, branch/worktree, changed paths, candidate commit if authorized, validation evidence and conflicts. Do not update shared completion from a feature worktree. Integration owner serializes integration, rechecks current target, resolves conflicts with authorization, reruns checks and releases assignment. Stale assignments require explicit recovery; no automatic takeover based on age.
 
 Phase 6 will provide atomic reservation. Until then the user assigns tasks explicitly; two independent Markdown copies are not a lock.
+
+## Active phase 6 protocol (supersedes provisional reservation instructions)
+Read `docs/implementation/COORDINATION.md`. Use the task CLI for selection, reservation and transitions. No manual checklist state. Unrefined tasks are ineligible. Git mutations still require explicit authorization.

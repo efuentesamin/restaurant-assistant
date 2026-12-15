@@ -1,0 +1,15 @@
+# Local task coordination
+
+One Git repository with linked worktrees, one target branch, one integration owner. The user initializes once with `node tools/tasks/cli.mjs init refs/heads/main` (replace main with actual target). Commit the installed plan first with explicit authorization. All worktrees must share Git common directory. Independent clones and remote agents are not coordinated. State is local, not versioned: back up the common-directory restaurant-tasks/state.json when needed; do not copy between active repositories. No automatic takeover. Atomic mkdir lock serializes reads and mutations; atomic rename publishes state. A crash may leave lock: only the user may remove the empty lock directory after confirming no CLI process is running. No automatic expiry.
+
+- `node tools/tasks/cli.mjs status` — live state and eligibility.
+- `node tools/tasks/cli.mjs next` — preview only.
+- `node tools/tasks/cli.mjs reserve F01-T01 codex` — atomically reserve explicit task; omit ID to reserve next. Clean worktree with target baseline required. One active assignment per worktree. Overlapping declared scopes are exclusive. Inspect semantic conflicts manually before reserving; scopes are conservative, not exhaustive. Stop if scope must expand; coordinate release and registry refinement first.
+- `node tools/tasks/cli.mjs implemented ID COMMIT "validation evidence"` — local checks passed, clean committed candidate. Commit only with user authorization. If not authorized, report handoff and leave IN_PROGRESS.
+- `node tools/tasks/cli.mjs review ID "review evidence"` — integration owner from clean target worktree after review.
+- `node tools/tasks/cli.mjs complete ID TARGET_COMMIT "validation evidence"` — integration owner only after authorized integration and target checks. Candidate must be ancestor of target; squash/rebase integration not supported by this initial CLI. No automatic merge or commit. Evidence is human/agent attestation, not proof of test execution. Never fabricate evidence.
+- `node tools/tasks/cli.mjs block ID "reason and resume condition"` — retain exclusive assignment.
+- `node tools/tasks/cli.mjs resume ID "reason"` — assigned worktree after blocker resolved or review correction.
+- `node tools/tasks/cli.mjs release ID "reason"` — integration owner from clean target after coordinating with assignee; preserves release history. No automatic abandoned assignment recovery.
+
+Registry is read from target commit, not feature worktree. Do not change active task specs/scopes/dependencies or remove recorded tasks. Refine null-spec milestones on target with user agreement before reservation; split into smaller tasks and update dependent IDs. Completed commits must remain ancestors of target. If history changes, stop and reconcile manually; no automatic reset. The CLI is coordination for cooperative local agents, not an authorization/security boundary. Integration owner is a human convention, not authenticated. Use status rather than editing Markdown checkboxes. The plan does not authorize Git mutations. UI design dependencies apply only to relevant UI tasks.

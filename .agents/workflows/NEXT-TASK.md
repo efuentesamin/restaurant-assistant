@@ -9,3 +9,6 @@
 7. Load the selected mini-PRD and invoke IMPLEMENTATION. A request to continue authorizes the selected task only, not a chain of subsequent tasks.
 
 If no task is eligible, report incomplete dependencies, active assignments and blockers. Do not implement a prerequisite or choose a blocked task. Return task ID, baseline, dependency evidence and assignment status.
+
+## Active phase 6 protocol (supersedes provisional reservation instructions)
+Read `docs/implementation/COORDINATION.md`. Use the task CLI for selection, reservation and transitions. No manual checklist state. Unrefined tasks are ineligible. Git mutations still require explicit authorization.

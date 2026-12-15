@@ -18,7 +18,8 @@
         "build": "nx run-many -t build",
         "harness:check": "node tools/harness/check.mjs",
         "architecture:check": "node tools/architecture/check.mjs",
-        "architecture:test": "node --test tools/architecture/check.test.mjs"
+        "architecture:test": "node --test tools/architecture/check.test.mjs",
+        "task": "node tools/tasks/cli.mjs"
     },
     "dependencies": {
         "react": "^19.0.0",
