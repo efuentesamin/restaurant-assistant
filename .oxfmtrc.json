@@ -8,6 +8,8 @@
     "endOfLine": "lf",
     "sortPackageJson": true,
     "ignorePatterns": [
+        "docs/**",
+        "**/*.md",
         "**/node_modules/**",
         "**/dist/**",
         "**/build/**",
