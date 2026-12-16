@@ -99,7 +99,7 @@ export function check(root) {
     const files = ['apps', 'libs'].flatMap((d) =>
         fs.existsSync(path.join(root, d)) ? walk(path.join(root, d)) : [],
     );
-    for (const f of files.filter((f) => path.basename(f) === 'package.json')) {
+    for (const f of files.filter((file) => path.basename(file) === 'package.json')) {
         const r = rel(f),
             p = classify(r);
         if (!p) {
@@ -112,14 +112,14 @@ export function check(root) {
         }
         const pkg = JSON.parse(fs.readFileSync(f, 'utf8'));
         const pj = path.join(path.dirname(f), 'project.json');
-        const tags = [
+        const tags = new Set([
             ...(pkg.nx?.tags ?? []),
             ...(fs.existsSync(pj) ? (JSON.parse(fs.readFileSync(pj, 'utf8')).tags ?? []) : []),
-        ];
+        ]);
         if (
             p.layer !== 'app' &&
-            (!tags.includes(`scope:${p.scope}`) ||
-                !tags.includes(`type:${p.scope === 'shared' ? 'shared' : p.layer}`))
+            (!tags.has(`scope:${p.scope}`) ||
+                !tags.has(`type:${p.scope === 'shared' ? 'shared' : p.layer}`))
         )
             report(r, 'Missing canonical scope/type tags');
         if (!pkg.name) report(r, 'Missing package name');
@@ -142,7 +142,7 @@ export function check(root) {
             edges.get(a.key).add(b.key);
         }
     }
-    for (const f of files.filter((f) => /\.[cm]?[jt]sx?$/.test(f))) {
+    for (const f of files.filter((file) => /\.[cm]?[jt]sx?$/.test(file))) {
         const r = rel(f),
             a = classify(r);
         if (!a) {
@@ -224,7 +224,7 @@ export function check(root) {
     for (const k of edges.keys()) dfs(k, []);
     for (const d of ['poc', 'pocs', 'proof-of-concept'])
         if (fs.existsSync(path.join(root, d))) report(d, 'POCs belong outside product repository');
-    return [...new Set(errors)].sort();
+    return [...new Set(errors)].toSorted();
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const errors = check(path.resolve(process.argv[2] ?? '.'));

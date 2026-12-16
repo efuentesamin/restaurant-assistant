@@ -42,7 +42,7 @@
                     ],
                     "bundle": false,
                     "main": "apps/core-api/src/main.ts",
-                    "tsConfig": "apps/core-api/tsconfig.app.json",
+                    "tsConfig": "apps/core-api/tsconfig.build.json",
                     "assets": [
                         "apps/core-api/src/assets"
                     ],

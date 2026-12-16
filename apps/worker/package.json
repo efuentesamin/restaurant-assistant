@@ -37,7 +37,7 @@
                     ],
                     "bundle": false,
                     "main": "apps/worker/src/main.ts",
-                    "tsConfig": "apps/worker/tsconfig.app.json",
+                    "tsConfig": "apps/worker/tsconfig.build.json",
                     "assets": [
                         "apps/worker/src/assets"
                     ],
