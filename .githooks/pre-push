@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+set -eu
+
+echo "Running pre-push validations..."
+
+head=$(git rev-parse HEAD)
+
+# Only validate pushes of the currently checked-out commit.
+while read -r local_ref local_oid remote_ref remote_oid; do
+  case "$local_ref" in
+    "(delete)")
+      continue
+      ;;
+  esac
+
+  if [ "$local_oid" != "$head" ]; then
+    echo "Push rejected: check out the commit being pushed."
+    exit 1
+  fi
+done
+
+# Ensure tests validate committed code, not local modifications.
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Push rejected: working tree is not clean."
+  exit 1
+fi
+
+bun run validate:push
+
+echo "Pre-push validations passed."

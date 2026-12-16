@@ -22,3 +22,26 @@ Phase 6 will define registry syntax, atomic reservation, state update commands a
 
 ## Active phase 6 protocol (supersedes provisional reservation instructions)
 Read `docs/implementation/COORDINATION.md`. Use the task CLI for selection, reservation and transitions. No manual checklist state. Unrefined tasks are ineligible. Git mutations still require explicit authorization.
+
+
+
+## Authorized Scope Extensions
+
+The effective task scope consists of its declared scope and explicitly authorized scope extensions.
+
+When additional changes are necessary:
+
+1. Identify the exact paths outside the effective scope.
+2. Explain why the additional changes are required.
+3. Obtain explicit user approval.
+4. Request the integration coordinator to execute `task extend-scope` from the clean target worktree.
+5. Resume the task if it is blocked.
+6. Execute the required validations before registering the candidate.
+
+Scope extensions must be as narrow as possible.
+
+Never modify the task registry to bypass scope validation, directly edit coordination state, or extend scope without explicit user approval.
+
+Scope extensions participate in conflict detection and remain associated with the current assignment.
+
+

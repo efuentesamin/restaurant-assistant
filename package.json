@@ -19,7 +19,12 @@
         "harness:check": "node tools/harness/check.mjs",
         "architecture:check": "node tools/architecture/check.mjs",
         "architecture:test": "nx run architecture-guards:test",
-        "task": "node tools/tasks/cli.mjs"
+        "task": "node tools/tasks/cli.mjs",
+        "hooks:install": "git config --local core.hooksPath .githooks",
+        "lint:staged": "lint-staged",
+        "test:all": "nx run-many -t test --skip-nx-cache",
+        "typecheck:all": "nx run-many -t typecheck",
+        "validate:push": "bun run architecture:check && bun run typecheck:all && bun run test:all"
     },
     "dependencies": {
         "react": "^19.0.0",
@@ -55,6 +60,7 @@
         "esbuild": "^0.27.0",
         "jiti": "2.4.2",
         "jsdom": "^27.1.0",
+        "lint-staged": "^17.7.0",
         "nx": "24.1.0",
         "oxfmt": "^0.72.0",
         "oxlint": "^1.75.0",
