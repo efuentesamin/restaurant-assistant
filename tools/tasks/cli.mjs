@@ -28,6 +28,15 @@ const ancestor = (a, b) => {
         return false;
     }
 };
+const validPath = (p) =>
+    typeof p === 'string' &&
+    p.length > 0 &&
+    !p.includes('\\') &&
+    !Array.from(p).some((c) => c.charCodeAt(0) < 32) &&
+    !p.startsWith('/') &&
+    !/^[A-Za-z]:/.test(p) &&
+    p.split('/').every((x) => x && x !== '.' && x !== '..' && x !== '.git');
+const covers = (file, scope) => file === scope || file.startsWith(scope + '/');
 const overlap = (a, b) => a === b || a.startsWith(b + '/') || b.startsWith(a + '/');
 function run() {
     if (cmd === 'init') {
@@ -72,7 +81,11 @@ function run() {
         if (!by.has(id)) fail('Registry removed recorded task ' + id);
     const done = (id) =>
         s.records[id]?.status === 'COMPLETED' && ancestor(s.records[id].commit, head);
-    const active = Object.entries(s.records).filter(([id, v]) => v.status !== 'COMPLETED');
+    const active = Object.entries(s.records).filter(([, v]) => v.status !== 'COMPLETED');
+    const effective = (id) => [
+        ...by.get(id).scope,
+        ...(s.records[id]?.scopeExtensions ?? []).flatMap((e) => e.paths),
+    ];
     const ready = (t) =>
         !!t.spec &&
         !s.records[t.id] &&
@@ -80,9 +93,9 @@ function run() {
         !active.some(
             ([id, v]) =>
                 v.worktree === root ||
-                t.scope.some((a) => by.get(id).scope.some((b) => overlap(a, b))),
+                t.scope.some((a) => effective(id).some((b) => overlap(a, b))),
         );
-    const ordered = [...tasks].sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id));
+    const ordered = tasks.toSorted((a, b) => a.priority - b.priority || a.id.localeCompare(b.id));
     if (cmd === 'status' || cmd === 'validate') {
         console.log(
             JSON.stringify(
@@ -97,6 +110,7 @@ function run() {
                                 ? 'BLOCKED_TARGET_CHANGED'
                                 : (s.records[t.id]?.status ?? (ready(t) ? 'READY' : 'PENDING')),
                         refined: !!t.spec,
+                        effectiveScope: effective(t.id),
                         record: s.records[t.id],
                     })),
                 },
@@ -135,7 +149,36 @@ function run() {
         )
             fail('Requires clean target worktree');
     };
-    if (cmd === 'complete') {
+    if (cmd === 'extend-scope') {
+        targetOnly();
+        if (!['IN_PROGRESS', 'BLOCKED'].includes(v.status))
+            fail('Requires active or blocked assignment');
+        const args = [extra, ...rest],
+            paths = [];
+        let reason;
+        for (let i = 0; i < args.length; i++) {
+            const flag = args[i],
+                value = args[++i];
+            if (flag === '--path' && validPath(value)) paths.push(value);
+            else if (flag === '--reason' && value?.trim() && !reason) reason = value;
+            else fail('Usage: extend-scope ID --path PATH [--path PATH] --reason REASON');
+        }
+        if (!paths.length || !reason) fail('Paths and explicit approval reason required');
+        const added = [...new Set(paths)].filter((p) => !effective(arg).some((q) => covers(p, q)));
+        if (!added.length) fail('Paths already covered');
+        const conflicts = active
+            .filter(
+                ([id]) => id !== arg && added.some((a) => effective(id).some((b) => overlap(a, b))),
+            )
+            .map(([id]) => id);
+        if (conflicts.length) fail('Scope conflicts with active tasks: ' + conflicts.join(', '));
+        (v.scopeExtensions ??= []).push({
+            paths: added,
+            reason,
+            at: new Date().toISOString(),
+            targetCommit: head,
+        });
+    } else if (cmd === 'complete') {
         targetOnly();
         if (v.status !== 'IN_REVIEW' || !extra || !rest.length)
             fail('Requires review, exact target commit and validation evidence');
@@ -171,11 +214,21 @@ function run() {
             const candidate = git('rev-parse', 'HEAD');
             if (extra !== candidate || !ancestor(v.baseline, candidate) || candidate === v.baseline)
                 fail('Invalid candidate');
-            const changed = git('diff', '--name-only', v.baseline, candidate)
-                .split('\n')
+            const changed = execFileSync(
+                'git',
+                ['diff', '--no-renames', '--name-only', '-z', v.baseline, candidate],
+                { encoding: 'utf8' },
+            )
+                .split('\0')
                 .filter(Boolean);
-            if (changed.some((x) => !by.get(arg).scope.some((y) => overlap(x, y))))
-                fail('Candidate exceeds declared scope');
+            const outside = changed.filter((x) => !effective(arg).some((y) => covers(x, y)));
+            if (outside.length)
+                fail(
+                    'Candidate exceeds effective scope for ' +
+                        arg +
+                        ':\n' +
+                        outside.map((x) => '  - ' + JSON.stringify(x)).join('\n'),
+                );
             Object.assign(v, { status: 'IMPLEMENTED', candidate, evidence: rest.join(' ') });
         } else if (cmd === 'block') {
             if (v.status === 'COMPLETED' || !extra) fail('Reason required');

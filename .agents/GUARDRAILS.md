@@ -45,3 +45,15 @@ Report exact commands, exit codes, affected projects, skipped/blocked checks and
 
 ## Frontend-specific gates
 For relevant UI changes follow [FRONTEND-GUARDRAILS.md](FRONTEND-GUARDRAILS.md). Backend-only work has no visual gate.
+
+## Git Quality Hooks
+
+- All developers and coding agents must use the repository's versioned Git hooks.
+- Pre-commit runs staged lint autofixes and formatting.
+- Pre-merge-commit applies the same staged checks.
+- Pre-push runs architecture checks, type checking and configured tests.
+- Never bypass hooks using `--no-verify` or disable hook configuration.
+- Review automatic changes introduced by hooks.
+- Hook failures must be resolved before proceeding.
+- Passing Git hooks does not replace task-specific acceptance criteria or integrated validation.
+- CI remains the authoritative quality gate.
