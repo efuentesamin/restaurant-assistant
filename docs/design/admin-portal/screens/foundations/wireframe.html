@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+        />
+        <title>Admin Portal — UX-T01 r2 · Borrador</title>
+        <style>
+            :root {
+                color-scheme: light;
+                --canvas: #f4f6f5;
+                --surface: #fff;
+                --ink: #172b26;
+                --muted: #52645e;
+                --line: #d7dfda;
+                --control: #74847c;
+                --accent: #176344;
+                --accent-soft: #eaf5ee;
+                --focus: #7139b5;
+                --success: #176344;
+                --success-bg: #eaf5ee;
+                --warning: #765000;
+                --warning-bg: #fff4d6;
+                --danger: #a02424;
+                --danger-bg: #fff0ee;
+                --info: #214f82;
+                --info-bg: #edf3fb;
+                --s1: 4px;
+                --s2: 8px;
+                --s3: 12px;
+                --s4: 16px;
+                --s6: 24px;
+                --s8: 32px;
+                --s12: 48px;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background: var(--canvas);
+                color: var(--ink);
+                font:
+                    16px/1.5 system-ui,
+                    'Segoe UI',
+                    sans-serif;
+            }
+            body.admin {
+                --accent: #214f82;
+                --accent-soft: #edf3fb;
+            }
+            a {
+                color: var(--accent);
+                text-underline-offset: 3px;
+            }
+            a:hover {
+                text-decoration-thickness: 2px;
+            }
+            a:focus-visible,
+            summary:focus-visible,
+            button:focus-visible,
+            input:focus-visible {
+                outline: 3px solid var(--focus);
+                outline-offset: 3px;
+            }
+            .skip {
+                position: absolute;
+                left: 16px;
+                top: 8px;
+                transform: translateY(-200%);
+                padding: 12px;
+                background: var(--surface);
+                z-index: 2;
+            }
+            .skip:focus {
+                transform: none;
+            }
+            .layout {
+                display: grid;
+                grid-template-columns: 248px minmax(0, 1fr);
+            }
+            aside {
+                padding: var(--s8) var(--s6);
+                background: var(--surface);
+                border-right: 1px solid var(--line);
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 32px;
+            }
+            .mark {
+                background: var(--accent);
+                color: white;
+                width: 40px;
+                height: 40px;
+                display: grid;
+                place-items: center;
+                border-radius: 12px;
+                font-weight: 750;
+            }
+            .brand strong {
+                display: block;
+            }
+            .eyebrow {
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.09em;
+                text-transform: uppercase;
+            }
+            .muted,
+            small {
+                color: var(--muted);
+            }
+            small {
+                font-size: 14px;
+            }
+            nav {
+                display: grid;
+                gap: 4px;
+            }
+            nav a {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                padding: 10px 12px;
+                border-radius: 8px;
+                color: var(--muted);
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 600;
+            }
+            nav a:hover {
+                background: var(--canvas);
+            }
+            nav a[aria-current] {
+                background: var(--accent-soft);
+                color: var(--accent);
+                border-left: 3px solid var(--accent);
+            }
+            .aside-note {
+                margin-top: 32px;
+                padding-top: 24px;
+                border-top: 1px solid var(--line);
+                font-size: 14px;
+            }
+            .workspace {
+                min-width: 0;
+            }
+            .topbar {
+                padding: 20px 32px;
+                background: var(--surface);
+                border-bottom: 1px solid var(--line);
+                display: flex;
+                justify-content: space-between;
+                align-items: start;
+                gap: 16px;
+            }
+            .context {
+                max-width: 760px;
+            }
+            .context summary {
+                cursor: pointer;
+                min-height: 44px;
+                padding: 8px 0;
+            }
+            .context p {
+                margin: 8px 0;
+                font-size: 14px;
+                color: var(--muted);
+            }
+            .utility {
+                display: inline-flex;
+                align-items: center;
+                min-height: 44px;
+                white-space: nowrap;
+                font-size: 14px;
+            }
+            main {
+                padding: 32px;
+                max-width: 1200px;
+                margin: auto;
+                scroll-margin-top: 16px;
+            }
+            h1 {
+                font-size: 36px;
+                line-height: 1.15;
+                letter-spacing: -0.025em;
+                margin: 8px 0 12px;
+            }
+            h2 {
+                font-size: 20px;
+                line-height: 1.3;
+                margin: 0 0 16px;
+            }
+            h3 {
+                font-size: 16px;
+                margin: 0 0 8px;
+            }
+            p {
+                margin: 0 0 12px;
+            }
+            .intro {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 24px;
+                margin-bottom: 32px;
+            }
+            .intro p {
+                max-width: 640px;
+                color: var(--muted);
+            }
+            .button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 44px;
+                padding: 10px 16px;
+                border: 1px solid var(--control);
+                border-radius: 8px;
+                font-weight: 650;
+                font-size: 14px;
+                text-decoration: none;
+                background: var(--surface);
+                color: var(--ink);
+            }
+            .primary {
+                background: var(--accent);
+                color: white;
+                border-color: var(--accent);
+            }
+            .draft {
+                font-size: 14px;
+                color: var(--muted);
+                margin-bottom: 24px;
+                border-left: 3px solid var(--control);
+                padding-left: 12px;
+            }
+            .metrics {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 16px;
+                margin-bottom: 24px;
+            }
+            .card {
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                padding: 24px;
+                min-width: 0;
+            }
+            .metric strong {
+                display: block;
+                font-size: 32px;
+                font-variant-numeric: tabular-nums;
+                line-height: 1.3;
+                margin: 8px 0;
+            }
+            .metric p {
+                font-size: 14px;
+                color: var(--muted);
+                margin: 0;
+            }
+            .columns {
+                display: grid;
+                grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+                gap: 24px;
+                margin-bottom: 32px;
+            }
+            .list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .list li {
+                padding: 16px 0;
+                border-top: 1px solid var(--line);
+            }
+            .row {
+                display: flex;
+                justify-content: space-between;
+                align-items: start;
+                gap: 12px;
+            }
+            .row p {
+                margin-bottom: 8px;
+            }
+            .tag {
+                display: inline-block;
+                border-radius: 6px;
+                padding: 4px 8px;
+                font-size: 12px;
+                font-weight: 700;
+                white-space: normal;
+            }
+            .success {
+                color: var(--success);
+                background: var(--success-bg);
+            }
+            .warning {
+                color: var(--warning);
+                background: var(--warning-bg);
+            }
+            .danger {
+                color: var(--danger);
+                background: var(--danger-bg);
+            }
+            .info {
+                color: var(--info);
+                background: var(--info-bg);
+            }
+            .stack {
+                display: grid;
+                gap: 12px;
+            }
+            .stack a {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                border-bottom: 1px solid var(--line);
+                font-size: 14px;
+            }
+            .review {
+                margin-bottom: 32px;
+            }
+            fieldset {
+                padding: 0;
+                border: 0;
+                margin: 0;
+            }
+            legend {
+                font-weight: 650;
+                margin-bottom: 12px;
+            }
+            .choices {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-bottom: 16px;
+            }
+            .choice {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                min-height: 44px;
+                border: 1px solid var(--control);
+                border-radius: 8px;
+                padding: 8px 12px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+            input {
+                accent-color: var(--accent);
+                width: 18px;
+                height: 18px;
+                margin: 0;
+            }
+            .panel {
+                display: none;
+                padding: 20px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                min-height: 140px;
+            }
+            .panel p {
+                max-width: 760px;
+            }
+            fieldset:has(#loading:checked) #panel-loading,
+            fieldset:has(#empty:checked) #panel-empty,
+            fieldset:has(#error:checked) #panel-error,
+            fieldset:has(#permission:checked) #panel-permission,
+            fieldset:has(#stale:checked) #panel-stale,
+            fieldset:has(#pending:checked) #panel-pending,
+            fieldset:has(#restricted:checked) #panel-restricted {
+                display: block;
+            }
+            button:disabled {
+                font: inherit;
+                border: 1px solid var(--control);
+                border-radius: 8px;
+                min-height: 44px;
+                padding: 8px 16px;
+                color: var(--muted);
+                background: var(--canvas);
+            }
+            .architecture {
+                margin-bottom: 24px;
+            }
+            .architecture details {
+                border-top: 1px solid var(--line);
+                padding: 8px 0;
+                scroll-margin-top: 16px;
+            }
+            .architecture summary {
+                min-height: 44px;
+                padding: 10px 0;
+                font-weight: 600;
+                cursor: pointer;
+            }
+            .architecture p {
+                font-size: 14px;
+                color: var(--muted);
+                padding: 0 0 8px;
+            }
+            footer {
+                color: var(--muted);
+                font-size: 14px;
+                border-top: 1px solid var(--line);
+                padding-top: 24px;
+            }
+            /* Comfortable is the default. Compact reduces whitespace, not touch targets. */
+            .density-compact .list li {
+                padding-block: 12px;
+            }
+            .workspace-wide {
+                max-width: none;
+            }
+            .nav-group {
+                display: grid;
+                gap: 4px;
+            }
+            .nav-label {
+                margin: 16px 12px 4px;
+                color: var(--muted);
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+            }
+            .mobile-only,
+            .bottom-nav {
+                display: none;
+            }
+            .context-compact {
+                display: none;
+            }
+            .drawer {
+                color: var(--ink);
+                background: var(--surface);
+                border: 1px solid var(--control);
+                border-radius: 12px 0 0 12px;
+                width: min(360px, calc(100% - 24px));
+                max-height: calc(100% - 32px);
+                margin: 16px 0 16px auto;
+                padding: 24px;
+                overflow: auto;
+            }
+            .drawer::backdrop {
+                background: rgb(23 43 38 / 45%);
+            }
+            .drawer-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            .drawer h2 {
+                margin: 0;
+            }
+            button.button {
+                cursor: pointer;
+            }
+            .attention-note {
+                border-left: 3px solid var(--warning);
+                padding-left: 12px;
+                margin-bottom: 16px;
+                color: var(--muted);
+                font-size: 14px;
+            }
+            .persistent-indicator {
+                border-left: 3px solid var(--warning);
+                padding: 12px;
+                background: var(--warning-bg);
+                color: var(--warning);
+                margin-bottom: 12px;
+            }
+            @media (max-width: 1100px) {
+                .intro {
+                    align-items: start;
+                    flex-direction: column;
+                }
+                .row {
+                    flex-direction: column;
+                }
+            }
+            @media (max-width: 900px) {
+                .layout {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+                aside,
+                .desktop-only {
+                    display: none;
+                }
+                .mobile-only {
+                    display: inline-flex;
+                }
+                .context-full {
+                    display: none;
+                }
+                .context-compact {
+                    display: inline;
+                }
+                .topbar {
+                    align-items: center;
+                    gap: 8px;
+                }
+                .context {
+                    flex: 1;
+                    min-width: 0;
+                }
+                .context summary {
+                    font-size: 14px;
+                }
+                .utility {
+                    font-size: 14px;
+                }
+                .bottom-nav {
+                    display: grid;
+                    grid-template-columns: 0.8fr 0.9fr 1.5fr 0.7fr;
+                    position: fixed;
+                    inset: auto 0 0;
+                    z-index: 3;
+                    background: var(--surface);
+                    border-top: 1px solid var(--control);
+                    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+                    gap: 4px;
+                }
+                .bottom-nav a,
+                .bottom-nav button {
+                    min-height: 48px;
+                    padding: 8px 4px;
+                    font-size: 12px;
+                    text-align: center;
+                    justify-content: center;
+                    white-space: normal;
+                }
+                body.restaurant {
+                    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+                }
+                html:has(body.restaurant) {
+                    scroll-padding-bottom: calc(100px + env(safe-area-inset-bottom));
+                }
+                body.restaurant main :is(a, button, input, summary) {
+                    scroll-margin-bottom: calc(100px + env(safe-area-inset-bottom));
+                }
+                .topbar {
+                    padding: 16px;
+                    flex-wrap: wrap;
+                }
+                main {
+                    padding: 24px 16px;
+                }
+                .metrics,
+                .columns {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+                .metrics {
+                    gap: 12px;
+                }
+                .metric strong {
+                    font-size: 28px;
+                }
+                .card {
+                    padding: 20px;
+                }
+                h1 {
+                    font-size: 28px;
+                }
+                .intro {
+                    gap: 12px;
+                    margin-bottom: 24px;
+                }
+                .choices {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr);
+                }
+                .row {
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                }
+            }
+        </style>
+    </head>
+    <body class="admin">
+        <a class="skip" href="#contenido">Saltar al contenido</a>
+        <div class="layout">
+            <aside aria-label="Identidad y navegación">
+                <div class="brand">
+                    <span class="mark" aria-hidden="true">A</span>
+                    <div>
+                        <strong>Administración</strong
+                        ><span class="eyebrow muted">Fundamentos · r2</span>
+                    </div>
+                </div>
+                <nav aria-label="Navegación principal">
+                    <div class="nav-group">
+                        <a href="#inicio" aria-current="page">Inicio</a>
+                    </div>
+                    <div class="nav-group">
+                        <p class="nav-label">Gestión comercial</p>
+                        <a href="#organizaciones">Organizaciones</a>
+                        <a href="#restaurantes">Restaurantes</a>
+                        <a href="#suscripciones">Planes y suscripciones</a>
+                        <a href="#consumo">Consumo y costos</a>
+                    </div>
+                    <div class="nav-group">
+                        <p class="nav-label">Operación de plataforma</p>
+                        <a href="#canales">Canales</a>
+                        <a href="#diagnostico">Diagnóstico de agentes</a>
+                        <a href="#soporte">Soporte y auditoría</a>
+                    </div>
+                </nav>
+                <p class="aside-note muted">
+                    Administración de plataforma. Autorización separada del portal restaurante.
+                </p>
+            </aside>
+            <div class="workspace">
+                <header class="topbar">
+                    <button
+                        class="button mobile-only"
+                        type="button"
+                        data-open-drawer
+                        aria-haspopup="dialog"
+                        aria-controls="mobile-drawer"
+                    >
+                        Menú
+                    </button>
+                    <details class="context">
+                        <summary>
+                            <strong
+                                ><span class="context-full"
+                                    >Administración de plataforma · Alcance global autorizado</span
+                                ><span class="context-compact"
+                                    >Plataforma · Alcance global autorizado</span
+                                ></strong
+                            >
+                        </summary>
+                        <p>
+                            Este portal requiere autorización administrativa independiente. Cada
+                            detalle debe identificar organización, restaurante o sucursal. Soporte
+                            excepcional exige controles y auditoría; esta referencia no concede
+                            acceso ni permite suplantación.
+                        </p>
+                        <p>
+                            Selector de organización/sucursal: pendiente de diseño detallado. No hay
+                            cambio de contexto en esta maqueta.
+                        </p>
+                    </details>
+                    <a class="utility desktop-only" href="#soporte">Auditoría</a>
+                </header>
+                <main id="contenido" tabindex="-1">
+                    <p class="draft">
+                        Propuesta UX-T01 · Revisión 2 · Pendiente de aprobación final · Datos
+                        sintéticos
+                    </p>
+                    <section class="intro" aria-labelledby="titulo">
+                        <div>
+                            <span class="eyebrow muted">Supervisión de plataforma</span>
+                            <h1 id="titulo">Una plataforma, contextos claros.</h1>
+                            <p>
+                                Supervisión administrativa. Separa activación comercial, estado del
+                                canal y continuidad de suscripción.
+                            </p>
+                        </div>
+                        <a class="button primary" href="#organizaciones">Revisar organizaciones</a>
+                    </section>
+                    <section class="metrics" aria-label="Resumen ilustrativo">
+                        <article class="card metric">
+                            <h2>Organizaciones por revisar</h2>
+                            <strong>03</strong>
+                            <p>Revisión comercial, independiente de Meta.</p>
+                        </article>
+                        <article class="card metric">
+                            <h2>Conexiones con incidencias</h2>
+                            <strong>02</strong>
+                            <p>Diagnóstico sin exponer secretos.</p>
+                        </article>
+                        <article class="card metric">
+                            <h2>Costos del período</h2>
+                            <strong>Estimados</strong>
+                            <p>El costo reportado se presenta por separado.</p>
+                        </article>
+                    </section>
+                    <div class="columns">
+                        <section class="card density-compact" aria-labelledby="atencion">
+                            <h2 id="atencion">Trabajo administrativo</h2>
+                            <p class="muted">
+                                <small
+                                    >Última actualización de ejemplo: 14:32 · No es información en
+                                    tiempo real.</small
+                                >
+                            </p>
+                            <p class="attention-note">
+                                Atención persistente hasta resolución; no depende de un toast.
+                                Ejemplo sin actualización en vivo.
+                            </p>
+                            <ul class="list">
+                                <li>
+                                    <div class="row">
+                                        <h3>Alta · Organización Semilla</h3>
+                                        <span class="tag warning">Revisión comercial</span>
+                                    </div>
+                                    <p class="muted">
+                                        Solicitud de activación pendiente de revisión
+                                        administrativa.
+                                    </p>
+                                    <a class="button" href="#organizaciones">Ver organización</a>
+                                </li>
+                                <li>
+                                    <div class="row">
+                                        <h3>Canal · Organización Brisa / Norte</h3>
+                                        <span class="tag danger">Incidencia de canal</span>
+                                    </div>
+                                    <p class="muted">
+                                        Revisar estado de la conexión antes de concluir
+                                        elegibilidad.
+                                    </p>
+                                    <a class="button" href="#canales">Ver diagnóstico</a>
+                                </li>
+                                <li>
+                                    <div class="row">
+                                        <h3>Suscripción · Organización Semilla</h3>
+                                        <span class="tag info">Registro manual</span>
+                                    </div>
+                                    <p class="muted">
+                                        Consultar obligaciones y pagos registrados manualmente.
+                                    </p>
+                                    <a class="button" href="#suscripciones">Ver suscripción</a>
+                                </li>
+                            </ul>
+                        </section>
+                        <section class="card" aria-labelledby="scope-title">
+                            <span class="eyebrow muted">Alcance y accesos</span>
+                            <h2 id="scope-title">Administrar no es suplantar</h2>
+                            <p class="muted">
+                                El soporte debe tener motivo, alcance y trazabilidad. No hay un
+                                acceso directo a conversaciones de clientes.
+                            </p>
+                            <div class="stack">
+                                <a href="#consumo">Consultar consumo y costos →</a>
+                                <a href="#diagnostico">Abrir diagnóstico de agentes →</a>
+                                <a href="#soporte">Consultar soporte y auditoría →</a>
+                            </div>
+                        </section>
+                    </div>
+                    <section class="card review" aria-labelledby="estados">
+                        <span class="eyebrow muted">Fundamentos compartidos</span>
+                        <h2 id="estados">Estados que deben ser claros</h2>
+                        <p class="muted">
+                            Controles de revisión, no acciones del negocio. Selecciona un ejemplo;
+                            no se envían ni guardan datos.
+                        </p>
+                        <fieldset>
+                            <legend>Estado de ejemplo</legend>
+                            <div class="choices">
+                                <label class="choice"
+                                    ><input
+                                        type="radio"
+                                        name="estado"
+                                        id="loading"
+                                        value="loading"
+                                        aria-controls="panel-loading"
+                                        checked
+                                    />Cargando</label
+                                >
+                                <label class="choice"
+                                    ><input
+                                        type="radio"
+                                        name="estado"
+                                        id="empty"
+                                        value="empty"
+                                        aria-controls="panel-empty"
+                                    />Sin datos</label
+                                >
+                                <label class="choice"
+                                    ><input
+                                        type="radio"
+                                        name="estado"
+                                        id="error"
+                                        value="error"
+                                        aria-controls="panel-error"
+                                    />Error</label
+                                >
+                                <label class="choice"
+                                    ><input
+                                        type="radio"
+                                        name="estado"
+                                        id="permission"
+                                        value="permission"
+                                        aria-controls="panel-permission"
+                                    />Sin permiso</label
+                                >
+                                <label class="choice"
+                                    ><input
+                                        type="radio"
+                                        name="estado"
+                                        id="stale"
+                                        value="stale"
+                                        aria-controls="panel-stale"
+                                    />Datos desactualizados</label
+                                >
+                                <label class="choice"
+                                    ><input
+                                        type="radio"
+                                        name="estado"
+                                        id="pending"
+                                        value="pending"
+                                        aria-controls="panel-pending"
+                                    />Guardando</label
+                                >
+                                <label class="choice"
+                                    ><input
+                                        type="radio"
+                                        name="estado"
+                                        id="restricted"
+                                        value="restricted"
+                                        aria-controls="panel-restricted"
+                                    />Capacidad restringida</label
+                                >
+                            </div>
+                            <div class="panel" id="panel-loading">
+                                <h3>Cargando el contexto seleccionado</h3>
+                                <p class="muted">
+                                    El alcance sigue visible. No se muestran datos de la
+                                    organización anterior mientras se verifica el nuevo acceso.
+                                </p>
+                                <span class="tag info">Carga en curso · Ejemplo estático</span>
+                            </div>
+                            <div class="panel" id="panel-empty">
+                                <h3>Todavía no hay registros en este alcance</h3>
+                                <p class="muted">
+                                    Revisa los filtros y el contexto antes de crear un registro. Las
+                                    acciones de creación dependen de tu permiso.
+                                </p>
+                                <a href="#organizaciones">Consultar el destino relacionado</a>
+                            </div>
+                            <div class="panel" id="panel-error">
+                                <h3>No pudimos actualizar la información</h3>
+                                <p class="muted">
+                                    No se confirma ninguna operación. En producción se ofrecerá
+                                    reintento explícito y una referencia segura del error.
+                                </p>
+                                <span class="tag danger"
+                                    >Error de actualización · Sin detalles sensibles</span
+                                >
+                            </div>
+                            <div class="panel" id="panel-permission">
+                                <h3>No tienes permiso para este contenido</h3>
+                                <p class="muted">
+                                    No se muestran detalles protegidos. Solicita revisión de acceso
+                                    por el canal autorizado.
+                                </p>
+                                <a href="#contenido">Volver al inicio de esta referencia</a>
+                            </div>
+                            <div class="panel" id="panel-stale">
+                                <p class="persistent-indicator">
+                                    Conectividad no confirmada · Indicador persistente mientras dure
+                                    la incidencia.
+                                </p>
+                                <h3>La información puede estar desactualizada</h3>
+                                <p class="muted">
+                                    Última actualización de ejemplo: 14:32. No se presenta como
+                                    conexión en vivo. Antes de actuar se debe recuperar y
+                                    reconciliar el estado del servidor.
+                                </p>
+                                <span class="tag warning"
+                                    >Reconectando · Sin confirmación de cambios</span
+                                >
+                            </div>
+                            <div class="panel" id="panel-pending">
+                                <h3>Esperando confirmación del servidor</h3>
+                                <p class="muted">
+                                    El envío está pendiente; todavía no hay éxito confirmado. La
+                                    acción duplicada permanece bloqueada.
+                                </p>
+                                <button type="button" disabled>Guardando… · Ejemplo</button>
+                            </div>
+                            <div class="panel" id="panel-restricted">
+                                <h3>Una capacidad está restringida</h3>
+                                <p class="muted">
+                                    Los límites y su motivo deben ser explícitos. En el caso de
+                                    cierre operativo por cuota, se conserva lectura y
+                                    cierre/cancelación autorizada de pedidos existentes. No se fija
+                                    una duración de gracia ni se equipara a suspensión de seguridad.
+                                </p>
+                                <span class="tag warning">Consultar capacidades vigentes</span>
+                            </div>
+                        </fieldset>
+                    </section>
+                    <section class="card architecture" aria-labelledby="mapa">
+                        <span class="eyebrow muted">Arquitectura de información</span>
+                        <h2 id="mapa">Destinos propuestos, no pantallas implementadas</h2>
+                        <p class="muted">
+                            Los enlaces de esta maqueta llevan a estas notas. No aprueban
+                            interacciones detalladas.
+                        </p>
+                        <details id="inicio">
+                            <summary>Inicio</summary>
+                            <p>
+                                Resumen de plataforma y acceso a trabajo administrativo. Datos
+                                agregados sintéticos; no es una bandeja de conversaciones.
+                            </p>
+                        </details>
+                        <details id="organizaciones">
+                            <summary>Organizaciones</summary>
+                            <p>
+                                Revisión de altas, activación/suspensión y contexto de organización.
+                                No se definen aquí nuevas reglas de transición.
+                            </p>
+                        </details>
+                        <details id="restaurantes">
+                            <summary>Restaurantes</summary>
+                            <p>
+                                Estructura de restaurantes y sucursales, siempre identificando su
+                                organización.
+                            </p>
+                        </details>
+                        <details id="canales">
+                            <summary>Canales</summary>
+                            <p>
+                                Estado, elegibilidad y diagnóstico de conexiones por organización y
+                                sucursal. No mostrar credenciales.
+                            </p>
+                        </details>
+                        <details id="suscripciones">
+                            <summary>Planes y suscripciones</summary>
+                            <p>
+                                Versiones de plan, suscripciones, obligaciones y pagos parciales
+                                registrados manualmente. Sin cobro automático ni pasarela.
+                            </p>
+                        </details>
+                        <details id="consumo">
+                            <summary>Consumo y costos</summary>
+                            <p>
+                                Cuotas por organización, medición por sucursal y costos
+                                estimados/reportados. Información de costos solo para
+                                administración.
+                            </p>
+                        </details>
+                        <details id="diagnostico">
+                            <summary>Diagnóstico de agentes</summary>
+                            <p>
+                                Diagnóstico y playground aislado por restaurante con contexto de
+                                sucursal. Sin pedidos ni mensajes comerciales.
+                            </p>
+                        </details>
+                        <details id="soporte">
+                            <summary>Soporte y auditoría</summary>
+                            <p>
+                                Acceso excepcional autorizado, alcance explícito y trazabilidad. Sin
+                                acceso indiscriminado a conversaciones ni suplantación directa.
+                            </p>
+                        </details>
+                    </section>
+                    <footer>
+                        UX-T01 r2 · Referencia visual para aprobación · Sin llamadas de red ni datos
+                        reales.<br />Teclado: Tab para recorrer, Enter para enlaces, Enter/Espacio
+                        para contexto y notas, flechas para estados.
+                    </footer>
+                </main>
+            </div>
+        </div>
+
+        <dialog class="drawer" id="mobile-drawer" aria-labelledby="drawer-title">
+            <div class="drawer-head">
+                <h2 id="drawer-title">Navegación de plataforma</h2>
+                <button class="button" type="button" data-close-drawer autofocus>Cerrar</button>
+            </div>
+            <p class="muted">Administración de plataforma · Alcance global autorizado</p>
+            <p class="muted">
+                <small
+                    >Inventario sintético autorizado. En producción, mostrar solo capacidades
+                    vigentes.</small
+                >
+            </p>
+            <nav aria-label="Destinos del menú móvil">
+                <div class="nav-group">
+                    <a href="#inicio" aria-current="page">Inicio</a>
+                </div>
+                <div class="nav-group">
+                    <p class="nav-label">Gestión comercial</p>
+                    <a href="#organizaciones">Organizaciones</a>
+                    <a href="#restaurantes">Restaurantes</a>
+                    <a href="#suscripciones">Planes y suscripciones</a>
+                    <a href="#consumo">Consumo y costos</a>
+                </div>
+                <div class="nav-group">
+                    <p class="nav-label">Operación de plataforma</p>
+                    <a href="#canales">Canales</a>
+                    <a href="#diagnostico">Diagnóstico de agentes</a>
+                    <a href="#soporte">Soporte y auditoría</a>
+                </div>
+            </nav>
+        </dialog>
+        <script>
+            /* Prototype only: native dialog, not production shadcn behavior or authorization. */
+            const drawer = document.querySelector('#mobile-drawer');
+            let drawerOpener;
+            document.querySelector('[data-open-drawer]').addEventListener('click', (event) => {
+                drawerOpener = event.currentTarget;
+                drawer.showModal();
+            });
+            document
+                .querySelector('[data-close-drawer]')
+                .addEventListener('click', () => drawer.close());
+            drawer.addEventListener('keydown', (event) => {
+                if (event.key !== 'Tab') return;
+                const stops = [...drawer.querySelectorAll('button, a[href]')].filter(
+                    (element) => element.getClientRects().length,
+                );
+                const first = stops[0];
+                const last = stops[stops.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            });
+            drawer.addEventListener('click', (event) => {
+                if (event.target === drawer) {
+                    const bounds = drawer.getBoundingClientRect();
+                    if (
+                        event.clientX < bounds.left ||
+                        event.clientX > bounds.right ||
+                        event.clientY < bounds.top ||
+                        event.clientY > bounds.bottom
+                    )
+                        drawer.close();
+                }
+            });
+            drawer.addEventListener('close', () => {
+                if (drawerOpener && drawerOpener.getClientRects().length) drawerOpener.focus();
+            });
+            drawer.querySelectorAll('a').forEach((link) =>
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    drawer.close();
+                    const target = document.querySelector(link.getAttribute('href'));
+                    if (target instanceof HTMLDetailsElement) target.open = true;
+                    const focusTarget = target.querySelector('summary') || target;
+                    focusTarget.focus();
+                    target.scrollIntoView({ block: 'start' });
+                }),
+            );
+            window.matchMedia('(max-width: 900px)').addEventListener('change', (event) => {
+                if (!event.matches && drawer.open) drawer.close();
+            });
+        </script>
+    </body>
+</html>
