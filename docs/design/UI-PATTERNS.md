@@ -1,8 +1,9 @@
 # Shared shell and feedback patterns
 
 - **Purpose:** minimal common foundations for both portals, not a production component catalog.
-- **Status:** APPROVED · UX-T01 r2.
-- **Approval evidence / date:** User message in this conversation: “Approve UX-T01 revision 2” — recorded 2026-12-17 (UTC). See the [approval record](README.md#approved-scope).
+- **Status:** APPROVED DESIGN REFERENCE · UX-T01 r2.1; independent re-review pending.
+- **Revision-2.1 approval:** User confirmation in this conversation: “Perfecto. Actualiza el PR y registra el nuevo candidato, por favor” — recorded 2026-12-17 (UTC), in response to the explicit revision-2.1 approval request.
+- **Historical approval:** User message “Approve UX-T01 revision 2” — recorded 2026-12-17 (UTC). Applies to revision 2 only; see the [review record](README.md#approved-scope).
 - **Existing components:** none beyond Nx welcome scaffolds.
 
 ## Shell
@@ -17,7 +18,7 @@ Desktop keyboard order: skip → sidebar → scope → utility → main. Mobile 
 
 ## Drawer contract: prototype versus production
 
-The standalone files implement a small **native dialog + local vanilla JS** demonstration: trigger, labeled dialog, close control, browser-native Escape, explicit local Tab/Shift+Tab wrapping, backdrop dismissal, restoration to visible opener, destination selection/close/focus, scrollable content and close on return to desktop. Drawer links open the corresponding architecture note and focus its summary. The prototype inventory is synthetic; none of this is authorization or route implementation.
+The standalone files implement a small **native dialog + local vanilla JS** demonstration: trigger, labeled dialog, close control, browser-native Escape, explicit local Tab/Shift+Tab wrapping, backdrop dismissal, restoration to visible opener, destination selection/close/focus, scrollable content and close on return to desktop. Drawer links store the destination before requesting close. Only the queued `close` handler then expands that architecture note, focuses its summary and scrolls it into view; it must not subsequently restore opener focus. The destination intent is cleared before applying final focus, so later Escape/Close/backdrop dismissals restore the opener instead. Check settled focus after the asynchronous close event and verify that the next Tab continues from the destination—not from Más/Menú. The prototype inventory is synthetic; none of this is authorization or route implementation.
 
 Production must use the approved shadcn/ui foundation and satisfy these requirements independently:
 

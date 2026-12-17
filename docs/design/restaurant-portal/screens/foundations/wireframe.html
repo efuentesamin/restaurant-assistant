@@ -7,7 +7,7 @@
             http-equiv="Content-Security-Policy"
             content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
         />
-        <title>Restaurant Portal — UX-T01 r2 · Borrador</title>
+        <title>Restaurant Portal — UX-T01 r2.1 · Borrador</title>
         <style>
             :root {
                 color-scheme: light;
@@ -594,7 +594,7 @@
                     <span class="mark" aria-hidden="true">R</span>
                     <div>
                         <strong>Portal restaurante</strong
-                        ><span class="eyebrow muted">Fundamentos · r2</span>
+                        ><span class="eyebrow muted">Fundamentos · r2.1</span>
                     </div>
                 </div>
                 <nav aria-label="Navegación principal">
@@ -644,7 +644,7 @@
                 </header>
                 <main id="contenido" tabindex="-1">
                     <p class="draft">
-                        Propuesta UX-T01 · Revisión 2 · Pendiente de aprobación final · Datos
+                        Propuesta UX-T01 · Revisión 2.1 · Pendiente de aprobación final · Datos
                         sintéticos
                     </p>
                     <section class="intro" aria-labelledby="titulo">
@@ -961,9 +961,9 @@
                         </details>
                     </section>
                     <footer>
-                        UX-T01 r2 · Referencia visual para aprobación · Sin llamadas de red ni datos
-                        reales.<br />Teclado: Tab para recorrer, Enter para enlaces, Enter/Espacio
-                        para contexto y notas, flechas para estados.
+                        UX-T01 r2.1 · Referencia visual para aprobación · Sin llamadas de red ni
+                        datos reales.<br />Teclado: Tab para recorrer, Enter para enlaces,
+                        Enter/Espacio para contexto y notas, flechas para estados.
                     </footer>
                 </main>
             </div>
@@ -1012,6 +1012,7 @@
             /* Prototype only: native dialog, not production shadcn behavior or authorization. */
             const drawer = document.querySelector('#mobile-drawer');
             let drawerOpener;
+            let drawerDestination;
             document.querySelector('[data-open-drawer]').addEventListener('click', (event) => {
                 drawerOpener = event.currentTarget;
                 drawer.showModal();
@@ -1047,17 +1048,23 @@
                 }
             });
             drawer.addEventListener('close', () => {
-                if (drawerOpener && drawerOpener.getClientRects().length) drawerOpener.focus();
+                // The close event is queued: apply final focus here, never before it.
+                const target = drawerDestination;
+                drawerDestination = undefined;
+                if (target) {
+                    if (target instanceof HTMLDetailsElement) target.open = true;
+                    const focusTarget = target.querySelector('summary') || target;
+                    focusTarget.focus({ preventScroll: true });
+                    target.scrollIntoView({ block: 'start' });
+                } else if (drawerOpener && drawerOpener.getClientRects().length) {
+                    drawerOpener.focus();
+                }
             });
             drawer.querySelectorAll('a').forEach((link) =>
                 link.addEventListener('click', (event) => {
                     event.preventDefault();
+                    drawerDestination = document.querySelector(link.getAttribute('href'));
                     drawer.close();
-                    const target = document.querySelector(link.getAttribute('href'));
-                    if (target instanceof HTMLDetailsElement) target.open = true;
-                    const focusTarget = target.querySelector('summary') || target;
-                    focusTarget.focus();
-                    target.scrollIntoView({ block: 'start' });
                 }),
             );
             window.matchMedia('(max-width: 900px)').addEventListener('change', (event) => {

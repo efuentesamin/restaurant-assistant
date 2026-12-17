@@ -1,6 +1,6 @@
-# UX-T01 — Portal foundations · revision 2
+# UX-T01 — Portal foundations · revision 2.1 correction
 
-**APPROVED — UX-T01 revision 2.** User message in this conversation: “Approve UX-T01 revision 2” — recorded 2026-12-17 (UTC). These are review references, not production UI. Open either HTML file directly; no server, assets, credentials, dependencies or network access required.
+**APPROVED DESIGN REFERENCE — revision 2.1; independent re-review pending.** User confirmation in this conversation: “Perfecto. Actualiza el PR y registra el nuevo candidato, por favor” — recorded 2026-12-17 (UTC), in response to the explicit revision-2.1 approval request. Revision 2 was approved by the user (“Approve UX-T01 revision 2”, 2026-12-17 UTC), but external review found focus defect R1 in candidate `89f1697`. These are review references, not production UI. Open either HTML file directly; no server, assets, credentials, dependencies or network access required.
 
 ## Review path
 
@@ -8,6 +8,12 @@
 2. Open [Admin Portal](admin-portal/screens/foundations/wireframe.html).
 3. Review [navigation and scope](INFORMATION-ARCHITECTURE.md), then [visual tokens](DESIGN-SYSTEM.md) and [shared patterns](UI-PATTERNS.md).
 4. Resize to 390px and 1440px. On mobile open **Más** (restaurant) or **Menú** (admin); try Tab/Shift+Tab, Escape, close, backdrop dismissal and destination selection. Inspect state examples and scope disclosure.
+
+## Revision 2.1 correction boundary
+
+Only the drawer close/focus sequence is corrected: navigation stores a destination and the queued `close` handler applies final destination focus once; ordinary dismissal restores the opener. Visual direction, destinations, business behavior and production scope are unchanged. Revision labels distinguish the corrected references; old approval is not silently transferred to the changed HTML hashes.
+
+The versioned [focused regression check](check-drawer-focus.mjs) waits for asynchronous close handling, then tests settled focus and the next Tab for pointer/keyboard selection. Run `node docs/design/check-drawer-focus.mjs` using the existing Playwright browser installation, or set `UX_T01_CHROMIUM_EXECUTABLE` to an already installed compatible Chromium. It downloads nothing and creates no production test infrastructure.
 
 ## Revision 2 change boundary
 
@@ -17,7 +23,7 @@ All names, counts and timestamps are synthetic. Navigation links lead to labeled
 
 ## Approved scope
 
-User approval covers **UX-T01 revision 2**, specifically:
+Historical user approval covers **UX-T01 revision 2**, specifically:
 
 - Grouped desktop navigation with unchanged destinations and scope semantics.
 - Restaurant mobile context/notifications header, bottom navigation and **Más** drawer; admin compact header and navigation drawer.
@@ -28,7 +34,7 @@ The user accepted the light palette, portal accents, semantic colors, typography
 
 Exact references are the two wireframes and accompanying specs at revision 2, identified by the SHA-256 hashes in [validation evidence](VALIDATION.md). Final approval: User message in this conversation: “Approve UX-T01 revision 2” — recorded 2026-12-17 (UTC). Later material changes require renewed approval.
 
-The HTML files are preserved byte-for-byte as reviewed, including their original draft/pending-approval captions. This approval record and the specs supersede those frozen presentation captions; keeping the files unchanged preserves the approved hashes.
+The revision-2 HTML hashes and approval remain historical records. Current HTML files are revision 2.1 and have different hashes, recorded separately in [validation](VALIDATION.md#r1-correction--revision-21). The user confirmed the corrected references and authorized updating PR #2 and registering the new candidate on 2026-12-17 UTC. The exact r2.1 HTML bytes and hashes are preserved, including pre-approval captions; this approval record and the specs supersede those captions. Candidate identity is recorded in shared task state and the PR after committing. Independent re-review is still required before integration.
 
 ## Scope and handoff
 

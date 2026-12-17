@@ -2,9 +2,10 @@
 
 - **Portal / route:** Admin Portal; conceptual Inicio destination, not a route contract.
 - **Task / product references:** UX-T01; [PRD §§2, 4, 8–10](../../../../product/PRD.md), [business rules](../../../../domain/BUSINESS-RULES.md).
-- **Status:** APPROVED.
-- **Revision:** UX-T01 r2.
-- **Approval evidence / date:** User message in this conversation: “Approve UX-T01 revision 2” — recorded 2026-12-17 (UTC). Exact wireframe hash is recorded in [validation](../../../VALIDATION.md); HTML is preserved byte-for-byte, including frozen pre-approval captions.
+- **Status:** APPROVED DESIGN REFERENCE; independent re-review pending.
+- **Revision:** UX-T01 r2.1 (R1 focus correction).
+- **Historical approval:** User message “Approve UX-T01 revision 2” — recorded 2026-12-17 (UTC), applies to original r2 only. Current and historical hashes are distinguished in [validation](../../../VALIDATION.md); separate approval of r2.1 is recorded below.
+- **Revision-2.1 approval / date:** User confirmation in this conversation: “Perfecto. Actualiza el PR y registra el nuevo candidato, por favor” — recorded 2026-12-17 (UTC), in response to the explicit revision-2.1 approval request. Current HTML hashes are recorded in validation; files remain byte-for-byte unchanged from the presented correction.
 - **Actors and scope:** Separately authorized SaaS administrators; platform scope with explicit organization/restaurant/branch attribution in detail.
 - **Primary goal:** recognize portal identity and scope, find the correct work area, and understand feedback without inferring business success.
 
@@ -22,7 +23,7 @@ Primary entry: Revisar organizaciones. All navigation targets are local architec
 
 Native links, scope/destination disclosures, a local native-dialog/vanilla-JS mobile drawer demonstration and seven radio-selected CSS-only state panels: loading, empty, error, permission denied, stale/reconnecting, pending mutation and capacity restriction. The initial shell also demonstrates informational, attention, error and positive semantic badges.
 
-Prototype drawer supports open/close, native modal keyboard behavior, Escape, backdrop dismissal, focus restoration, destination-note focus and closing on desktop resize. These are local browser interactions, not production navigation or shadcn validation. Production drawer keyboard, focus, dismissal, scope/capability changes, screen-reader and scroll-lock requirements are documented in [shared patterns](../../../UI-PATTERNS.md).
+Prototype drawer supports open/close, native modal keyboard behavior, Escape, backdrop dismissal, focus restoration, destination-note focus and closing on desktop resize. R1 correction: navigation records a destination before closing; the asynchronous close handler applies final destination focus once, instead of restoring the opener afterward. Dismissal without a navigation destination still restores the opener. Tests must wait until close handling has settled and verify the next Tab, not assert transient pre-close focus. These are local browser interactions, not production navigation or shadcn validation. Production drawer keyboard, focus, dismissal, scope/capability changes, screen-reader and scroll-lock requirements are documented in [shared patterns](../../../UI-PATTERNS.md).
 
 No business mutations, real-time updates, auth, support access, tenant switching or persistence. Disabled “Guardando” is a labeled static example, not an actual request. Production retries, confirmation and scoped cache reset remain later implementation responsibilities.
 
@@ -41,9 +42,9 @@ Keyboard: skip link first; desktop sidebar precedes scope/main; mobile header pr
 - Narrow and desktop layouts retain readable content and actions.
 - Seven examples can be selected with keyboard and do not trigger requests.
 - No production source files or dependencies changed.
-- Explicit final user approval of UX-T01 r2 recorded on 2026-12-17 (UTC). Candidate registration still requires a separately authorized clean committed candidate.
+- Historical user approval of UX-T01 r2 recorded on 2026-12-17 (UTC). User approval of corrected r2.1 references is recorded above; independent re-review is pending. The user authorized updating PR #2 and registering the new clean committed candidate.
 - Retain all seven state variants/domain safeguards; follow shared toast/inline/error/stale/destructive/attention/inbox conventions. Operational attention remains persistent until resolved; notification sounds and detailed interactions remain deferred.
 
 ## Open decisions
 
-Revision 2's grouping, mobile navigation/drawer reference, density/full-width guidance and feedback conventions are explicitly user-approved. No open UX-T01 design-approval decisions remain. Existing labels/ownership are unchanged; the user has accepted the palette, accents, typography, spacing, geometry and accessibility direction. Detailed layout/CRUD and scope-selection flows belong to UX-T02; complex domain workflows require their later UX tasks. See the shared [review entry](../../../README.md).
+Revision 2's visual direction, grouping, density/full-width guidance and feedback conventions remain unchanged. User approval of the corrected revision-2.1 reference and its new hash is recorded; no new visual or domain decisions are introduced. Independent re-review is still required. Existing labels/ownership are unchanged; the user has accepted the palette, accents, typography, spacing, geometry and accessibility direction. Detailed layout/CRUD and scope-selection flows belong to UX-T02; complex domain workflows require their later UX tasks. See the shared [review entry](../../../README.md).
