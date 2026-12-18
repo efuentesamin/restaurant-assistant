@@ -53,6 +53,8 @@ CREATE TABLE requests (
     created_at TEXT NOT NULL
 ) STRICT;
 
+-- Writable connections must enable PRAGMA recursive_triggers = ON so that
+-- these DELETE guards also reject implicit deletions from INSERT OR REPLACE.
 CREATE TRIGGER task_revision_monotonic BEFORE UPDATE ON tasks
 WHEN NEW.task_id IS NOT OLD.task_id OR NEW.revision <= OLD.revision
 BEGIN SELECT RAISE(ABORT, 'task identity or revision regression'); END;

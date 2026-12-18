@@ -149,7 +149,11 @@ export function openDevelopmentStore(options) {
             throw new StorageError('STORAGE_ERROR', 'Development storage must not use symlinks');
         db = new DatabaseSync(paths.databasePath);
         fs.chmodSync(paths.databasePath, 0o600);
-        db.exec(`PRAGMA busy_timeout = ${busyTimeoutMs}; PRAGMA foreign_keys = ON;`);
+        // REPLACE performs an implicit DELETE. Its immutability triggers only fire
+        // when recursive_triggers is enabled on every writable connection.
+        db.exec(
+            `PRAGMA busy_timeout = ${busyTimeoutMs}; PRAGMA foreign_keys = ON; PRAGMA recursive_triggers = ON;`,
+        );
         db.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL;');
         db.exec('BEGIN IMMEDIATE');
         try {

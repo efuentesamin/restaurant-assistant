@@ -57,6 +57,16 @@ function counts(store) {
     );
 }
 
+function storageSnapshot(connection) {
+    return connection.read((db) =>
+        Object.fromEntries(
+            ['metadata', 'tasks', 'assignments', 'evidence', 'transitions', 'requests'].map(
+                (table) => [table, db.prepare(`SELECT * FROM ${table} ORDER BY rowid`).all()],
+            ),
+        ),
+    );
+}
+
 function insertAssignment(db, taskId, assignmentId, workspace) {
     db.prepare('INSERT OR IGNORE INTO tasks VALUES (?, 0, ?)').run(taskId, '{}');
     db.prepare('INSERT INTO assignments VALUES (?, ?, ?, ?, ?, ?, NULL)').run(
@@ -189,11 +199,18 @@ test('full durability, bounded contention timeout and foreign keys are configure
     expect(
         store.read((db) => ({
             foreignKeys: db.prepare('PRAGMA foreign_keys').get().foreign_keys,
+            recursiveTriggers: db.prepare('PRAGMA recursive_triggers').get().recursive_triggers,
             synchronous: db.prepare('PRAGMA synchronous').get().synchronous,
             journalMode: db.prepare('PRAGMA journal_mode').get().journal_mode,
             timeout: db.prepare('PRAGMA busy_timeout').get().timeout,
         })),
-    ).toEqual({ foreignKeys: 1, synchronous: 2, journalMode: 'wal', timeout: 80 });
+    ).toEqual({
+        foreignKeys: 1,
+        recursiveTriggers: 1,
+        synchronous: 2,
+        journalMode: 'wal',
+        timeout: 80,
+    });
     expect(() =>
         store.write((db) =>
             db
@@ -295,6 +312,92 @@ test('assignment identity, evidence, transitions and request receipts are immuta
         StorageError,
     );
 });
+
+test.each([
+    [
+        'tasks revision',
+        "INSERT OR REPLACE INTO tasks VALUES ('unreferenced', 0, '{}')",
+        'retain task revision across assignments',
+    ],
+    [
+        'assignment identity',
+        "INSERT OR REPLACE INTO assignments SELECT assignment_id, task_id, workspace, 'ORCHESTRATED', definition_json, created_at, ended_at FROM assignments",
+        'immutable assignment',
+    ],
+    [
+        'active task uniqueness',
+        "INSERT OR REPLACE INTO assignments SELECT 'replacement', task_id, 'other-workspace', mode, definition_json, created_at, ended_at FROM assignments",
+        'immutable assignment',
+    ],
+    [
+        'active workspace uniqueness',
+        "INSERT OR REPLACE INTO assignments SELECT 'replacement', 'other-task', workspace, mode, definition_json, created_at, ended_at FROM assignments",
+        'immutable assignment',
+    ],
+    [
+        'evidence',
+        "INSERT OR REPLACE INTO evidence SELECT evidence_id, assignment_id, '{\"changed\":true}', 'changed-digest', created_at FROM evidence",
+        'immutable evidence',
+    ],
+    [
+        'history sequence',
+        "INSERT OR REPLACE INTO transitions SELECT sequence, task_id, assignment_id, revision + 1, 'replacement', payload_json, created_at FROM transitions",
+        'append-only history',
+    ],
+    [
+        'history task/revision uniqueness',
+        "INSERT OR REPLACE INTO transitions SELECT sequence + 1, task_id, assignment_id, revision, 'replacement', payload_json, created_at FROM transitions",
+        'append-only history',
+    ],
+    [
+        'request receipt',
+        'INSERT OR REPLACE INTO requests SELECT request_id, operation, normalized_json, context_json, digest, \'{"changed":true}\', created_at FROM requests',
+        'immutable request',
+    ],
+    [
+        'REPLACE shorthand',
+        'REPLACE INTO requests SELECT request_id, operation, normalized_json, context_json, digest, \'{"changed":true}\', created_at FROM requests',
+        'immutable request',
+    ],
+])(
+    'replacement cannot bypass %s protections on new or reopened connections',
+    (_name, sql, message) => {
+        const store = open();
+        const request = { requestId: 'replace-regression', operation: 'fixture', payload: {} };
+        const original = store.applyRequest(request, (db) => {
+            db.exec("INSERT INTO tasks VALUES ('unreferenced', 5, '{}'), ('other-task', 0, '{}')");
+            insertAssignment(db, 'task', 'assignment', store.paths.workspace);
+            db.prepare('INSERT INTO evidence VALUES (?, ?, ?, ?, ?)').run(
+                'evidence',
+                'assignment',
+                '{}',
+                'original-digest',
+                'now',
+            );
+            db.exec(
+                "INSERT INTO transitions (task_id, assignment_id, revision, operation, payload_json, created_at) VALUES ('task', 'assignment', 1, 'fixture', '{}', 'now')",
+            );
+            return { original: true };
+        });
+        const before = storageSnapshot(store);
+        // The pragma is connection-local: test both creation and opening the same DB
+        // from another real worktree, not merely the connection that created the schema.
+        for (const connection of [store, open(linked)]) {
+            expect(() =>
+                connection.write((db) => {
+                    db.exec("INSERT INTO metadata VALUES ('replace-marker', 'must roll back')");
+                    db.exec(sql);
+                }),
+            ).toThrow(expect.objectContaining({ code: 'STORAGE_ERROR', message }));
+            expect(storageSnapshot(connection)).toEqual(before);
+            expect(
+                store.applyRequest(request, () => {
+                    throw new Error('must replay original receipt');
+                }),
+            ).toEqual(original);
+        }
+    },
+);
 
 test('read transactions reject writes, nested transactions and asynchronous callbacks roll back', () => {
     const store = open();
