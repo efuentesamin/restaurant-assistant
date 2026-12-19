@@ -112,6 +112,113 @@ test('completed ancestry retained as legacy attestation, not invented approvals;
     expect(contents(directory)).toEqual(before);
 });
 
+test.each(['missing', 'foreign'])(
+    'COMPLETED to HOLD_BLOCKED refuses %s workspace and rolls back earlier imported records',
+    (kind) => {
+        const f = setup();
+        const workspace =
+            kind === 'missing' ? path.join(f.temporary, 'missing-worktree') : setup().one;
+        const directory = f.legacy({
+            A: f.record(),
+            B: { ...f.record('COMPLETED', workspace), commit: f.baseline },
+        });
+        const before = contents(directory);
+        expectCode(
+            () =>
+                f
+                    .service()
+                    .execute('migrate', { input: f.migration([f.mapping('A'), f.mapping('B')]) }),
+            kind === 'missing' ? 'INVALID_ARGUMENT' : 'ASSIGNMENT_MISMATCH',
+        );
+        assertEmptyImport(f);
+        expect(contents(directory)).toEqual(before);
+    },
+);
+
+test('COMPLETED to HOLD_BLOCKED verifies a current same-repository workspace', () => {
+    const f = setup();
+    f.legacy({ A: { ...f.record('COMPLETED', f.two), commit: f.baseline } });
+    f.service().execute('migrate', { input: f.migration([f.mapping('A')]) });
+    expect(f.service().execute('show', { id: 'A' }).task.record).toMatchObject({
+        status: 'BLOCKED',
+        requiresReconciliation: true,
+    });
+    expect(f.service().execute('status').activeAssignments).toMatchObject([
+        { taskId: 'A', workspace: fs.realpathSync(f.two) },
+    ]);
+});
+
+test.each(['missing', 'foreign'])(
+    'PRESERVE_COMPLETED retains %s historical workspace only as a closed assignment',
+    (kind) => {
+        const f = setup();
+        const workspace =
+            kind === 'missing' ? path.join(f.temporary, 'missing-worktree') : setup().one;
+        f.legacy({ A: { ...f.record('COMPLETED', workspace), commit: f.baseline } });
+        f.service().execute('migrate', {
+            input: f.migration([f.mapping('A', 'PRESERVE_COMPLETED')]),
+        });
+        const shown = f.service().execute('show', { id: 'A' });
+        expect(shown.task.record.legacyRecord.worktree).toBe(workspace);
+        expect(shown.assignment.endedAt).toEqual(expect.any(String));
+        expect(f.service().execute('status').activeAssignments).toEqual([]);
+    },
+);
+
+test('IMPLEMENTED at baseline refuses phase preservation with full rollback; explicit HOLD_BLOCKED remains possible', () => {
+    const f = setup();
+    const directory = f.legacy({
+        A: { ...f.record('COMPLETED'), commit: f.baseline },
+        B: {
+            ...f.record('IMPLEMENTED', f.two),
+            candidate: f.baseline,
+            evidence: 'Legacy text does not prove advancement',
+        },
+    });
+    const before = contents(directory);
+    expectCode(
+        () =>
+            f.service().execute('migrate', {
+                input: f.migration([
+                    f.mapping('A', 'PRESERVE_COMPLETED'),
+                    f.mapping('B', 'PRESERVE_ACTIVE_PHASE'),
+                ]),
+            }),
+        'INVALID_ARGUMENT',
+    );
+    assertEmptyImport(f);
+    expect(contents(directory)).toEqual(before);
+    f.service().execute('migrate', {
+        input: f.migration([f.mapping('A', 'PRESERVE_COMPLETED'), f.mapping('B')]),
+    });
+    expect(f.service().execute('show', { id: 'B' }).task.record).toMatchObject({
+        status: 'BLOCKED',
+        candidateCommit: null,
+        requiresReconciliation: true,
+        legacyRecord: { candidate: f.baseline },
+    });
+});
+
+test('IMPLEMENTED with a clean candidate strictly beyond baseline may preserve its legacy phase', () => {
+    const f = setup();
+    fs.mkdirSync(path.join(f.two, 'src/b'), { recursive: true });
+    fs.writeFileSync(path.join(f.two, 'src/b/implementation.txt'), 'Fixture implementation\n');
+    git(f.two, 'add', '.');
+    git(f.two, 'commit', '-m', 'test: candidate advances beyond baseline');
+    const candidate = git(f.two, 'rev-parse', 'HEAD');
+    f.legacy({
+        B: { ...f.record('IMPLEMENTED', f.two), candidate, evidence: 'Legacy attestation only' },
+    });
+    f.service().execute('migrate', {
+        input: f.migration([f.mapping('B', 'PRESERVE_ACTIVE_PHASE')]),
+    });
+    expect(f.service().execute('show', { id: 'B' }).task.record).toMatchObject({
+        status: 'IMPLEMENTED',
+        candidateCommit: candidate,
+        requiresReconciliation: true,
+    });
+});
+
 test('completion dependencies validated topologically even if source order is reversed', () => {
     const f = setup({
         tasks: [task('A', ['a']), task('B', ['b'], ['A']), task('C', ['c'], ['B'])],

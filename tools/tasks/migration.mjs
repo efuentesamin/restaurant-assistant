@@ -311,11 +311,16 @@ export function importMigration(db, paths, git, input, analysis) {
         const revision =
             (db.prepare('SELECT revision FROM tasks WHERE task_id = ?').get(id)?.revision ?? 0) + 1;
         const assignmentId = randomUUID();
+        let status = release
+            ? 'RELEASED'
+            : mapping.decision === 'PRESERVE_COMPLETED'
+              ? 'COMPLETED'
+              : 'BLOCKED';
         let workspace,
             head = null,
             dirty = false,
             branch = null;
-        if (release || record.status === 'COMPLETED') {
+        if (status === 'RELEASED' || status === 'COMPLETED') {
             // Historical paths may no longer exist; preserve them as historical facts only.
             workspace = fs.existsSync(record.worktree)
                 ? fs.realpathSync(record.worktree)
@@ -336,13 +341,11 @@ export function importMigration(db, paths, git, input, analysis) {
                 git.ancestor(previous.validatedCommit, analysis.targetCommit)
             );
         });
-        let status = release ? 'RELEASED' : 'BLOCKED';
         if (!release && mapping.decision === 'PRESERVE_COMPLETED') {
             if (!validCompletion || !dependenciesValid)
                 reject('DEPENDENCIES_NOT_COMPLETED', 'Cannot preserve invalid legacy completion', {
                     id,
                 });
-            status = 'COMPLETED';
         } else if (!release && mapping.decision === 'PRESERVE_ACTIVE_PHASE') {
             // Ambiguous review/block states need a later, explicit lifecycle reconciliation.
             if (
@@ -357,6 +360,7 @@ export function importMigration(db, paths, git, input, analysis) {
                 !dependenciesValid ||
                 (record.status === 'IMPLEMENTED' &&
                     (!record.candidate ||
+                        record.candidate === record.baseline ||
                         record.candidate !== head ||
                         dirty ||
                         !record.evidence ||
