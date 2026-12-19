@@ -33,7 +33,7 @@ function invalid(message) {
 }
 
 function nonempty(value, name) {
-    if (typeof value !== 'string' || !value.trim()) invalid(`${name} must be nonempty`);
+    if (typeof value !== 'string' || value.length === 0) invalid(`${name} must be nonempty`);
 }
 
 // Only JSON values are accepted: no implicit dropping/coercion of request fields.
@@ -140,6 +140,27 @@ export function openDevelopmentStore(options) {
                 inspection.close();
             }
         }
+        if (options.readOnly) {
+            if (!fs.existsSync(paths.databasePath))
+                throw new StorageError(
+                    'NOT_INITIALIZED',
+                    'Development database is not initialized',
+                );
+            db = new DatabaseSync(paths.databasePath, { readOnly: true });
+            db.exec(
+                `PRAGMA busy_timeout = ${busyTimeoutMs}; PRAGMA foreign_keys = ON; PRAGMA query_only = ON;`,
+            );
+            checkVersion(db);
+            if (
+                db.prepare("SELECT value FROM metadata WHERE key = 'repository'").get()?.value !==
+                paths.commonDirectory
+            )
+                throw new StorageError(
+                    'STORAGE_ERROR',
+                    'Database belongs to another Git common directory',
+                );
+            return new DevelopmentStore(db, paths);
+        }
         fs.mkdirSync(paths.directory, { recursive: true, mode: 0o700 });
         // Refuse symlink redirection out of the isolated development directory.
         if (
@@ -213,7 +234,7 @@ class DevelopmentStore {
         this.paths = Object.freeze(paths);
     }
 
-    #transaction(write, callback) {
+    #transaction(write, callback, { beforeCommit, afterCommit } = {}) {
         if (this.#closed || this.#inTransaction || this.#backingUp)
             throw new StorageError(
                 'STORAGE_ERROR',
@@ -228,8 +249,10 @@ class DevelopmentStore {
             const result = callback(this.#db);
             if (result && typeof result.then === 'function')
                 invalid('Storage callbacks must be synchronous');
+            beforeCommit?.();
             this.#db.exec('COMMIT');
             begun = false;
+            afterCommit?.(result);
             return result;
         } catch (error) {
             if (begun) this.#db.exec('ROLLBACK');
@@ -241,14 +264,14 @@ class DevelopmentStore {
     }
 
     // Trusted internal synchronous SQL callbacks only; lifecycle validation comes in H11-02+.
-    write(callback) {
-        return this.#transaction(true, callback);
+    write(callback, hooks) {
+        return this.#transaction(true, callback, hooks);
     }
     read(callback) {
         return this.#transaction(false, callback);
     }
 
-    applyRequest({ requestId, operation, payload }, mutate) {
+    applyRequest({ requestId, operation, payload }, mutate, hooks = {}) {
         nonempty(requestId, 'requestId');
         nonempty(operation, 'operation');
         const normalized = canonicalJson(payload);
@@ -263,37 +286,49 @@ class DevelopmentStore {
                 context: JSON.parse(context),
             }),
         );
-        return this.write((db) => {
-            // Replay precedes all mutable preconditions in the caller's callback.
-            const receipt = db
-                .prepare('SELECT * FROM requests WHERE request_id = ?')
-                .get(requestId);
-            if (receipt) {
-                if (
-                    receipt.digest !== fingerprint ||
-                    receipt.operation !== operation ||
-                    receipt.normalized_json !== normalized ||
-                    receipt.context_json !== context
-                )
-                    throw new StorageError(
-                        'IDEMPOTENCY_CONFLICT',
-                        'Request ID reused with different semantics',
-                    );
-                return JSON.parse(receipt.response_json);
-            }
-            const response = mutate(db);
-            const responseJson = canonicalJson(response);
-            db.prepare('INSERT INTO requests VALUES (?, ?, ?, ?, ?, ?, ?)').run(
-                requestId,
-                operation,
-                normalized,
-                context,
-                fingerprint,
-                responseJson,
-                new Date().toISOString(),
-            );
-            return JSON.parse(responseJson);
-        });
+        let fresh = false;
+        return this.write(
+            (db) => {
+                // Replay precedes all mutable preconditions in the caller's callback.
+                const receipt = db
+                    .prepare('SELECT * FROM requests WHERE request_id = ?')
+                    .get(requestId);
+                if (receipt) {
+                    if (
+                        receipt.digest !== fingerprint ||
+                        receipt.operation !== operation ||
+                        receipt.normalized_json !== normalized ||
+                        receipt.context_json !== context
+                    )
+                        throw new StorageError(
+                            'IDEMPOTENCY_CONFLICT',
+                            'Request ID reused with different semantics',
+                        );
+                    return JSON.parse(receipt.response_json);
+                }
+                fresh = true;
+                const response = mutate(db);
+                const responseJson = canonicalJson(response);
+                db.prepare('INSERT INTO requests VALUES (?, ?, ?, ?, ?, ?, ?)').run(
+                    requestId,
+                    operation,
+                    normalized,
+                    context,
+                    fingerprint,
+                    responseJson,
+                    new Date().toISOString(),
+                );
+                return JSON.parse(responseJson);
+            },
+            {
+                beforeCommit: () => {
+                    if (fresh) hooks.beforeCommit?.();
+                },
+                afterCommit: (result) => {
+                    if (fresh) hooks.afterCommit?.(result);
+                },
+            },
+        );
     }
 
     initialize({ requestId, targetRef, observationRef }) {
