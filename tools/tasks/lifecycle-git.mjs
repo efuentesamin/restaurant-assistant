@@ -54,6 +54,25 @@ export function checkScope(files, scope) {
 export function lineage(git, target) {
     return git.run('rev-list', '--first-parent', target).trim().split('\n');
 }
+export function assertUnintegratedCandidate(git, baseline, candidate, target) {
+    // First-parent commits are the assigned branch's own progression. Target
+    // history imported through a merge's second parent is not an implementation.
+    const own = git
+        .run('rev-list', '--first-parent', candidate, `^${baseline}`)
+        .trim()
+        .split('\n')
+        .filter(Boolean);
+    const incorporated = new Set(
+        git.run('rev-list', target, `^${baseline}`).trim().split('\n').filter(Boolean),
+    );
+    const observed = own.find((commit) => incorporated.has(commit));
+    if (git.ancestor(candidate, target) || observed)
+        reject(
+            'INTEGRATION_NOT_VERIFIED',
+            'Implementation history already incorporated into target requires human reconciliation',
+            { candidateCommit: candidate, incorporatedCommit: observed ?? candidate },
+        );
+}
 export function verifyIntegration(git, record, integration, meta, target) {
     if (integration.targetRef !== meta.targetRef)
         reject('INTEGRATION_NOT_VERIFIED', 'Wrong logical integration target');
@@ -76,6 +95,9 @@ export function verifyIntegration(git, record, integration, meta, target) {
             'INTEGRATION_NOT_VERIFIED',
             'Expected exact candidate as second parent of a two-parent merge on target first-parent history',
         );
+    // The ordinary merge may introduce the implementation, but its first parent
+    // must not already contain an earlier, unrecorded integration of that work.
+    assertUnintegratedCandidate(git, record.baseline, record.candidateCommit, parents[0]);
     checkScope(changedPaths(git, parents[0], integration.mergeCommit), record.effectiveScope);
     return parents[0];
 }

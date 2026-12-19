@@ -10,6 +10,7 @@ import {
     verifyIntegration,
     validateD08,
     workspaceGit,
+    assertUnintegratedCandidate,
 } from './lifecycle-git.mjs';
 import { equalJson } from './validation-policy.mjs';
 
@@ -58,6 +59,23 @@ function pullRequest(record, candidate, result, meta, mandatory, expectedReposit
     }
     return pr;
 }
+function assertFindingObligation(old, current) {
+    for (const key of ['severity', 'category', 'description', 'impact', 'requiredAction'])
+        if (old[key] !== current[key]) invalid('Existing finding obligation was rewritten');
+}
+function assertHistoricalFindingIdentities(db, assignmentId, incoming) {
+    if (!incoming.length) return;
+    const byId = new Map(incoming.map((finding) => [finding.id, finding]));
+    for (const row of db
+        .prepare('SELECT payload_json FROM evidence WHERE assignment_id = ?')
+        .all(assignmentId)) {
+        const output = JSON.parse(row.payload_json).result?.output;
+        for (const old of [...(output?.findings ?? []), ...(output?.integrationFindings ?? [])]) {
+            const current = byId.get(old.id);
+            if (current) assertFindingObligation(old, current);
+        }
+    }
+}
 function reviewFindings(previous, incoming) {
     if (new Set(incoming.map((finding) => finding.id)).size !== incoming.length)
         invalid('Duplicated finding identity');
@@ -65,8 +83,7 @@ function reviewFindings(previous, incoming) {
     for (const old of previous) {
         const current = byId.get(old.id);
         if (!current) invalid('Previous finding was omitted');
-        for (const key of ['severity', 'category', 'description', 'impact', 'requiredAction'])
-            if (old[key] !== current[key]) invalid('Existing finding obligation was rewritten');
+        assertFindingObligation(old, current);
     }
     const ranks = { LOW: 0, MEDIUM: 1, HIGH: 2, BLOCKER: 3 };
     function resolved(finding, seen = new Set()) {
@@ -148,15 +165,8 @@ export function applyLifecycle({
         reject('DEPENDENCIES_NOT_COMPLETED', 'Dependencies no longer valid');
     if (record.mode !== assignment.mode) invalid('Projection/assignment mode mismatch');
     const priorCandidate = record.candidateCommit ?? record.predecessorCandidate;
-    if (
-        !['integrated', 'complete'].includes(input.command) &&
-        priorCandidate &&
-        git.ancestor(priorCandidate, targetCommit)
-    )
-        reject(
-            'INTEGRATION_NOT_VERIFIED',
-            'Unexpected pre-approval/invalidation integration requires H11-04 reconciliation',
-        );
+    if (!['integrated', 'complete'].includes(input.command) && priorCandidate)
+        assertUnintegratedCandidate(git, record.baseline, priorCandidate, targetCommit);
     if (assignment.mode === 'ORCHESTRATED' && input.actor.role !== 'COORDINATOR')
         reject('HUMAN_AUTHORIZATION_REQUIRED', 'Only coordinator records orchestrated transitions');
     let next = { ...record },
@@ -180,6 +190,7 @@ export function applyLifecycle({
         candidateSnapshot(assignment, record, paths, candidate);
         if (!git.ancestor(record.baseline, candidate))
             reject('INVALID_BASELINE', 'Candidate does not contain frozen baseline');
+        assertUnintegratedCandidate(git, record.baseline, candidate, targetCommit);
         const files = changedPaths(git, record.baseline, candidate);
         if (
             !files.length ||
@@ -484,6 +495,11 @@ export function applyLifecycle({
                 'HUMAN_AUTHORIZATION_REQUIRED',
                 'Manual evidence requires its producer role/identity and exact snapshot caller',
             );
+        assertHistoricalFindingIdentities(
+            db,
+            input.assignmentId,
+            execution.result.output.findings ?? execution.result.output.integrationFindings ?? [],
+        );
         evidenceId = randomUUID();
         db.prepare('INSERT INTO evidence VALUES (?, ?, ?, ?, ?)').run(
             evidenceId,

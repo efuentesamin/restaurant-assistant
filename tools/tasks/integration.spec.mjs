@@ -17,6 +17,33 @@ afterEach(() => {
     fixtures.length = 0;
 });
 const expectCode = (callback, code) => expect(callback).toThrow(expect.objectContaining({ code }));
+function durableState(f) {
+    const store = f.store();
+    try {
+        return store.read((db) =>
+            Object.fromEntries(
+                ['tasks', 'assignments', 'evidence', 'transitions', 'requests'].map((table) => [
+                    table,
+                    db.prepare(`SELECT * FROM ${table}`).all(),
+                ]),
+            ),
+        );
+    } finally {
+        store.close();
+    }
+}
+function correctedFixture() {
+    const f = lifecycleFixture();
+    fixtures.push(f);
+    f.implement();
+    f.review({ decision: 'CHANGES_REQUESTED', findings: [finding()] });
+    f.mutate('resume', { reason: 'Correct historical obligation', resolution: null });
+    f.commit();
+    f.accept(f.prepare('CORRECTION'));
+    f.review({ findings: [finding('F1', 'HIGH', 'RESOLVED')] });
+    f.merge();
+    return f;
+}
 function fact(f, mergeCommit) {
     return {
         method: 'MERGE_COMMIT',
@@ -154,6 +181,142 @@ test('unexpected merge before independent approval cannot be retroactively appro
         'INTEGRATION_NOT_VERIFIED',
     );
     expect(f.view().task.record.status).toBe('IMPLEMENTED');
+});
+
+test.each(['MANUAL', 'ORCHESTRATED'])(
+    'unregistered earlier implementation merged before %s candidate advancement requires reconciliation',
+    (mode) => {
+        const f = lifecycleFixture({ mode });
+        fixtures.push(f);
+        const earlier = f.commit();
+        git(
+            f.repository,
+            'merge',
+            '--no-ff',
+            'fixture-one',
+            '-m',
+            'test: premature unregistered ancestor',
+        );
+        const candidate = f.commit();
+        expect(candidate).not.toBe(earlier);
+        const attempt = f.prepare('IMPLEMENTATION');
+        const before = durableState(f);
+        expectCode(() => f.accept(attempt), 'INTEGRATION_NOT_VERIFIED');
+        expect(durableState(f)).toEqual(before);
+        expect(f.view().task.record.status).toBe('IN_PROGRESS');
+        expect(
+            f
+                .service()
+                .execute('ready')
+                .tasks.map((task) => task.id),
+        ).not.toContain('D');
+    },
+);
+
+test('review refuses a registered candidate whose older implementation commit was subsequently merged early', () => {
+    const f = lifecycleFixture();
+    fixtures.push(f);
+    const earlier = f.commit();
+    f.commit();
+    f.accept(f.prepare('IMPLEMENTATION'));
+    git(f.repository, 'merge', '--no-ff', earlier, '-m', 'test: partial merge after registration');
+    const before = durableState(f);
+    expectCode(
+        () => f.mutate('start-review', { candidateCommit: f.view().task.record.candidateCommit }),
+        'INTEGRATION_NOT_VERIFIED',
+    );
+    expect(durableState(f)).toEqual(before);
+    expect(f.view().task.record.status).toBe('IMPLEMENTED');
+});
+
+test('ordinary merge registration cannot conceal an earlier partial integration after technical approval', () => {
+    const f = lifecycleFixture();
+    fixtures.push(f);
+    const earlier = f.commit();
+    f.commit();
+    f.accept(f.prepare('IMPLEMENTATION'));
+    f.review();
+    git(
+        f.repository,
+        'merge',
+        '--no-ff',
+        earlier,
+        '-m',
+        'test: partial integration before ordinary merge',
+    );
+    const integration = f.merge(false);
+    const before = durableState(f);
+    expectCode(
+        () =>
+            f.mutate('integrated', {
+                candidateCommit: f.view().task.record.candidateCommit,
+                integration,
+            }),
+        'INTEGRATION_NOT_VERIFIED',
+    );
+    expect(durableState(f)).toEqual(before);
+    expect(f.view().task.record.status).toBe('REVIEW_APPROVED');
+});
+
+test('importing unrelated target history into the assigned branch is not mistaken for premature implementation integration', () => {
+    const f = lifecycleFixture();
+    fixtures.push(f);
+    f.commit();
+    git(f.repository, 'commit', '--allow-empty', '-m', 'test: unrelated target progression');
+    git(f.one, 'merge', '--no-ff', 'dev', '-m', 'test: import target history');
+    f.accept(f.prepare('IMPLEMENTATION'));
+    f.review();
+    f.merge();
+    f.accept(f.prepare('INTEGRATION_VALIDATION'));
+    expect(f.view().task.record.status).toBe('COMPLETED');
+});
+
+test.each(['severity', 'category', 'description', 'impact', 'requiredAction'])(
+    'integrated findings cannot rewrite assignment-wide historical %s',
+    (field) => {
+        const f = correctedFixture();
+        const reused = finding('F1', 'LOW');
+        // Isolate each immutable field; LOW avoids a separate mandatory-finding rejection.
+        if (field !== 'severity') {
+            reused.severity = 'HIGH';
+            reused.status = 'RESOLVED';
+            reused[field] = field === 'category' ? 'SECURITY' : 'Different historical obligation';
+        }
+        const attempt = f.prepare('INTEGRATION_VALIDATION', { findings: [reused] });
+        const before = durableState(f);
+        expectCode(() => f.accept(attempt), 'INVALID_EVIDENCE');
+        expect(durableState(f)).toEqual(before);
+        expect(f.view().task.record.status).toBe('INTEGRATED');
+        expect(
+            f
+                .service()
+                .execute('ready')
+                .tasks.map((task) => task.id),
+        ).not.toContain('D');
+    },
+);
+
+test.each(['omitted-resolved', 'unchanged-resolved', 'new-low'])(
+    'integrated findings allow %s without requiring all old resolved IDs',
+    (kind) => {
+        const f = correctedFixture();
+        const findings =
+            kind === 'omitted-resolved'
+                ? []
+                : kind === 'unchanged-resolved'
+                  ? [finding('F1', 'HIGH', 'RESOLVED')]
+                  : [finding('I2', 'LOW')];
+        f.accept(f.prepare('INTEGRATION_VALIDATION', { findings }));
+        expect(f.view().task.record.status).toBe('COMPLETED');
+    },
+);
+
+test('reopening the unchanged historical HIGH obligation remains blocking at integrated validation', () => {
+    const f = correctedFixture();
+    const attempt = f.prepare('INTEGRATION_VALIDATION', { findings: [finding()] });
+    const before = durableState(f);
+    expectCode(() => f.accept(attempt), 'REVIEW_REQUIRED');
+    expect(durableState(f)).toEqual(before);
 });
 
 test('candidate movement after approval or integration rejects registration/completion', () => {
