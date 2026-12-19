@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { failure, inputs, parseJson, reject, success } from './contracts.mjs';
 import { CAPABILITIES, taskService } from './task-service.mjs';
+import { lifecycleCommands, resultCommands } from './execution-contracts.mjs';
 
 export function parseArguments(args) {
     const flags = new Map(),
@@ -9,6 +10,7 @@ export function parseArguments(args) {
     const valued = new Set([
         '--development',
         '--input',
+        '--execution-spec',
         '--api-version',
         '--target-ref',
         '--observation-ref',
@@ -37,7 +39,7 @@ export function parseArguments(args) {
         reject('UNSUPPORTED_VERSION', 'Only API 1.1 is supported in development mode', {}, 2);
     if (!flags.has('--development'))
         reject('INVALID_ARGUMENT', 'Explicit development namespace required', {}, 2);
-    const idCommand = ['show', 'history', 'reserve'].includes(command);
+    const idCommand = ['show', 'history', 'reserve', ...lifecycleCommands].includes(command);
     if (positional.length > (idCommand ? 2 : 1) || (idCommand && !id))
         reject('INVALID_ARGUMENT', 'Unexpected or missing positional argument', {}, 2);
     const dryRun = flags.has('--dry-run');
@@ -53,7 +55,17 @@ export function parseArguments(args) {
             {},
             2,
         );
+    if (flags.has('--execution-spec') !== resultCommands.includes(command))
+        reject(
+            'INVALID_ARGUMENT',
+            resultCommands.includes(command)
+                ? 'Result mutation requires --execution-spec FILE'
+                : 'Command does not accept --execution-spec',
+            {},
+            2,
+        );
     return {
+        executionSpecFile: flags.get('--execution-spec'),
         command,
         id,
         dryRun,

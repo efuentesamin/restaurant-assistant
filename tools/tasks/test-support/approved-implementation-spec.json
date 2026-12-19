@@ -1,0 +1,67 @@
+{
+    "schemaVersion": 1,
+    "executionId": "execution-1",
+    "attemptId": "attempt-1",
+    "type": "IMPLEMENTATION",
+    "mode": "ORCHESTRATED",
+    "task": {
+        "id": "F01-T01",
+        "assignmentId": "assignment-1",
+        "expectedRevision": 1,
+        "registryCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "specPath": "docs/implementation/tasks/F01/F01-T01.md",
+        "specDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "criteria": [
+            {
+                "id": "AC-01",
+                "description": "Example criterion (not a real task spec)",
+                "required": true
+            }
+        ]
+    },
+    "repository": {
+        "targetRef": "refs/heads/dev",
+        "baselineCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "branchRef": "refs/heads/task/F01-T01"
+    },
+    "workspace": {
+        "path": "/example/worktree",
+        "expectedHead": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "scope": {
+        "allowedPaths": ["tools"]
+    },
+    "authorization": {
+        "modifyFiles": true,
+        "createCommits": true,
+        "pushAssignedBranch": true,
+        "createDraftPullRequest": true,
+        "updateDraftPullRequest": true,
+        "mergePullRequest": false,
+        "extendScope": false,
+        "forcePush": false,
+        "modifyTarget": false,
+        "approvePullRequest": false,
+        "markReady": false
+    },
+    "validation": {
+        "policyCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policyDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "requirements": [
+            {
+                "id": "toolchain-smoke",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Illustrative smoke check"
+            }
+        ]
+    },
+    "result": {
+        "schemaVersion": 1,
+        "path": "/example/data/attempt-1/result.json"
+    },
+    "inputs": {},
+    "recovery": null
+}

@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { canonicalJson } from './storage.mjs';
+import { resolvePolicy } from './validation-policy.mjs';
 import {
     parse,
     parseJson,
@@ -42,7 +43,11 @@ export function gitContext(cwd) {
     };
     const hashLength = run('rev-parse', '--show-object-format').trim() === 'sha256' ? 64 : 40;
     const verifySha = (value) => {
-        if (typeof value !== 'string' || !new RegExp(`^[a-f0-9]{${hashLength}}$`).test(value))
+        if (
+            typeof value !== 'string' ||
+            value.length !== hashLength ||
+            !new RegExp(`^[a-f0-9]{${hashLength}}$`).test(value)
+        )
             reject('INVALID_ARGUMENT', 'Noncanonical Git object ID', {}, 2);
         return value;
     };
@@ -95,7 +100,8 @@ export function readRegistry(git, targetCommit) {
         parseJson(source.content, 'INVALID_REGISTRY'),
         'INVALID_REGISTRY',
     );
-    const byId = new Map();
+    const byId = new Map(),
+        specContents = new Map();
     const casePaths = [];
     const checkCase = (file) => casePaths.push(file);
     for (const task of registry.tasks) {
@@ -106,7 +112,10 @@ export function readRegistry(git, targetCommit) {
         task.dependencies = task.dependencies.toSorted();
         task.scope.forEach(checkCase);
         const spec = task.spec ? git.blob(targetCommit, `docs/implementation/${task.spec}`) : null;
-        if (spec) checkCase(spec.path);
+        if (spec) {
+            checkCase(spec.path);
+            specContents.set(task.id, spec.content);
+        }
         byId.set(task.id, {
             ...task,
             specIdentity: spec ? { path: spec.path, objectId: spec.objectId } : null,
@@ -152,15 +161,19 @@ export function readRegistry(git, targetCommit) {
         }
         collect(id);
         const mapping = policy && Object.hasOwn(policy.tasks, id) ? policy.tasks[id] : null;
-        const policyIdentity = mapping
-            ? {
-                  path: POLICY_PATH,
-                  mapping,
-                  profiles: Object.fromEntries(
-                      mapping.profiles.toSorted().map((key) => [key, policy.profiles[key]]),
-                  ),
-              }
-            : null;
+        const resolved = resolvePolicy(policy, task, specContents.get(task.id));
+        const policyIdentity =
+            mapping && resolved
+                ? {
+                      path: POLICY_PATH,
+                      mapping,
+                      resolved,
+                      pullRequestRepository: policy.pullRequestRepository ?? null,
+                      profiles: Object.fromEntries(
+                          mapping.profiles.toSorted().map((key) => [key, policy.profiles[key]]),
+                      ),
+                  }
+                : null;
         return {
             task,
             dependencyGraph: [...closure.values()].toSorted((a, b) => a.id.localeCompare(b.id)),

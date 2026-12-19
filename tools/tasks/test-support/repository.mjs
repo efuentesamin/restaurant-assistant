@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -37,6 +38,7 @@ export function fixture({
         { ...task('U', ['src/u'], [], 6), spec: null },
     ],
     policy = true,
+    files = {},
 } = {}) {
     const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'restaurant-h11-02-'));
     const repository = path.join(temporary, 'repository');
@@ -56,10 +58,11 @@ export function fixture({
             fs.mkdirSync(path.dirname(file), { recursive: true });
             fs.writeFileSync(file, `# ${item.id}\nFixture specification\n`);
         }
-    if (policy)
-        json('docs/implementation/harness-v1.1/validation-policy.json', {
+    if (policy) {
+        const document = {
             schemaVersion: 1,
             status: 'APPROVED',
+            pullRequestRepository: 'fixture/restaurant',
             profiles: {
                 FIXTURE: {
                     implementation: ['fixture-test'],
@@ -67,13 +70,64 @@ export function fixture({
                     integrationValidation: ['fixture-integrated-test'],
                 },
             },
+            checks: Object.fromEntries(
+                ['fixture-test', 'fixture-review', 'fixture-integrated-test'].map((id) => [
+                    id,
+                    {
+                        id,
+                        required: true,
+                        commandKind: 'ASSESSMENT',
+                        command: null,
+                        allowNotApplicable: false,
+                        applicabilityProofRule: null,
+                        description: 'Synthetic fixture assessment, not product validation',
+                    },
+                ]),
+            ),
+            specDigests: Object.fromEntries(
+                tasks
+                    .filter((item) => item.spec)
+                    .map((item) => [
+                        item.id,
+                        createHash('sha256')
+                            .update(
+                                fs.readFileSync(
+                                    path.join(repository, 'docs/implementation', item.spec),
+                                ),
+                            )
+                            .digest('hex'),
+                    ]),
+            ),
+            criteria: Object.fromEntries(
+                tasks.map((item) => [
+                    item.id,
+                    [
+                        {
+                            id: 'fixture-criterion',
+                            description: 'Fixture specification',
+                            required: true,
+                            reference: 'Fixture specification',
+                        },
+                    ],
+                ]),
+            ),
             tasks: Object.fromEntries(
                 tasks.map((item) => [
                     item.id,
                     { profiles: ['FIXTURE'], visualApprovalRequired: false },
                 ]),
             ),
-        });
+        };
+        json(
+            'docs/implementation/harness-v1.1/validation-policy.json',
+            typeof policy === 'function' ? policy(document) : document,
+        );
+    }
+    for (const [file, content] of Object.entries(files)) {
+        const destination = path.join(repository, file);
+        fs.mkdirSync(path.dirname(destination), { recursive: true });
+        fs.writeFileSync(destination, content);
+    }
     git(repository, 'add', '.');
     git(repository, 'commit', '-m', 'test: disposable target baseline');
     git(repository, 'worktree', 'add', '-b', 'fixture-one', one, 'dev');

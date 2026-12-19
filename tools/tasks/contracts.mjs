@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import path from 'node:path';
 import { StorageError } from './storage.mjs';
+import { lifecycleInputs } from './execution-contracts.mjs';
 
 export class TaskError extends StorageError {
     constructor(code, message, details = {}, exitCode) {
@@ -59,6 +60,7 @@ function recordOf(valueSchema) {
 }
 const refs = { targetRef: text, observationRef: text };
 export const inputs = {
+    ...lifecycleInputs,
     init: z.strictObject({ command: z.literal('init'), requestId: text, ...refs }),
     reserve: z.strictObject({
         command: z.literal('reserve'),
@@ -98,7 +100,7 @@ export const registrySchema = z.strictObject({
     ),
 });
 // Development policy mapping, deliberately not installed for any product task.
-// Checks are pinned identifiers here; executing/resolving them belongs to H11-03.
+// Profile selection, check catalogs and criterion anchors are target-pinned; no inference from candidate claims.
 const checks = z.strictObject({
     implementation: z.array(text).min(1),
     review: z.array(text).min(1),
@@ -107,13 +109,53 @@ const checks = z.strictObject({
 export const policySchema = z.strictObject({
     schemaVersion: z.literal(1),
     status: z.literal('APPROVED'),
+    pullRequestRepository: z
+        .string()
+        .regex(/^[^/\s]+\/[^/\s]+$/)
+        .optional(),
     profiles: recordOf(checks),
     tasks: recordOf(
         z.strictObject({
             profiles: z.array(text).min(1),
             visualApprovalRequired: z.boolean(),
+            additionalChecks: z
+                .strictObject({
+                    implementation: z.array(text),
+                    review: z.array(text),
+                    integrationValidation: z.array(text),
+                })
+                .optional(),
         }),
     ),
+    checks: recordOf(
+        z.strictObject({
+            id: text,
+            required: z.boolean(),
+            commandKind: z.enum(['EXECUTABLE', 'ASSESSMENT']),
+            command: text.nullable(),
+            allowNotApplicable: z.boolean(),
+            applicabilityProofRule: text.nullable(),
+            applicabilityContext: z.strictObject({ project: text, target: text }).optional(),
+            description: text,
+        }),
+    ).optional(),
+    specDigests: recordOf(z.string().regex(/^[a-f0-9]{64}$/)).optional(),
+    criteria: recordOf(
+        z
+            .array(
+                z.strictObject({
+                    id: text,
+                    description: text,
+                    required: z.boolean(),
+                    reference: text,
+                    requiredPhases: z
+                        .array(z.enum(['implementation', 'review', 'integrationValidation']))
+                        .min(1)
+                        .optional(),
+                }),
+            )
+            .min(1),
+    ).optional(),
 });
 export const legacyRecordSchema = z
     .object({
@@ -147,6 +189,9 @@ export const projectionSchema = z
             'IN_PROGRESS',
             'IMPLEMENTED',
             'IN_REVIEW',
+            'CHANGES_REQUESTED',
+            'REVIEW_APPROVED',
+            'INTEGRATED',
             'BLOCKED',
             'COMPLETED',
             'RELEASED',

@@ -1,0 +1,74 @@
+{
+    "schemaVersion": 1,
+    "executionId": "execution-1",
+    "attemptId": "attempt-1",
+    "type": "IMPLEMENTATION",
+    "taskId": "F01-T01",
+    "assignmentId": "assignment-1",
+    "expectedRevision": 1,
+    "specDigest": "38a98652a75d70ca3efe5b9e8709deee68e0a49191982f8b585fc347f4c9a87e",
+    "producedBy": {
+        "role": "IMPLEMENTER",
+        "id": "pi"
+    },
+    "outcome": "SUCCEEDED",
+    "summary": "Illustrative schema fixture only",
+    "startedAt": "2026-12-18T12:00:00Z",
+    "finishedAt": "2026-12-18T12:01:00Z",
+    "checks": [
+        {
+            "id": "toolchain-smoke",
+            "command": "example-smoke-check",
+            "workingDirectory": "/example/worktree",
+            "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "outcome": "PASSED",
+            "exitCode": 0,
+            "durationMs": 1000,
+            "summary": "Synthetic evidence, not a real test execution",
+            "artifactRefs": [],
+            "trust": "ATTESTED"
+        }
+    ],
+    "acceptanceCriteria": [
+        {
+            "criterionId": "AC-01",
+            "status": "SATISFIED",
+            "summary": "Synthetic",
+            "implementationRefs": ["tools/example.ts"],
+            "testRefs": ["tools/example.test.ts"],
+            "checkRefs": ["toolchain-smoke"]
+        }
+    ],
+    "partialEffects": {
+        "workspaceModified": false,
+        "commitsCreated": ["bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],
+        "remoteBranchPublished": true,
+        "pullRequest": {
+            "repository": "example/project",
+            "number": 42,
+            "headRef": "task/F01-T01",
+            "baseRef": "dev",
+            "headCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "draft": true
+        },
+        "knownPaths": ["tools/example.ts"]
+    },
+    "output": {
+        "candidateCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "changedPaths": ["tools/example.ts"],
+        "pullRequest": {
+            "repository": "example/project",
+            "number": 42,
+            "headRef": "task/F01-T01",
+            "baseRef": "dev",
+            "headCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "draft": true
+        },
+        "resolvedFindings": [],
+        "knownLimitations": [],
+        "visualArtifacts": []
+    },
+    "failure": null,
+    "block": null,
+    "decisionRequest": null
+}

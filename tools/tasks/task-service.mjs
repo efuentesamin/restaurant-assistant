@@ -12,8 +12,12 @@ import {
     assignmentConflict,
 } from './task-state.mjs';
 import { analyzeMigration, legacySources, importMigration } from './migration.mjs';
+import { lifecycleCommands, resultCommands } from './execution-contracts.mjs';
+import { applyLifecycle } from './lifecycle.mjs';
+import { lineage } from './lifecycle-git.mjs';
 
 export const CAPABILITIES = [
+    ...lifecycleCommands,
     'info',
     'status',
     'show',
@@ -55,7 +59,11 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
         git.validateRef(meta.targetRef, true);
         git.validateRef(meta.observationRef);
         const targetCommit = git.commit(meta.observationRef);
-        if (meta.observedTargetCommit && !git.ancestor(meta.observedTargetCommit, targetCommit))
+        if (
+            meta.observedTargetCommit &&
+            (!git.ancestor(meta.observedTargetCommit, targetCommit) ||
+                !lineage(git, targetCommit).includes(meta.observedTargetCommit))
+        )
             reject('TARGET_HISTORY_CHANGED', 'Observed target history is no longer compatible', {
                 previous: meta.observedTargetCommit,
                 targetCommit,
@@ -264,7 +272,7 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
         }
         return snapshot;
     }
-    function mutate(input) {
+    function mutate(input, executionSpecFile) {
         if (input.command === 'reserve' && !fs.existsSync(paths.databasePath)) initialized({});
         const store = open();
         let guard = {};
@@ -328,6 +336,47 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
                     }
                     initialized(meta);
                     const targetCommit = observe(meta);
+                    if (lifecycleCommands.includes(input.command)) {
+                        const registry = readRegistry(git, targetCommit);
+                        const state = stateSnapshot(db, registry, git, targetCommit);
+                        const outcome = applyLifecycle({
+                            db,
+                            input,
+                            executionSpecFile,
+                            paths,
+                            git,
+                            meta,
+                            targetCommit,
+                            state,
+                        });
+                        setMetadata(db, 'observedTargetCommit', targetCommit);
+                        guard = targetGuard(meta.observationRef, targetCommit, input.requestId);
+                        const before = guard.beforeCommit;
+                        guard.beforeCommit = () => {
+                            before();
+                            initialized(metadata(db));
+                            outcome.recheck();
+                        };
+                        const after = guard.afterCommit;
+                        guard.afterCommit = () => {
+                            after();
+                            try {
+                                outcome.recheck();
+                            } catch (error) {
+                                reject(
+                                    error.code ?? 'STORAGE_ERROR',
+                                    error.message,
+                                    {
+                                        ...error.details,
+                                        committed: true,
+                                        requestId: input.requestId,
+                                    },
+                                    error.exitCode ?? 3,
+                                );
+                            }
+                        };
+                        return outcome.response;
+                    }
                     git.verifySha(input.targetCommit);
                     if (input.targetCommit !== targetCommit)
                         reject('TARGET_CHANGED', 'Reservation target snapshot is stale', {
@@ -363,6 +412,11 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
                         revision = task.revision + 1,
                         at = new Date().toISOString();
                     const definition = registry.freezeDefinition(input.taskId);
+                    if (input.mode === 'ORCHESTRATED' && !definition.policy?.pullRequestRepository)
+                        reject(
+                            'TASK_NOT_REFINED',
+                            'Orchestrated work requires a trusted pinned PR repository',
+                        );
                     const projection = {
                         status: 'IN_PROGRESS',
                         assignmentId,
@@ -387,6 +441,7 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
                                 policyIdentity: registry.policyIdentity,
                                 baseline: targetCommit,
                                 branch,
+                                targetRef: meta.targetRef,
                             }),
                             at,
                         );
@@ -444,12 +499,23 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
     }
     return {
         paths,
-        execute(command, { input, id, dryRun = false, targetRef, observationRef } = {}) {
+        execute(
+            command,
+            { input, id, dryRun = false, targetRef, observationRef, executionSpecFile } = {},
+        ) {
             if (!CAPABILITIES.includes(command))
                 reject('INVALID_ARGUMENT', 'Unknown or unimplemented command', { command }, 2);
             if (command === 'migrate' && dryRun)
                 return analyzeMigration(paths, git, { targetRef, observationRef }).report;
-            if (Object.hasOwn(inputs, command)) return mutate(parse(inputs[command], input));
+            if (executionSpecFile && !resultCommands.includes(command))
+                reject(
+                    'INVALID_ARGUMENT',
+                    '--execution-spec is only valid for result-consuming mutations',
+                    {},
+                    2,
+                );
+            if (Object.hasOwn(inputs, command))
+                return mutate(parse(inputs[command], input), executionSpecFile);
             return query(command, id);
         },
     };
