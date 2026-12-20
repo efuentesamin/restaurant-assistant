@@ -14,6 +14,7 @@ import {
 } from './execution-contracts.mjs';
 import { traces, repositoryRoot } from './test-support/preparation.mjs';
 import { resolvePolicy } from './validation-policy.mjs';
+import { policySchema } from './contracts.mjs';
 
 const fixtures = [];
 function fixture() {
@@ -360,16 +361,20 @@ test('inactive revised policy binds exact target spec anchors, multiproject chec
         ),
     );
     expect(proposal.approval).toBe('PENDING_EXPLICIT_HUMAN_REVIEW');
+    expect(policySchema.safeParse(proposal.policy).success).toBe(true);
     expect(proposal.policy.tasks['UX-T01'].visualApprovalRequired).toBe(true);
     expect(proposal.policy.criteria['UX-T01'].map((c) => c.id)).toContain('UX-T01.AC-VISUAL');
     expect(
         proposal.policy.criteria['UX-T01'].find((c) => c.id === 'UX-T01.AC-VISUAL').requiredPhases,
     ).toEqual(['integrationValidation']);
+    expect(Object.keys(proposal.policy.tasks).toSorted()).toEqual(['F01-T01', 'UX-T01']);
+    expect(proposal.proposedTaskMappings).toHaveProperty('F01-T02');
+    expect(proposal.ineligible).toHaveLength(36);
     for (const id of ['F01-T05', 'F01-T06', 'F01-T07', 'F01-T08', 'F01-T09', 'F01-T10']) {
         const testIds = proposal.policy.profiles[id].integrationValidation.filter((x) =>
             x.endsWith('.test'),
         );
-        expect(testIds.length).toBeGreaterThanOrEqual(2);
+        expect(testIds.length).toBeGreaterThanOrEqual(id === 'F01-T10' ? 1 : 2);
         for (const checkId of testIds)
             expect(proposal.policy.checks[checkId]).toMatchObject({
                 required: true,
@@ -423,15 +428,61 @@ test('inactive revised policy binds exact target spec anchors, multiproject chec
         expect(proposal.policy.profiles['F01-T01'][phase]).toContain('F01-T01.task-harness.lint');
         expect(proposal.policy.profiles['F01-T01'][phase]).toContain('F01-T01.task-harness.test');
     }
-    expect(proposal.policy.checks['F01-T02.test'].command).toContain('--outputFile=');
-    expect(proposal.ineligible).toHaveLength(27);
+    expect(proposal.policy.checks['project.shared-kernel.test'].command).toContain('--outputFile=');
+    const executableCommands = new Map();
+    for (const [id, check] of Object.entries(proposal.policy.checks)) {
+        if (check.command === null) continue;
+        const previous = executableCommands.get(check.command);
+        expect(
+            previous,
+            `Duplicate mandatory executable command: ${previous} and ${id}`,
+        ).toBeUndefined();
+        executableCommands.set(check.command, id);
+    }
+    expect(proposal.policy.checks['configured-checks']).toMatchObject({
+        allowNotApplicable: false,
+        applicabilityProofRule: null,
+    });
+    expect(proposal.policy.checks['UX-T01.configured-checks']).toMatchObject({
+        allowNotApplicable: true,
+        applicabilityProofRule: 'NO_AFFECTED_PROJECTS',
+    });
+    expect(proposal.policy.checks['UX-T01.configured-checks'].command).toContain(
+        '--output-style=static',
+    );
+    for (const check of Object.values(proposal.policy.checks).filter((c) =>
+        c.id.endsWith('.test'),
+    )) {
+        expect(check.command).toContain('--outputFile=');
+        expect(check.command).toContain('numPassedTests>0');
+        expect(check.description).toContain('immutable result artifact');
+    }
+    for (const phase of ['implementation', 'review', 'integrationValidation']) {
+        expect(proposal.policy.profiles['UX-T01'][phase]).toContain('UX-T01.configured-checks');
+        expect(proposal.policy.profiles['F01-T01'][phase]).toContain('configured-checks');
+    }
+    expect(new Set(proposal.futureBindings.map((b) => `${b.taskId}:${b.project}`)).size).toBe(
+        proposal.futureBindings.length,
+    );
+    expect(
+        proposal.futureBindings.find(
+            (b) => b.taskId === 'F01-T08' && b.project === '@project/shared-messaging',
+        ).creationIsDeliverable,
+    ).toBe(true);
+    expect(
+        proposal.futureBindings.some(
+            (b) => b.taskId === 'F01-T10' && b.project === '@project/shared-infrastructure',
+        ),
+    ).toBe(false);
     for (const [id, anchors] of Object.entries(proposal.sourceAnchors)) {
         const pathName = anchors[0].path,
             source = git(repositoryRoot, 'show', `dev:${pathName}`);
         const bytes = fs.readFileSync(path.join(repositoryRoot, pathName));
         expect(sha256(source + '\n')).toBe(proposal.policy.specDigests[id]);
         expect(sha256(bytes)).toBe(proposal.policy.specDigests[id]);
-        expect(resolvePolicy(proposal.policy, { id }, bytes.toString())).not.toBeNull();
+        expect(resolvePolicy(proposal.policy, { id }, bytes.toString()) !== null).toBe(
+            Object.hasOwn(proposal.policy.tasks, id),
+        );
         for (const anchor of anchors)
             expect(
                 bytes

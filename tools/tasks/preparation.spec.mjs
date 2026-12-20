@@ -477,7 +477,9 @@ test('overlay manifest is exact and the proposed policy remains inactive with ex
     for (const [id, anchors] of Object.entries(proposal.sourceAnchors)) {
         const file = fs.readFileSync(path.join(repositoryRoot, anchors[0].path), 'utf8');
         expect(sha256(file)).toBe(proposal.policy.specDigests[id]);
-        expect(resolvePolicy(proposal.policy, { id }, file)).not.toBeNull();
+        expect(resolvePolicy(proposal.policy, { id }, file) !== null).toBe(
+            Object.hasOwn(proposal.policy.tasks, id),
+        );
         for (const anchor of anchors)
             expect(
                 file
@@ -486,14 +488,15 @@ test('overlay manifest is exact and the proposed policy remains inactive with ex
                     .join('\n'),
             ).toBe(anchor.fullText);
     }
-    expect(proposal.ineligible).toHaveLength(27);
+    expect(proposal.ineligible).toHaveLength(36);
+    expect(Object.keys(proposal.policy.tasks).toSorted()).toEqual(['F01-T01', 'UX-T01']);
 });
 
-test('future target binding allows reservation before creation but rejects missing/empty suites and requires actual meaningful candidate checks', () => {
+test('proposed future target binding remains ineligible yet fails closed when approved in a disposable fixture', () => {
     const proposal = JSON.parse(
             fs.readFileSync(path.join(releaseRoot, 'validation-policy.proposal.json')),
         ),
-        command = proposal.policy.checks['F01-T02.test'].command;
+        command = proposal.policy.checks['project.shared-kernel.test'].command;
     const f = fixture({
         tasks: [task('A', ['libs/shared/kernel'])],
         files: {
