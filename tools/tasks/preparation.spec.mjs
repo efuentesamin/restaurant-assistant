@@ -19,6 +19,7 @@ import {
     block,
     resume,
     humanAction,
+    humanInput,
     safeRelease,
     safety,
     durableState,
@@ -196,6 +197,33 @@ test('independent tasks progress with concurrent active reservations and separat
         },
     });
     expect(b.accept(b.prepare('INTEGRATION_VALIDATION')).status).toBe('COMPLETED');
+}, 60000);
+
+test('the documented blocked invalidate-review marker revokes a registered candidate without consuming a decision bundle', () => {
+    const f = fixture();
+    f.implement();
+    const candidateCommit = f.view().task.record.candidateCommit;
+    block(f);
+    const input = humanInput(f, 'invalidate-review', {
+        candidateCommit,
+        reason: 'Explicitly revoke stale evidence while retaining the functional block',
+    });
+    const evidenceBefore = f.service().execute('history', { id: 'A' }).evidence.length;
+    const result = f.service(f.repository).execute('invalidate-review', {
+        input,
+        // Execute the exact documented marker, without supplying a decision bundle.
+        example: 'invalidate-review-blocked',
+    });
+    const invocation = traces.at(-1);
+    expect(result.status).toBe('BLOCKED');
+    expect(f.view().task.record).toMatchObject({
+        status: 'BLOCKED',
+        candidateCommit: null,
+        block: { previousStatus: 'IN_PROGRESS', blockedFromStatus: 'IMPLEMENTED' },
+    });
+    expect(f.service().execute('history', { id: 'A' }).evidence).toHaveLength(evidenceBefore);
+    expect(invocation.example).toBe('invalidate-review-blocked');
+    expect(invocation.args).not.toContain('--evidence-bundle');
 }, 60000);
 
 test('findings require correction and independent rereview on the new exact candidate', () => {

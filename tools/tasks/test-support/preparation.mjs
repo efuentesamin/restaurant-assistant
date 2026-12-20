@@ -40,7 +40,7 @@ export function cliService({ cwd, storageMode = 'operational', namespace }) {
     dependencies(cwd);
     return {
         execute(command, options = {}) {
-            let example = command;
+            let example = options.example ?? command;
             if (command === 'migrate' && options.dryRun) example = 'migrate-dry-run';
             if (command === 'resume' && !options.evidenceBundleFile) example = 'resume-correction';
             if (command === 'block' && options.evidenceBundleFile) example = 'block-evidence';

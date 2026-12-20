@@ -168,8 +168,10 @@ node tools/tasks/cli.mjs block "$TASK" --input "$INPUT" --evidence-bundle "$BUND
 
 <!-- harness-command: invalidate-review-blocked -->
 ```sh
-node tools/tasks/cli.mjs invalidate-review "$TASK" --input "$INPUT" --evidence-bundle "$BUNDLE" --api-version 1.1 --json
+node tools/tasks/cli.mjs invalidate-review "$TASK" --input "$INPUT" --api-version 1.1 --json
 ```
+
+Blocked `invalidate-review` explicitly revokes stale candidate/review evidence while retaining the functional block. It consumes **no** decision bundle; use the current assignment, revision, candidate commit and a reason in the mutation. The distinct human resolution required to resume the block still uses `--evidence-bundle FILE`.
 
 During development, append `--development NAME` to every command, without changing payload shapes. Development migration reads only NAME/legacy; operational migration reads the original common-directory JSON files. `migrate-dry-run` also accepts explicit `--target-ref refs/heads/dev --observation-ref refs/heads/dev`; confirm fetched/local observation facts manually. No query or ordinary mutation initializes a missing operational database.
 
