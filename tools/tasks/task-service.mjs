@@ -15,6 +15,8 @@ import { analyzeMigration, legacySources, importMigration } from './migration.mj
 import { lifecycleCommands, resultCommands } from './execution-contracts.mjs';
 import { applyLifecycle } from './lifecycle.mjs';
 import { lineage } from './lifecycle-git.mjs';
+import { humanCommands } from './human-controls.mjs';
+import { verifyBundleReplay } from './human-evidence.mjs';
 
 export const CAPABILITIES = [
     ...lifecycleCommands,
@@ -272,7 +274,7 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
         }
         return snapshot;
     }
-    function mutate(input, executionSpecFile) {
+    function mutate(input, executionSpecFile, evidenceBundleFile) {
         if (input.command === 'reserve' && !fs.existsSync(paths.databasePath)) initialized({});
         const store = open();
         let guard = {};
@@ -343,6 +345,7 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
                             db,
                             input,
                             executionSpecFile,
+                            evidenceBundleFile,
                             paths,
                             git,
                             meta,
@@ -489,6 +492,8 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
                     };
                 },
                 {
+                    verifyReplay: (db, receipt) =>
+                        verifyBundleReplay(db, receipt, evidenceBundleFile),
                     beforeCommit: () => guard.beforeCommit?.(),
                     afterCommit: () => guard.afterCommit?.(),
                 },
@@ -501,12 +506,22 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
         paths,
         execute(
             command,
-            { input, id, dryRun = false, targetRef, observationRef, executionSpecFile } = {},
+            {
+                input,
+                id,
+                dryRun = false,
+                targetRef,
+                observationRef,
+                executionSpecFile,
+                evidenceBundleFile,
+            } = {},
         ) {
             if (!CAPABILITIES.includes(command))
                 reject('INVALID_ARGUMENT', 'Unknown or unimplemented command', { command }, 2);
             if (command === 'migrate' && dryRun)
                 return analyzeMigration(paths, git, { targetRef, observationRef }).report;
+            if (evidenceBundleFile && ![...humanCommands, 'resume'].includes(command))
+                reject('INVALID_ARGUMENT', 'This command does not accept --evidence-bundle', {}, 2);
             if (executionSpecFile && !resultCommands.includes(command))
                 reject(
                     'INVALID_ARGUMENT',
@@ -515,7 +530,7 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
                     2,
                 );
             if (Object.hasOwn(inputs, command))
-                return mutate(parse(inputs[command], input), executionSpecFile);
+                return mutate(parse(inputs[command], input), executionSpecFile, evidenceBundleFile);
             return query(command, id);
         },
     };

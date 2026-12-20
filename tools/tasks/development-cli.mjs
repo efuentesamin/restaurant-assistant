@@ -11,6 +11,7 @@ export function parseArguments(args) {
         '--development',
         '--input',
         '--execution-spec',
+        '--evidence-bundle',
         '--api-version',
         '--target-ref',
         '--observation-ref',
@@ -66,6 +67,7 @@ export function parseArguments(args) {
         );
     return {
         executionSpecFile: flags.get('--execution-spec'),
+        evidenceBundleFile: flags.get('--evidence-bundle'),
         command,
         id,
         dryRun,

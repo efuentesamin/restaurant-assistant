@@ -1,0 +1,210 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "evidence-bundle.schema.json",
+    "title": "H11-04 evidence bundle v1",
+    "description": "Approved sidecar extension; exact mutation transport remains unchanged. File paths must additionally be canonical absolute files on the current host, outside source worktrees.",
+    "type": "object",
+    "properties": {
+        "schemaVersion": {
+            "const": 1
+        },
+        "mutation": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "decision": {
+            "anyOf": [
+                {
+                    "$ref": "human-intervention.schema.json"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "executions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "evidenceId": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "specFile": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "resultFile": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": ["evidenceId", "specFile", "resultFile"],
+                "additionalProperties": false
+            },
+            "minItems": 0
+        },
+        "repairDesignApprovals": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "candidateCommit": {
+                        "$ref": "common.schema.json#/$defs/sha"
+                    },
+                    "artifactRefs": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "common.schema.json#/$defs/relativePath"
+                        },
+                        "minItems": 1
+                    },
+                    "decision": {
+                        "$ref": "human-intervention.schema.json"
+                    }
+                },
+                "required": ["candidateCommit", "artifactRefs", "decision"],
+                "additionalProperties": false
+            },
+            "minItems": 0
+        },
+        "safety": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "workers": {
+                            "enum": ["NEVER_STARTED", "CONFIRMED_STOPPED"]
+                        },
+                        "source": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "evidenceRefs": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "minItems": 1
+                        },
+                        "sourceHead": {
+                            "$ref": "common.schema.json#/$defs/sha"
+                        },
+                        "sourceBranch": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "prInventoryComplete": {
+                            "const": true
+                        },
+                        "pullRequests": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "repository": {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "number": {
+                                        "type": "integer",
+                                        "minimum": 1
+                                    },
+                                    "headRef": {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "headCommit": {
+                                        "$ref": "common.schema.json#/$defs/sha"
+                                    },
+                                    "baseRef": {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "state": {
+                                        "enum": ["OPEN", "CLOSED", "MERGED", "UNKNOWN"]
+                                    }
+                                },
+                                "required": [
+                                    "repository",
+                                    "number",
+                                    "headRef",
+                                    "headCommit",
+                                    "baseRef",
+                                    "state"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "minItems": 0
+                        }
+                    },
+                    "required": [
+                        "workers",
+                        "source",
+                        "evidenceRefs",
+                        "sourceHead",
+                        "sourceBranch",
+                        "prInventoryComplete",
+                        "pullRequests"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "restoration": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "semanticRestored": {
+                            "const": true
+                        },
+                        "dependenciesSafe": {
+                            "const": true
+                        },
+                        "evidenceRefs": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "minItems": 1
+                        },
+                        "revertedCommits": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "common.schema.json#/$defs/sha"
+                            },
+                            "minItems": 1
+                        }
+                    },
+                    "required": [
+                        "semanticRestored",
+                        "dependenciesSafe",
+                        "evidenceRefs",
+                        "revertedCommits"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        }
+    },
+    "required": [
+        "schemaVersion",
+        "mutation",
+        "decision",
+        "executions",
+        "repairDesignApprovals",
+        "safety",
+        "restoration"
+    ],
+    "additionalProperties": false
+}

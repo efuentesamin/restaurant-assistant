@@ -304,6 +304,8 @@ class DevelopmentStore {
                             'IDEMPOTENCY_CONFLICT',
                             'Request ID reused with different semantics',
                         );
+                    // Optional immutable payload comparison only; never mutable task/Git preconditions.
+                    hooks.verifyReplay?.(db, receipt);
                     return JSON.parse(receipt.response_json);
                 }
                 fresh = true;

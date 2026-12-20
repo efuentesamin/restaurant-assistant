@@ -4,7 +4,14 @@ import { z } from 'zod';
 // Compile the checked-in approved wire schemas, including conditional/allOf rules
 // which must not be silently discarded. This deliberately supports only their
 // vocabulary; unknown keywords/references fail during startup, not open at runtime.
-const names = ['common', 'cli', 'execution-spec', 'execution-result'];
+const names = [
+    'common',
+    'cli',
+    'execution-spec',
+    'execution-result',
+    'human-intervention',
+    'evidence-bundle',
+];
 const documents = Object.fromEntries(
     names.map((name) => [
         name + '.schema.json',
@@ -153,11 +160,27 @@ export const lifecycleCommands = [
     'invalidate-review',
     'integrated',
     'complete',
+    'block',
+    'extend-scope',
+    'waive-finding',
+    'approve-design',
+    'request-human-changes',
+    'release',
+    'record-repair',
+    'reconcile-revert',
 ];
 export const resultCommands = ['implemented', 'request-changes', 'approve-review', 'complete'];
 export const lifecycleInputs = Object.fromEntries(
     documents['cli.schema.json'].oneOf
         .filter((entry) => lifecycleCommands.includes(entry.properties.command.const))
         .map((entry) => [entry.properties.command.const, compileWireSchema(entry)]),
+);
+export const humanInterventionSchema = compileWireSchema(
+    documents['human-intervention.schema.json'],
+    'human-intervention.schema.json',
+);
+export const evidenceBundleSchema = compileWireSchema(
+    documents['evidence-bundle.schema.json'],
+    'evidence-bundle.schema.json',
 );
 export const wireDocuments = documents;

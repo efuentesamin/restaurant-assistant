@@ -25,7 +25,7 @@ export function readRegular(file) {
     const bytes = fs.readFileSync(absolute);
     return { path: absolute, digest: sha256(bytes), bytesBase64: bytes.toString('base64') };
 }
-function outsideWorktrees(file, git) {
+export function outsideWorktrees(file, git) {
     const worktrees = git
         .run('worktree', 'list', '--porcelain', '-z')
         .split('\0')
@@ -192,7 +192,9 @@ export function captureExecution({
     unique(result.checks, 'id', 'check');
     unique(result.acceptanceCriteria, 'criterionId', 'criterion');
     const requirements = policy.resolved.requirements[phase];
-    const positive = result.type !== 'REVIEW' || result.output.decision === 'APPROVED';
+    const positive =
+        !['REVIEW', 'INTEGRATION_VALIDATION'].includes(result.type) ||
+        ['APPROVED', 'PASSED'].includes(result.output.decision);
     const checkBase =
         result.type === 'INTEGRATION_VALIDATION' ? record.integrationBaseCommit : record.baseline;
     for (const check of result.checks) {
@@ -294,6 +296,7 @@ export function captureExecution({
             invalid('Required criterion missing or unsatisfied', { criterionId: criterion.id });
     const files = [source, published, ...artifacts];
     const recheck = () => {
+        workspaceGit(producerWorkspace, paths);
         for (const file of files)
             if (readRegular(file.path).digest !== file.digest)
                 invalid('Evidence changed before commit');

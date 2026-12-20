@@ -13,6 +13,8 @@ import {
     assertUnintegratedCandidate,
 } from './lifecycle-git.mjs';
 import { equalJson } from './validation-policy.mjs';
+import { applyHumanControl } from './human-controls.mjs';
+import { readRegular } from './execution-evidence.mjs';
 
 const requireState = (record, states) => {
     if (!states.includes(record.status))
@@ -69,14 +71,37 @@ function assertHistoricalFindingIdentities(db, assignmentId, incoming) {
     for (const row of db
         .prepare('SELECT payload_json FROM evidence WHERE assignment_id = ?')
         .all(assignmentId)) {
-        const output = JSON.parse(row.payload_json).result?.output;
-        for (const old of [...(output?.findings ?? []), ...(output?.integrationFindings ?? [])]) {
+        const archived = JSON.parse(row.payload_json),
+            output = archived.result?.output;
+        for (const old of [
+            ...(output?.findings ?? []),
+            ...(output?.integrationFindings ?? []),
+            ...(archived.kind === 'APPLIED_HUMAN_EVIDENCE'
+                ? (archived.data.mutation.findings ?? [])
+                : []),
+        ]) {
             const current = byId.get(old.id);
             if (current) assertFindingObligation(old, current);
         }
     }
 }
-function reviewFindings(previous, incoming) {
+function validationInputs(record, execution) {
+    if (
+        execution.result.output.candidateCommit !== record.candidateCommit ||
+        execution.result.output.mergeCommit !== record.integration.mergeCommit ||
+        !equalJson(execution.spec.inputs, {
+            candidateCommit: record.candidateCommit,
+            mergeCommit: record.integration.mergeCommit,
+            validationCommit: execution.snapshot,
+            integrationBaseCommit: record.integrationBaseCommit,
+            repairCommits: record.repairCommits ?? [],
+            implementationEvidenceId: record.implementationEvidenceId,
+            reviewEvidenceId: record.reviewEvidenceId,
+        })
+    )
+        invalid('Validation integration/repair/evidence inputs differ from recorded facts');
+}
+function reviewFindings(previous, incoming, waivers = [], record = null) {
     if (new Set(incoming.map((finding) => finding.id)).size !== incoming.length)
         invalid('Duplicated finding identity');
     const byId = new Map(incoming.map((finding) => [finding.id, finding]));
@@ -98,10 +123,22 @@ function reviewFindings(previous, incoming) {
             return true;
         if (finding.status === 'ACCEPTED' && ['HIGH', 'BLOCKER'].includes(finding.severity))
             reject('REVIEW_REQUIRED', 'BLOCKER/HIGH findings cannot be waived');
+        if (
+            finding.status === 'ACCEPTED' &&
+            finding.severity === 'MEDIUM' &&
+            record &&
+            waivers.some(
+                (waiver) =>
+                    waiver.waiverId === finding.waiverId &&
+                    waiver.findingId === finding.id &&
+                    waiver.candidateCommit === record.candidateCommit,
+            )
+        )
+            return true;
         if (finding.status === 'ACCEPTED' || finding.waiverId !== null)
             reject(
                 'HUMAN_AUTHORIZATION_REQUIRED',
-                'Waiver decisions require the H11-04 handler; no client-supplied acceptance',
+                'MEDIUM acceptance requires a current applied human waiver; no client-supplied acceptance',
             );
         if (finding.status === 'SUPERSEDED') {
             const replacement = byId.get(finding.supersededBy);
@@ -125,6 +162,7 @@ export function applyLifecycle({
     db,
     input,
     executionSpecFile,
+    evidenceBundleFile,
     paths,
     git,
     meta,
@@ -145,6 +183,25 @@ export function applyLifecycle({
         reject('ASSIGNMENT_MISMATCH', 'Active reconciled assignment required');
     const frozen = JSON.parse(assignment.definition_json);
     const definition = frozen.definition;
+    const human = applyHumanControl(
+        {
+            db,
+            input,
+            record,
+            assignment,
+            frozen,
+            paths,
+            git,
+            meta,
+            targetCommit,
+            state,
+            evidenceBundleFile,
+        },
+        { reviewFindings, assertHistoricalFindingIdentities, validationInputs, readRegular },
+    );
+    if (human) return human;
+    if (evidenceBundleFile)
+        reject('INVALID_ARGUMENT', 'This mutation does not accept an evidence bundle', {}, 2);
     if (
         state.summaries
             .find((task) => task.id === input.taskId)
@@ -269,12 +326,34 @@ export function applyLifecycle({
         };
     } else if (input.command === 'start-review') {
         coordinator(input);
-        if (record.status === 'CHANGES_REQUESTED')
-            reject(
-                'HUMAN_AUTHORIZATION_REQUIRED',
-                'Waiver-only re-review requires H11-04 applied decisions',
-            );
-        requireState(record, ['IMPLEMENTED']);
+        requireState(record, ['IMPLEMENTED', 'CHANGES_REQUESTED']);
+        if (record.status === 'CHANGES_REQUESTED') {
+            let currentGrant = false;
+            const hypothetical = (record.findings ?? []).map((finding) => {
+                const waiver = (record.waivers ?? []).find(
+                    (entry) =>
+                        entry.findingId === finding.id &&
+                        entry.candidateCommit === record.candidateCommit &&
+                        entry.reviewEvidenceId === record.reviewEvidenceId,
+                );
+                if (finding.status !== 'OPEN' || finding.severity !== 'MEDIUM' || !waiver)
+                    return finding;
+                currentGrant = true;
+                return Object.assign({}, finding, {
+                    status: 'ACCEPTED',
+                    waiverId: waiver.waiverId,
+                });
+            });
+            // This only establishes eligibility for an independent rereview; no finding is closed here.
+            if (
+                !currentGrant ||
+                reviewFindings([], hypothetical, record.waivers ?? [], record).mandatory.length
+            )
+                reject(
+                    'HUMAN_AUTHORIZATION_REQUIRED',
+                    'Only current MEDIUM waivers permit waiver-only rereview',
+                );
+        }
         registeredCandidate(record, input.candidateCommit);
         candidateSnapshot(assignment, record, paths);
         next = { ...next, status: 'IN_REVIEW' };
@@ -301,14 +380,19 @@ export function applyLifecycle({
                 candidateCommit: record.candidateCommit,
                 implementationEvidenceId: record.implementationEvidenceId,
                 previousFindings: record.findings ?? [],
-                waivers: [],
+                waivers: record.waivers ?? [],
             })
         )
             invalid(
                 'Review must include all registered prior findings and implementation evidence',
             );
         const findings = input.result.output.findings,
-            obligations = reviewFindings(record.findings ?? [], findings);
+            obligations = reviewFindings(
+                record.findings ?? [],
+                findings,
+                record.waivers ?? [],
+                record,
+            );
         if (
             input.command === 'approve-review'
                 ? obligations.mandatory.length > 0
@@ -322,7 +406,7 @@ export function applyLifecycle({
             reviewEvidenceId: null,
             reviewApproval: null,
             designApproval: null,
-            waivers: [],
+            waivers: record.waivers ?? [],
         };
         recheck = () => {
             execution.recheck();
@@ -335,16 +419,22 @@ export function applyLifecycle({
         if (input.resolution !== null)
             reject(
                 'HUMAN_AUTHORIZATION_REQUIRED',
-                'Human block resolutions are unavailable in this slice',
+                'Ordinary correction resume accepts no block resolution',
             );
         candidateSnapshot(assignment, record, paths);
-        const obligations = reviewFindings([], record.findings ?? []);
+        const findings = (record.findings ?? []).map((finding) =>
+            finding.status === 'ACCEPTED'
+                ? Object.assign({}, finding, { status: 'OPEN', waiverId: null })
+                : finding,
+        );
+        const obligations = reviewFindings([], findings);
         if (!obligations.open.length) reject('INVALID_TRANSITION', 'No correction obligations');
         next = {
             ...next,
             status: 'IN_PROGRESS',
             predecessorCandidate: record.candidateCommit,
             pendingExecutionType: 'CORRECTION',
+            findings,
             requiredFindingIds: obligations.open.map((finding) => finding.id).toSorted(),
             correctionRound: (record.correctionRound ?? 0) + 1,
             reviewApproval: null,
@@ -395,10 +485,13 @@ export function applyLifecycle({
             record.reviewApproval.candidateCommit !== record.candidateCommit
         )
             reject('REVIEW_REQUIRED', 'Current independent technical approval required');
-        if (definition.policy.mapping.visualApprovalRequired)
+        if (
+            definition.policy.mapping.visualApprovalRequired &&
+            record.designApproval?.candidateCommit !== record.candidateCommit
+        )
             reject(
                 'HUMAN_AUTHORIZATION_REQUIRED',
-                'Visual approval must be applied by H11-04; merge attestation cannot bypass it',
+                'Current candidate-bound visual approval required; merge attestation cannot bypass it',
             );
         if (
             input.integration.pullRequestNumber !== (record.pullRequest?.number ?? null) ||
@@ -448,19 +541,17 @@ export function applyLifecycle({
         });
         if ((record.producers ?? []).includes(input.result.producedBy.id))
             invalid('Integrated validation must be independent of implementation');
+        validationInputs(record, execution);
         if (
-            !equalJson(execution.spec.inputs, {
-                candidateCommit: record.candidateCommit,
-                mergeCommit: record.integration.mergeCommit,
-                validationCommit: input.result.output.validatedCommit,
-                integrationBaseCommit: record.integrationBaseCommit,
-                repairCommits: [],
-                implementationEvidenceId: record.implementationEvidenceId,
-                reviewEvidenceId: record.reviewEvidenceId,
-            })
+            (record.repairCommits ?? []).some((commit) => !git.ancestor(commit, execution.snapshot))
         )
-            invalid('Validation integration/repair/evidence inputs differ from recorded facts');
-        const obligations = reviewFindings([], input.result.output.integrationFindings);
+            invalid('Validation omits an authorized repair');
+        const obligations = reviewFindings(
+            [],
+            input.result.output.integrationFindings,
+            record.waivers ?? [],
+            record,
+        );
         if (obligations.mandatory.length)
             reject('REVIEW_REQUIRED', 'Unresolved mandatory integrated finding');
         validateD08(

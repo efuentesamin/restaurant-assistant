@@ -1,0 +1,327 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "human-intervention.schema.json",
+    "type": "object",
+    "properties": {
+        "schemaVersion": {
+            "const": 1
+        },
+        "interventionId": {
+            "type": "string",
+            "minLength": 1
+        },
+        "revision": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "status": {
+            "enum": ["OPEN", "DECIDED", "APPLIED", "CLOSED", "SUPERSEDED"]
+        },
+        "context": {
+            "type": "object",
+            "properties": {
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "taskRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "executionId": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "attemptId": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "candidateCommit": {
+                    "anyOf": [
+                        {
+                            "$ref": "common.schema.json#/$defs/sha"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "taskId",
+                "assignmentId",
+                "taskRevision",
+                "executionId",
+                "attemptId",
+                "candidateCommit"
+            ],
+            "additionalProperties": false
+        },
+        "request": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "enum": [
+                        "PRODUCT_DECISION",
+                        "ARCHITECTURE_DECISION",
+                        "SCOPE_EXTENSION",
+                        "REVIEW_EXCEPTION",
+                        "DESIGN_APPROVAL",
+                        "ENVIRONMENT_ACTION",
+                        "EXECUTION_RECOVERY",
+                        "RETRY_LIMIT_REACHED",
+                        "CORRECTION_LIMIT_REACHED",
+                        "INTEGRATION_FAILURE",
+                        "UNEXPECTED_CHANGE",
+                        "CANCELLATION"
+                    ]
+                },
+                "summary": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "description": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "impact": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestedPaths": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "common.schema.json#/$defs/relativePath"
+                    }
+                },
+                "alternatives": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "description": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "consequences": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": ["id", "description", "consequences"],
+                        "additionalProperties": false
+                    }
+                },
+                "recommendation": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "references": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            },
+            "required": [
+                "type",
+                "summary",
+                "description",
+                "impact",
+                "requestedPaths",
+                "alternatives",
+                "recommendation",
+                "references"
+            ],
+            "additionalProperties": false
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+        },
+        "resolution": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "decision": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "authorizedPaths": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "common.schema.json#/$defs/relativePath"
+                            }
+                        },
+                        "authorizedFindingIds": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "authorization": {
+                            "$ref": "common.schema.json#/$defs/humanAuthorization"
+                        },
+                        "context": {
+                            "type": "object",
+                            "properties": {
+                                "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "assignmentId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "taskRevision": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                "executionId": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "attemptId": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "candidateCommit": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "common.schema.json#/$defs/sha"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "taskId",
+                                "assignmentId",
+                                "taskRevision",
+                                "executionId",
+                                "attemptId",
+                                "candidateCommit"
+                            ],
+                            "additionalProperties": false
+                        },
+                        "expectedInterventionRevision": {
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    },
+                    "required": [
+                        "decision",
+                        "reason",
+                        "authorizedPaths",
+                        "authorizedFindingIds",
+                        "authorization",
+                        "context",
+                        "expectedInterventionRevision"
+                    ],
+                    "additionalProperties": false
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        }
+    },
+    "required": [
+        "schemaVersion",
+        "interventionId",
+        "revision",
+        "status",
+        "context",
+        "request",
+        "createdAt",
+        "resolution"
+    ],
+    "additionalProperties": false,
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "status": {
+                        "enum": ["DECIDED", "APPLIED", "CLOSED"]
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "resolution": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "status": {
+                        "const": "OPEN"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "resolution": {
+                        "const": null
+                    }
+                }
+            }
+        }
+    ]
+}

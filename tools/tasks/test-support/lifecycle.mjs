@@ -50,7 +50,7 @@ export function lifecycleFixture(options) {
         const actualSnapshot =
             snapshot ??
             (type === 'INTEGRATION_VALIDATION'
-                ? record.integration.mergeCommit
+                ? (record.repairCommits?.at(-1) ?? record.integration.mergeCommit)
                 : own
                   ? git(f.one, 'rev-parse', 'HEAD')
                   : record.candidateCommit);
@@ -137,14 +137,14 @@ export function lifecycleFixture(options) {
                               candidateCommit: record.candidateCommit,
                               implementationEvidenceId: record.implementationEvidenceId,
                               previousFindings: record.findings ?? [],
-                              waivers: [],
+                              waivers: record.waivers ?? [],
                           }
                         : {
                               candidateCommit: record.candidateCommit,
                               mergeCommit: record.integration.mergeCommit,
                               validationCommit: actualSnapshot,
                               integrationBaseCommit: record.integrationBaseCommit,
-                              repairCommits: [],
+                              repairCommits: record.repairCommits ?? [],
                               implementationEvidenceId: record.implementationEvidenceId,
                               reviewEvidenceId: record.reviewEvidenceId,
                           },
