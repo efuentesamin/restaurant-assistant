@@ -22,8 +22,8 @@
                     "configured-checks",
                     "F01-T01.behavior",
                     "F01-T01.task-harness.lint",
-                    "F01-T01.task-harness.typecheck",
-                    "F01-T01.task-harness.build",
+                    "F01-T01.workspace.typecheck",
+                    "F01-T01.workspace.build",
                     "F01-T01.task-harness.test"
                 ],
                 "review": [
@@ -35,8 +35,8 @@
                     "F01-T01.behavior",
                     "independent-review",
                     "F01-T01.task-harness.lint",
-                    "F01-T01.task-harness.typecheck",
-                    "F01-T01.task-harness.build",
+                    "F01-T01.workspace.typecheck",
+                    "F01-T01.workspace.build",
                     "F01-T01.task-harness.test"
                 ],
                 "integrationValidation": [
@@ -48,8 +48,8 @@
                     "F01-T01.behavior",
                     "integrated-interactions",
                     "F01-T01.task-harness.lint",
-                    "F01-T01.task-harness.typecheck",
-                    "F01-T01.task-harness.build",
+                    "F01-T01.workspace.typecheck",
+                    "F01-T01.workspace.build",
                     "F01-T01.task-harness.test"
                 ]
             },
@@ -1082,24 +1082,6 @@
                 "applicabilityProofRule": null,
                 "description": "Proposed task-harness:lint; mandatory on final candidate; successful command report required; approve target before reservation."
             },
-            "F01-T01.task-harness.typecheck": {
-                "id": "F01-T01.task-harness.typecheck",
-                "required": true,
-                "commandKind": "EXECUTABLE",
-                "command": "NX_DAEMON=false bunx nx run task-harness:typecheck --skip-nx-cache",
-                "allowNotApplicable": false,
-                "applicabilityProofRule": null,
-                "description": "Proposed task-harness:typecheck; mandatory on final candidate; successful command report required; approve target before reservation."
-            },
-            "F01-T01.task-harness.build": {
-                "id": "F01-T01.task-harness.build",
-                "required": true,
-                "commandKind": "EXECUTABLE",
-                "command": "NX_DAEMON=false bunx nx run task-harness:build --skip-nx-cache",
-                "allowNotApplicable": false,
-                "applicabilityProofRule": null,
-                "description": "Proposed task-harness:build; mandatory on final candidate; successful command report required; approve target before reservation."
-            },
             "F01-T01.task-harness.test": {
                 "id": "F01-T01.task-harness.test",
                 "required": true,
@@ -1540,6 +1522,24 @@
                 "allowNotApplicable": false,
                 "applicabilityProofRule": null,
                 "description": "Proposed @project/core-api:test; mandatory final candidate; archive actual nonempty meaningful test report; approve binding before reservation."
+            },
+            "F01-T01.workspace.typecheck": {
+                "id": "F01-T01.workspace.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run-many -t typecheck --skip-nx-cache --output-style=static",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Required repository-wide configured Nx typecheck targets, not task-harness:typecheck (which does not exist). Archive actual nonempty executed-project/target output; this is not a claim that the harness itself has a typecheck target."
+            },
+            "F01-T01.workspace.build": {
+                "id": "F01-T01.workspace.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run-many -t build --skip-nx-cache --output-style=static",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Required repository-wide configured Nx build targets, not task-harness:build (which does not exist). Archive actual nonempty executed-project/target output; this is not a claim that the harness itself has a build target."
             }
         },
         "specDigests": {
@@ -2405,13 +2405,11 @@
             "project": "task-harness",
             "targets": [
                 "lint",
-                "typecheck",
-                "test",
-                "build"
+                "test"
             ],
             "decision": "PROPOSED_NOT_APPROVED",
-            "reservationPrerequisite": "Approve exact future project/target binding before reservation; creation may be task deliverable.",
-            "candidatePrerequisite": "Run meaningful mandatory checks on final candidate; archive identifiable actual nonempty test reports.",
+            "reservationPrerequisite": "Confirm the existing task-harness lint/test targets and the separately configured workspace typecheck/build commands; explicitly approve exact binding.",
+            "candidatePrerequisite": "Run mandatory nonempty task-harness tests and lint plus configured workspace typecheck/build; no nonexistent harness targets or fabricated successes.",
             "creationIsDeliverable": false
         },
         {
@@ -2581,6 +2579,18 @@
             "reservationPrerequisite": "Approve exact future project/target binding before reservation; target creation may be task deliverable.",
             "candidatePrerequisite": "Run meaningful mandatory final-candidate checks; archive identifiable actual nonempty test reports.",
             "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T01",
+            "project": "configured workspace projects (not task-harness)",
+            "targets": [
+                "typecheck",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Review real Nx resolved projects with typecheck/build targets and the exact run-many commands before approval.",
+            "candidatePrerequisite": "Execute actual repository-wide configured targets and archive identified nonempty executed projects; do not label this harness-specific typechecking/building.",
+            "creationIsDeliverable": false
         }
     ],
     "ineligible": [
@@ -2697,7 +2707,7 @@
         "Approve deterministic future project/target names and explicit deliverable coverage; no product task has been edited",
         "Approve real service/test bindings and criterion-specific coverage before admitting relevant reservations",
         "Approve exact trusted PR repository and visual gates",
-        "Reconcile F01-T01 and UX-T01 through a separately approved structured contract before dependencies advance",
+        "Review and integrate the locally implemented narrow reconciliation contract, approve a real policy and gather current-target evidence before any F01-T01/UX-T01 gate clears",
         "Approve every proposed multi-project binding and task-specific suite; no future target was created or activated.",
         "UX technical assessment is separate from human approval of exact reference; tests cannot confer human authorization."
     ],

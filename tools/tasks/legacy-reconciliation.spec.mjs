@@ -253,6 +253,23 @@ test('visual historical completion requires separately authorized exact current 
     );
 }, 60000);
 
+test('visual approval cannot name an ancestor outside the imported scope even if target replaced that directory with a file', () => {
+    const f = legacyReconciliationFixture({ visualAncestorScope: true });
+    fixtures.push(f);
+    const service = f.service(),
+        allowed = 'docs/design/reference.html/only-this',
+        reference = 'docs/design/reference.html';
+    expect(service.execute('show', { id: 'UX' }).task.record.effectiveScope).toEqual([allowed]);
+    expect(git(f.repository, 'ls-tree', f.baseline, '--', `${allowed}/historical.txt`)).toContain(
+        'historical.txt',
+    );
+    expect(git(f.repository, 'ls-tree', f.target, '--', reference)).toContain('blob');
+    expect(service.execute('ready').tasks.map((task) => task.id)).not.toContain('V');
+    unchanged(f, auditAction(f, 'UX').apply, 'HUMAN_AUTHORIZATION_REQUIRED');
+    expect(service.execute('show', { id: 'UX' }).task.record.requiresReconciliation).toBe(true);
+    expect(service.execute('ready').tasks.map((task) => task.id)).not.toContain('V');
+}, 60000);
+
 test('exact replay survives deleted audit/report files; changed existing sidecar conflicts and cannot revive an ended assignment', () => {
     const f = fixture(),
         action = auditAction(f, 'A'),
@@ -360,9 +377,52 @@ test('inactive revised policy binds exact target spec anchors, multiproject chec
                 allowNotApplicable: false,
             });
     }
-    expect(proposal.policy.profiles['F01-T01'].integrationValidation).toContain(
-        'F01-T01.task-harness.test',
-    );
+    const harness = spawnSync('bunx', ['nx', 'show', 'project', 'task-harness', '--json'], {
+        cwd: repositoryRoot,
+        encoding: 'utf8',
+        env: { ...process.env, NX_DAEMON: 'false' },
+        timeout: 15000,
+    });
+    expect(harness.status, harness.stderr).toBe(0);
+    const targets = Object.keys(JSON.parse(harness.stdout).targets);
+    expect(targets).toContain('lint');
+    expect(targets).toContain('test');
+    for (const target of ['typecheck', 'build']) {
+        expect(targets).not.toContain(target);
+        const id = `F01-T01.workspace.${target}`;
+        expect(proposal.policy.checks[`F01-T01.task-harness.${target}`]).toBeUndefined();
+        for (const phase of ['implementation', 'review', 'integrationValidation'])
+            expect(proposal.policy.profiles['F01-T01'][phase]).toContain(id);
+        expect(proposal.policy.checks[id]).toMatchObject({
+            required: true,
+            commandKind: 'EXECUTABLE',
+            allowNotApplicable: false,
+        });
+        expect(proposal.policy.checks[id].command).toContain(`bunx nx run-many -t ${target} `);
+        const resolved = spawnSync(
+            'bunx',
+            ['nx', 'show', 'projects', '--withTarget', target, '--json'],
+            {
+                cwd: repositoryRoot,
+                encoding: 'utf8',
+                env: { ...process.env, NX_DAEMON: 'false' },
+                timeout: 15000,
+            },
+        );
+        expect(resolved.status, resolved.stderr).toBe(0);
+        const projects = JSON.parse(resolved.stdout);
+        expect(projects.length).toBeGreaterThan(0);
+        expect(projects).not.toContain('task-harness');
+    }
+    expect(
+        proposal.futureBindings.find(
+            (binding) => binding.taskId === 'F01-T01' && binding.project === 'task-harness',
+        ).targets,
+    ).toEqual(['lint', 'test']);
+    for (const phase of ['implementation', 'review', 'integrationValidation']) {
+        expect(proposal.policy.profiles['F01-T01'][phase]).toContain('F01-T01.task-harness.lint');
+        expect(proposal.policy.profiles['F01-T01'][phase]).toContain('F01-T01.task-harness.test');
+    }
     expect(proposal.policy.checks['F01-T02.test'].command).toContain('--outputFile=');
     expect(proposal.ineligible).toHaveLength(27);
     for (const [id, anchors] of Object.entries(proposal.sourceAnchors)) {

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { canonicalJson } from './storage.mjs';
-import { parse, parseJson, reject, overlaps } from './contracts.mjs';
+import { parse, parseJson, reject } from './contracts.mjs';
 import {
     legacyCompletionAuditSchema,
     legacyCompletionAuditCheckReportSchema,
@@ -230,7 +230,11 @@ export function reconcileLegacyCompletion({
             visual.interventionId === input.authorization.interventionId ||
             visual.authorizedBy.id === record.owner ||
             Date.parse(visual.authorizedAt) > Date.parse(validation.finishedAt) ||
-            !record.effectiveScope.some((allowed) => overlaps(visual.referencePath, allowed)) ||
+            !record.effectiveScope.some(
+                (allowed) =>
+                    visual.referencePath === allowed ||
+                    visual.referencePath.startsWith(`${allowed}/`),
+            ) ||
             git.blob(targetCommit, visual.referencePath).objectId !== visual.objectId
         )
             reject(

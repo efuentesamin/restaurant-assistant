@@ -49,7 +49,7 @@ For this *current-target audit only*, `comparisonBase = git rev-list --first-par
 
 ### Human visual gate
 
-If current approved policy requires visual approval, the audit must contain a distinct human intervention with exact `referencePath` inside the effective task scope and `objectId` equal to that file's real blob at the **audited target SHA**. Authorization must precede independent validation completion. The separate human visual approval cannot be replaced by technical review, a passed test, the registration authorization or an old visual artifact. If policy does not require it, `visualApproval` must be null.
+If current approved policy requires visual approval, the audit must contain a distinct human intervention with exact `referencePath` **equal to or below a declared effective scope path** (a path that is an ancestor of the scope is outside it) and `objectId` equal to that file's real blob at the **audited target SHA**. Authorization must precede independent validation completion. The separate human visual approval cannot be replaced by technical review, a passed test, the registration authorization or an old visual artifact. If policy does not require it, `visualApproval` must be null.
 
 ## Atomicity, replay and history
 

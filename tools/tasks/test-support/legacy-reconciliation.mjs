@@ -10,13 +10,19 @@ import { expectedCommand } from '../validation-policy.mjs';
 
 const reviewAt = '2026-01-01T00:02:00.000Z';
 const validationAt = '2026-01-01T00:03:00.000Z';
-export function legacyReconciliationFixture() {
+export function legacyReconciliationFixture({ visualAncestorScope = false } = {}) {
     const f = preparedRepository({
+        files: visualAncestorScope
+            ? { 'docs/design/reference.html/only-this/historical.txt': 'historical scoped file' }
+            : {},
         tasks: [
             task('A', ['src/a']),
             task('B', ['src/b'], ['A']),
             task('D', ['src/d'], ['B']),
-            task('UX', ['docs/design']),
+            task('UX', [
+                visualAncestorScope ? 'docs/design/reference.html/only-this' : 'docs/design',
+            ]),
+            ...(visualAncestorScope ? [task('V', ['src/v'], ['UX'])] : []),
         ],
         policy: (p) => {
             p.tasks.UX.visualApprovalRequired = true;
@@ -37,6 +43,8 @@ export function legacyReconciliationFixture() {
     fs.mkdirSync(path.join(f.repository, 'src/a'), { recursive: true });
     fs.mkdirSync(path.join(f.repository, 'tests'), { recursive: true });
     fs.mkdirSync(path.join(f.repository, 'docs/design'), { recursive: true });
+    if (visualAncestorScope)
+        fs.rmSync(path.join(f.repository, 'docs/design/reference.html'), { recursive: true });
     fs.writeFileSync(path.join(f.repository, 'src/a/fixture.txt'), 'validated effect');
     fs.writeFileSync(
         path.join(f.repository, 'docs/design/reference.html'),
