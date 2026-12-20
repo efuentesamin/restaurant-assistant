@@ -54,7 +54,7 @@ export function checkScope(files, scope) {
 export function lineage(git, target) {
     return git.run('rev-list', '--first-parent', target).trim().split('\n');
 }
-export function assertUnintegratedCandidate(git, baseline, candidate, target) {
+export function assertUnintegratedCandidate(git, baseline, candidate, target, scope) {
     // First-parent commits are the assigned branch's own progression. Target
     // history imported through a merge's second parent is not an implementation.
     const own = git
@@ -72,6 +72,72 @@ export function assertUnintegratedCandidate(git, baseline, candidate, target) {
             'Implementation history already incorporated into target requires human reconciliation',
             { candidateCommit: candidate, incorporatedCommit: observed ?? candidate },
         );
+    // Different commit identities are not evidence of absence: squash/cherry-pick
+    // can preserve the work without preserving its source commits. Inspect history,
+    // not just the net target tip (later edits/reverts must not hide incorporation).
+    if (!incorporated.size) return;
+    // Reachable side-parent snapshots also matter: an ours merge can hide their
+    // equivalent effects from the target first-parent tree without erasing history.
+    const targets = [...incorporated];
+    const touched = new Set(targets.flatMap((commit) => changedPaths(git, baseline, commit)));
+    const prefixes = own.map((commit) => ({
+        commit,
+        paths: changedPaths(git, baseline, commit).filter((file) =>
+            scope.some((allowed) => overlaps(file, allowed)),
+        ),
+    }));
+    const overlapping = prefixes.filter(({ paths }) =>
+        paths.some((file) => [...touched].some((other) => overlaps(file, other))),
+    );
+    const equivalent = new Set(
+        git
+            .run(
+                'rev-list',
+                '--left-right',
+                '--cherry-mark',
+                '--no-merges',
+                `${target}...${candidate}`,
+                `^${baseline}`,
+            )
+            .trim()
+            .split('\n')
+            .filter((line) => line.startsWith('='))
+            .map((line) => line.slice(1)),
+    );
+    const patch = own.find((commit) => equivalent.has(commit));
+    if (patch)
+        reject(
+            'INTEGRATION_NOT_VERIFIED',
+            'Patch-equivalent source work observed in target history requires reconciliation',
+            {
+                candidateCommit: candidate,
+                sourceCommit: patch,
+                incorporationKind: 'PATCH_EQUIVALENCE',
+            },
+        );
+    if (!overlapping.length) return;
+    for (const prefix of overlapping) {
+        const tree = git.run('ls-tree', '-r', '-z', prefix.commit, '--', ...prefix.paths);
+        for (const commit of targets)
+            if (git.run('ls-tree', '-r', '-z', commit, '--', ...prefix.paths) === tree)
+                reject(
+                    'INTEGRATION_NOT_VERIFIED',
+                    'Equivalent scoped source effects observed in target history require reconciliation',
+                    {
+                        candidateCommit: candidate,
+                        sourceCommit: prefix.commit,
+                        observedTargetCommit: commit,
+                        incorporationKind: 'SCOPED_TREE_EQUIVALENCE',
+                    },
+                );
+    }
+    // Overlapping rewrites/composite patches may not have a canonical equivalence.
+    // Do not mistake an inconclusive comparison for proof that releasing is safe.
+    reject(
+        'INTEGRATION_NOT_VERIFIED',
+        'Unreconciled target changes overlap source effects; absence of incorporation is not established',
+        { candidateCommit: candidate, incorporationKind: 'UNRECONCILED_PATH_OVERLAP' },
+    );
 }
 export function verifyIntegration(git, record, integration, meta, target) {
     if (integration.targetRef !== meta.targetRef)
@@ -97,7 +163,13 @@ export function verifyIntegration(git, record, integration, meta, target) {
         );
     // The ordinary merge may introduce the implementation, but its first parent
     // must not already contain an earlier, unrecorded integration of that work.
-    assertUnintegratedCandidate(git, record.baseline, record.candidateCommit, parents[0]);
+    assertUnintegratedCandidate(
+        git,
+        record.baseline,
+        record.candidateCommit,
+        parents[0],
+        record.effectiveScope,
+    );
     checkScope(changedPaths(git, parents[0], integration.mergeCommit), record.effectiveScope);
     return parents[0];
 }

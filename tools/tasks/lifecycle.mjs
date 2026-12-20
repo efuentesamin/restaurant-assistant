@@ -223,7 +223,13 @@ export function applyLifecycle({
     if (record.mode !== assignment.mode) invalid('Projection/assignment mode mismatch');
     const priorCandidate = record.candidateCommit ?? record.predecessorCandidate;
     if (!['integrated', 'complete'].includes(input.command) && priorCandidate)
-        assertUnintegratedCandidate(git, record.baseline, priorCandidate, targetCommit);
+        assertUnintegratedCandidate(
+            git,
+            record.baseline,
+            priorCandidate,
+            targetCommit,
+            record.effectiveScope,
+        );
     if (assignment.mode === 'ORCHESTRATED' && input.actor.role !== 'COORDINATOR')
         reject('HUMAN_AUTHORIZATION_REQUIRED', 'Only coordinator records orchestrated transitions');
     let next = { ...record },
@@ -247,7 +253,13 @@ export function applyLifecycle({
         candidateSnapshot(assignment, record, paths, candidate);
         if (!git.ancestor(record.baseline, candidate))
             reject('INVALID_BASELINE', 'Candidate does not contain frozen baseline');
-        assertUnintegratedCandidate(git, record.baseline, candidate, targetCommit);
+        assertUnintegratedCandidate(
+            git,
+            record.baseline,
+            candidate,
+            targetCommit,
+            record.effectiveScope,
+        );
         const files = changedPaths(git, record.baseline, candidate);
         if (
             !files.length ||

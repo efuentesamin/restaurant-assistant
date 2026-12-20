@@ -56,6 +56,8 @@ function addRepairVisualDecision(bundle) {
         decision = structuredClone(bundle.decision);
     decision.interventionId = randomUUID();
     decision.resolution.authorization.interventionId = decision.interventionId;
+    decision.createdAt = '2026-01-01T00:57:00.000Z';
+    decision.resolution.authorization.authorizedAt = '2026-01-01T00:58:00.000Z';
     decision.request.type = 'DESIGN_APPROVAL';
     decision.context.candidateCommit = candidateCommit;
     decision.resolution.context.candidateCommit = candidateCommit;

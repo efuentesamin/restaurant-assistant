@@ -199,12 +199,47 @@ export function applyHumanControl(context, helpers) {
                 'INTEGRATION_NOT_VERIFIED',
                 'Observed integration requires revert reconciliation',
             );
+        const pending = (
+            source.source.run('diff', '--no-renames', '--name-only', '-z', '--') +
+            source.source.run(
+                'diff',
+                '--cached',
+                '--no-renames',
+                '--name-only',
+                '-z',
+                'HEAD',
+                '--',
+            ) +
+            source.source.run('ls-files', '--others', '--exclude-standard', '-z')
+        )
+            .split('\0')
+            .filter(
+                (file) => file && record.effectiveScope.some((allowed) => overlaps(file, allowed)),
+            );
+        if (pending.length) {
+            try {
+                validateD08(git, record.baseline, record.baseline, targetCommit, pending);
+            } catch (error) {
+                if (error.code !== 'VALIDATION_STALE') throw error;
+                reject(
+                    'INTEGRATION_NOT_VERIFIED',
+                    'Target history overlaps unpublished source effects; reconciliation is required',
+                    { incorporationKind: 'PENDING_PATH_OVERLAP', ...error.details },
+                );
+            }
+        }
         for (const candidate of new Set(
             [source.head, record.candidateCommit, record.predecessorCandidate].filter(
                 (value) => value && value !== record.baseline,
             ),
         ))
-            assertUnintegratedCandidate(git, record.baseline, candidate, targetCommit);
+            assertUnintegratedCandidate(
+                git,
+                record.baseline,
+                candidate,
+                targetCommit,
+                record.effectiveScope,
+            );
     };
     if (input.command === 'block') {
         requireState(record, [
@@ -757,6 +792,8 @@ export function applyHumanControl(context, helpers) {
                 reviewResult.output.decision !== 'APPROVED'
             )
                 invalid('A successful repair review is required');
+            if (Date.parse(reviewResult.finishedAt) > Date.parse(repair.integration.mergedAt))
+                invalid('Repair independent review finished after the attested merge');
             // Read the branch from a schema-validated capture, then independently verify its actual identity.
             const { readRegular } = helpers;
             const specSource = readRegular(implementationEntry.specFile),
@@ -897,6 +934,11 @@ export function applyHumanControl(context, helpers) {
                     'DESIGN_APPROVAL',
                     db,
                 );
+                if (
+                    Date.parse(visual.resolution.authorization.authorizedAt) >
+                    Date.parse(repair.integration.mergedAt)
+                )
+                    invalid('Repair visual approval was authorized after the attested merge');
                 if (
                     [appliedDecision, ...additionalDecisions].some(
                         (old) => old.interventionId === visual.interventionId,
