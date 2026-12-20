@@ -20,7 +20,11 @@
                     "harness",
                     "format",
                     "configured-checks",
-                    "F01-T01.behavior"
+                    "F01-T01.behavior",
+                    "F01-T01.task-harness.lint",
+                    "F01-T01.task-harness.typecheck",
+                    "F01-T01.task-harness.build",
+                    "F01-T01.task-harness.test"
                 ],
                 "review": [
                     "architecture",
@@ -29,7 +33,11 @@
                     "format",
                     "configured-checks",
                     "F01-T01.behavior",
-                    "independent-review"
+                    "independent-review",
+                    "F01-T01.task-harness.lint",
+                    "F01-T01.task-harness.typecheck",
+                    "F01-T01.task-harness.build",
+                    "F01-T01.task-harness.test"
                 ],
                 "integrationValidation": [
                     "architecture",
@@ -38,7 +46,11 @@
                     "format",
                     "configured-checks",
                     "F01-T01.behavior",
-                    "integrated-interactions"
+                    "integrated-interactions",
+                    "F01-T01.task-harness.lint",
+                    "F01-T01.task-harness.typecheck",
+                    "F01-T01.task-harness.build",
+                    "F01-T01.task-harness.test"
                 ]
             },
             "F01-T02": {
@@ -172,7 +184,15 @@
                     "F01-T05.typecheck",
                     "F01-T05.build",
                     "F01-T05.test",
-                    "F01-T05.behavior"
+                    "F01-T05.behavior",
+                    "F01-T05.shared-application.lint",
+                    "F01-T05.shared-application.typecheck",
+                    "F01-T05.shared-application.build",
+                    "F01-T05.shared-application.test",
+                    "F01-T05.shared-persistence.lint",
+                    "F01-T05.shared-persistence.typecheck",
+                    "F01-T05.shared-persistence.build",
+                    "F01-T05.shared-persistence.test"
                 ],
                 "review": [
                     "architecture",
@@ -185,7 +205,15 @@
                     "F01-T05.build",
                     "F01-T05.test",
                     "F01-T05.behavior",
-                    "independent-review"
+                    "independent-review",
+                    "F01-T05.shared-application.lint",
+                    "F01-T05.shared-application.typecheck",
+                    "F01-T05.shared-application.build",
+                    "F01-T05.shared-application.test",
+                    "F01-T05.shared-persistence.lint",
+                    "F01-T05.shared-persistence.typecheck",
+                    "F01-T05.shared-persistence.build",
+                    "F01-T05.shared-persistence.test"
                 ],
                 "integrationValidation": [
                     "architecture",
@@ -198,7 +226,15 @@
                     "F01-T05.build",
                     "F01-T05.test",
                     "F01-T05.behavior",
-                    "integrated-interactions"
+                    "integrated-interactions",
+                    "F01-T05.shared-application.lint",
+                    "F01-T05.shared-application.typecheck",
+                    "F01-T05.shared-application.build",
+                    "F01-T05.shared-application.test",
+                    "F01-T05.shared-persistence.lint",
+                    "F01-T05.shared-persistence.typecheck",
+                    "F01-T05.shared-persistence.build",
+                    "F01-T05.shared-persistence.test"
                 ]
             },
             "F01-T06": {
@@ -212,7 +248,15 @@
                     "F01-T06.typecheck",
                     "F01-T06.build",
                     "F01-T06.test",
-                    "F01-T06.behavior"
+                    "F01-T06.behavior",
+                    "F01-T06.shared-application.lint",
+                    "F01-T06.shared-application.typecheck",
+                    "F01-T06.shared-application.build",
+                    "F01-T06.shared-application.test",
+                    "F01-T06.shared-persistence.lint",
+                    "F01-T06.shared-persistence.typecheck",
+                    "F01-T06.shared-persistence.build",
+                    "F01-T06.shared-persistence.test"
                 ],
                 "review": [
                     "architecture",
@@ -225,7 +269,15 @@
                     "F01-T06.build",
                     "F01-T06.test",
                     "F01-T06.behavior",
-                    "independent-review"
+                    "independent-review",
+                    "F01-T06.shared-application.lint",
+                    "F01-T06.shared-application.typecheck",
+                    "F01-T06.shared-application.build",
+                    "F01-T06.shared-application.test",
+                    "F01-T06.shared-persistence.lint",
+                    "F01-T06.shared-persistence.typecheck",
+                    "F01-T06.shared-persistence.build",
+                    "F01-T06.shared-persistence.test"
                 ],
                 "integrationValidation": [
                     "architecture",
@@ -238,7 +290,15 @@
                     "F01-T06.build",
                     "F01-T06.test",
                     "F01-T06.behavior",
-                    "integrated-interactions"
+                    "integrated-interactions",
+                    "F01-T06.shared-application.lint",
+                    "F01-T06.shared-application.typecheck",
+                    "F01-T06.shared-application.build",
+                    "F01-T06.shared-application.test",
+                    "F01-T06.shared-persistence.lint",
+                    "F01-T06.shared-persistence.typecheck",
+                    "F01-T06.shared-persistence.build",
+                    "F01-T06.shared-persistence.test"
                 ]
             },
             "F01-T07": {
@@ -252,7 +312,15 @@
                     "F01-T07.typecheck",
                     "F01-T07.build",
                     "F01-T07.test",
-                    "F01-T07.behavior"
+                    "F01-T07.behavior",
+                    "F01-T07.shared-kernel.lint",
+                    "F01-T07.shared-kernel.typecheck",
+                    "F01-T07.shared-kernel.build",
+                    "F01-T07.shared-kernel.test",
+                    "F01-T07.shared-application.lint",
+                    "F01-T07.shared-application.typecheck",
+                    "F01-T07.shared-application.build",
+                    "F01-T07.shared-application.test"
                 ],
                 "review": [
                     "architecture",
@@ -265,7 +333,15 @@
                     "F01-T07.build",
                     "F01-T07.test",
                     "F01-T07.behavior",
-                    "independent-review"
+                    "independent-review",
+                    "F01-T07.shared-kernel.lint",
+                    "F01-T07.shared-kernel.typecheck",
+                    "F01-T07.shared-kernel.build",
+                    "F01-T07.shared-kernel.test",
+                    "F01-T07.shared-application.lint",
+                    "F01-T07.shared-application.typecheck",
+                    "F01-T07.shared-application.build",
+                    "F01-T07.shared-application.test"
                 ],
                 "integrationValidation": [
                     "architecture",
@@ -278,7 +354,15 @@
                     "F01-T07.build",
                     "F01-T07.test",
                     "F01-T07.behavior",
-                    "integrated-interactions"
+                    "integrated-interactions",
+                    "F01-T07.shared-kernel.lint",
+                    "F01-T07.shared-kernel.typecheck",
+                    "F01-T07.shared-kernel.build",
+                    "F01-T07.shared-kernel.test",
+                    "F01-T07.shared-application.lint",
+                    "F01-T07.shared-application.typecheck",
+                    "F01-T07.shared-application.build",
+                    "F01-T07.shared-application.test"
                 ]
             },
             "F01-T08": {
@@ -292,7 +376,15 @@
                     "F01-T08.typecheck",
                     "F01-T08.build",
                     "F01-T08.test",
-                    "F01-T08.behavior"
+                    "F01-T08.behavior",
+                    "F01-T08.shared-persistence.lint",
+                    "F01-T08.shared-persistence.typecheck",
+                    "F01-T08.shared-persistence.build",
+                    "F01-T08.shared-persistence.test",
+                    "F01-T08.shared-messaging.lint",
+                    "F01-T08.shared-messaging.typecheck",
+                    "F01-T08.shared-messaging.build",
+                    "F01-T08.shared-messaging.test"
                 ],
                 "review": [
                     "architecture",
@@ -305,7 +397,15 @@
                     "F01-T08.build",
                     "F01-T08.test",
                     "F01-T08.behavior",
-                    "independent-review"
+                    "independent-review",
+                    "F01-T08.shared-persistence.lint",
+                    "F01-T08.shared-persistence.typecheck",
+                    "F01-T08.shared-persistence.build",
+                    "F01-T08.shared-persistence.test",
+                    "F01-T08.shared-messaging.lint",
+                    "F01-T08.shared-messaging.typecheck",
+                    "F01-T08.shared-messaging.build",
+                    "F01-T08.shared-messaging.test"
                 ],
                 "integrationValidation": [
                     "architecture",
@@ -318,7 +418,15 @@
                     "F01-T08.build",
                     "F01-T08.test",
                     "F01-T08.behavior",
-                    "integrated-interactions"
+                    "integrated-interactions",
+                    "F01-T08.shared-persistence.lint",
+                    "F01-T08.shared-persistence.typecheck",
+                    "F01-T08.shared-persistence.build",
+                    "F01-T08.shared-persistence.test",
+                    "F01-T08.shared-messaging.lint",
+                    "F01-T08.shared-messaging.typecheck",
+                    "F01-T08.shared-messaging.build",
+                    "F01-T08.shared-messaging.test"
                 ]
             },
             "F01-T09": {
@@ -332,7 +440,15 @@
                     "F01-T09.typecheck",
                     "F01-T09.build",
                     "F01-T09.test",
-                    "F01-T09.behavior"
+                    "F01-T09.behavior",
+                    "F01-T09.shared-messaging.lint",
+                    "F01-T09.shared-messaging.typecheck",
+                    "F01-T09.shared-messaging.build",
+                    "F01-T09.shared-messaging.test",
+                    "F01-T09.worker.lint",
+                    "F01-T09.worker.typecheck",
+                    "F01-T09.worker.build",
+                    "F01-T09.worker.test"
                 ],
                 "review": [
                     "architecture",
@@ -345,7 +461,15 @@
                     "F01-T09.build",
                     "F01-T09.test",
                     "F01-T09.behavior",
-                    "independent-review"
+                    "independent-review",
+                    "F01-T09.shared-messaging.lint",
+                    "F01-T09.shared-messaging.typecheck",
+                    "F01-T09.shared-messaging.build",
+                    "F01-T09.shared-messaging.test",
+                    "F01-T09.worker.lint",
+                    "F01-T09.worker.typecheck",
+                    "F01-T09.worker.build",
+                    "F01-T09.worker.test"
                 ],
                 "integrationValidation": [
                     "architecture",
@@ -358,7 +482,15 @@
                     "F01-T09.build",
                     "F01-T09.test",
                     "F01-T09.behavior",
-                    "integrated-interactions"
+                    "integrated-interactions",
+                    "F01-T09.shared-messaging.lint",
+                    "F01-T09.shared-messaging.typecheck",
+                    "F01-T09.shared-messaging.build",
+                    "F01-T09.shared-messaging.test",
+                    "F01-T09.worker.lint",
+                    "F01-T09.worker.typecheck",
+                    "F01-T09.worker.build",
+                    "F01-T09.worker.test"
                 ]
             },
             "F01-T10": {
@@ -372,7 +504,15 @@
                     "F01-T10.typecheck",
                     "F01-T10.build",
                     "F01-T10.test",
-                    "F01-T10.behavior"
+                    "F01-T10.behavior",
+                    "F01-T10.shared-infrastructure.lint",
+                    "F01-T10.shared-infrastructure.typecheck",
+                    "F01-T10.shared-infrastructure.build",
+                    "F01-T10.shared-infrastructure.test",
+                    "F01-T10.core-api.lint",
+                    "F01-T10.core-api.typecheck",
+                    "F01-T10.core-api.build",
+                    "F01-T10.core-api.test"
                 ],
                 "review": [
                     "architecture",
@@ -385,7 +525,15 @@
                     "F01-T10.build",
                     "F01-T10.test",
                     "F01-T10.behavior",
-                    "independent-review"
+                    "independent-review",
+                    "F01-T10.shared-infrastructure.lint",
+                    "F01-T10.shared-infrastructure.typecheck",
+                    "F01-T10.shared-infrastructure.build",
+                    "F01-T10.shared-infrastructure.test",
+                    "F01-T10.core-api.lint",
+                    "F01-T10.core-api.typecheck",
+                    "F01-T10.core-api.build",
+                    "F01-T10.core-api.test"
                 ],
                 "integrationValidation": [
                     "architecture",
@@ -398,7 +546,15 @@
                     "F01-T10.build",
                     "F01-T10.test",
                     "F01-T10.behavior",
-                    "integrated-interactions"
+                    "integrated-interactions",
+                    "F01-T10.shared-infrastructure.lint",
+                    "F01-T10.shared-infrastructure.typecheck",
+                    "F01-T10.shared-infrastructure.build",
+                    "F01-T10.shared-infrastructure.test",
+                    "F01-T10.core-api.lint",
+                    "F01-T10.core-api.typecheck",
+                    "F01-T10.core-api.build",
+                    "F01-T10.core-api.test"
                 ]
             },
             "UX-T01": {
@@ -474,7 +630,7 @@
                 "command": "NX_DAEMON=false bunx nx affected -t lint typecheck test build --base={baseline} --head={commit} --skip-nx-cache",
                 "allowNotApplicable": false,
                 "applicabilityProofRule": null,
-                "description": "Run actual configured affected targets; independent phase assessment must inventory missing targets/tests, no empty aggregate substitutes for mandatory dedicated candidate bindings"
+                "description": "Archive identifiable executed targets/projects; zero affected cannot pass; dedicated nonempty mandatory task tests remain separate."
             },
             "independent-review": {
                 "id": "independent-review",
@@ -483,7 +639,7 @@
                 "command": null,
                 "allowNotApplicable": false,
                 "applicabilityProofRule": null,
-                "description": "Independent exact-snapshot criterion review and actual target/suite inventory; no vacuous success"
+                "description": "Independent source-pinned technical review only; cannot supply human visual authorization."
             },
             "integrated-interactions": {
                 "id": "integrated-interactions",
@@ -492,7 +648,7 @@
                 "command": null,
                 "allowNotApplicable": false,
                 "applicabilityProofRule": null,
-                "description": "Independent integrated snapshot; D08, dependencies and original base through repairs"
+                "description": "Independent current-target assessment; legacy audit compares from first-parent repository root, NOT an invented implementation baseline."
             },
             "F01-T01.behavior": {
                 "id": "F01-T01.behavior",
@@ -915,7 +1071,475 @@
                 "command": null,
                 "allowNotApplicable": false,
                 "applicabilityProofRule": null,
-                "description": "Both portal navigation proposals, narrow/desktop, keyboard/contrast and exact approved visual reference; synthetic data only"
+                "description": "Independent technical UX assessment of exact target navigation, layouts, keyboard and contrast; does NOT attest human visual approval."
+            },
+            "F01-T01.task-harness.lint": {
+                "id": "F01-T01.task-harness.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run task-harness:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed task-harness:lint; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T01.task-harness.typecheck": {
+                "id": "F01-T01.task-harness.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run task-harness:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed task-harness:typecheck; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T01.task-harness.build": {
+                "id": "F01-T01.task-harness.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run task-harness:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed task-harness:build; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T01.task-harness.test": {
+                "id": "F01-T01.task-harness.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run task-harness:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed task-harness:test; mandatory on final candidate; nonempty machine-readable test report required; approve target before reservation."
+            },
+            "F01-T05.shared-application.lint": {
+                "id": "F01-T05.shared-application.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:lint; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T05.shared-application.typecheck": {
+                "id": "F01-T05.shared-application.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:typecheck; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T05.shared-application.build": {
+                "id": "F01-T05.shared-application.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:build; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T05.shared-application.test": {
+                "id": "F01-T05.shared-application.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-application:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:test; mandatory on final candidate; nonempty machine-readable test report required; approve target before reservation."
+            },
+            "F01-T06.shared-application.lint": {
+                "id": "F01-T06.shared-application.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:lint; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T06.shared-application.typecheck": {
+                "id": "F01-T06.shared-application.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:typecheck; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T06.shared-application.build": {
+                "id": "F01-T06.shared-application.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:build; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T06.shared-application.test": {
+                "id": "F01-T06.shared-application.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-application:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:test; mandatory on final candidate; nonempty machine-readable test report required; approve target before reservation."
+            },
+            "F01-T07.shared-kernel.lint": {
+                "id": "F01-T07.shared-kernel.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-kernel:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-kernel:lint; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T07.shared-kernel.typecheck": {
+                "id": "F01-T07.shared-kernel.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-kernel:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-kernel:typecheck; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T07.shared-kernel.build": {
+                "id": "F01-T07.shared-kernel.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-kernel:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-kernel:build; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T07.shared-kernel.test": {
+                "id": "F01-T07.shared-kernel.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-kernel:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-kernel:test; mandatory on final candidate; nonempty machine-readable test report required; approve target before reservation."
+            },
+            "F01-T08.shared-persistence.lint": {
+                "id": "F01-T08.shared-persistence.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:lint; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T08.shared-persistence.typecheck": {
+                "id": "F01-T08.shared-persistence.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:typecheck; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T08.shared-persistence.build": {
+                "id": "F01-T08.shared-persistence.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:build; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T08.shared-persistence.test": {
+                "id": "F01-T08.shared-persistence.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-persistence:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:test; mandatory on final candidate; nonempty machine-readable test report required; approve target before reservation."
+            },
+            "F01-T09.shared-messaging.lint": {
+                "id": "F01-T09.shared-messaging.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-messaging:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-messaging:lint; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T09.shared-messaging.typecheck": {
+                "id": "F01-T09.shared-messaging.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-messaging:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-messaging:typecheck; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T09.shared-messaging.build": {
+                "id": "F01-T09.shared-messaging.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-messaging:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-messaging:build; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T09.shared-messaging.test": {
+                "id": "F01-T09.shared-messaging.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-messaging:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-messaging:test; mandatory on final candidate; nonempty machine-readable test report required; approve target before reservation."
+            },
+            "F01-T10.shared-infrastructure.lint": {
+                "id": "F01-T10.shared-infrastructure.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-infrastructure:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-infrastructure:lint; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T10.shared-infrastructure.typecheck": {
+                "id": "F01-T10.shared-infrastructure.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-infrastructure:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-infrastructure:typecheck; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T10.shared-infrastructure.build": {
+                "id": "F01-T10.shared-infrastructure.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-infrastructure:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-infrastructure:build; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T10.shared-infrastructure.test": {
+                "id": "F01-T10.shared-infrastructure.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-infrastructure:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-infrastructure:test; mandatory on final candidate; nonempty machine-readable test report required; approve target before reservation."
+            },
+            "F01-T05.shared-persistence.lint": {
+                "id": "F01-T05.shared-persistence.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:lint; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T05.shared-persistence.typecheck": {
+                "id": "F01-T05.shared-persistence.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:typecheck; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T05.shared-persistence.build": {
+                "id": "F01-T05.shared-persistence.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:build; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T05.shared-persistence.test": {
+                "id": "F01-T05.shared-persistence.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-persistence:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:test; mandatory final candidate; archive actual nonempty meaningful test report; approve binding before reservation."
+            },
+            "F01-T06.shared-persistence.lint": {
+                "id": "F01-T06.shared-persistence.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:lint; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T06.shared-persistence.typecheck": {
+                "id": "F01-T06.shared-persistence.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:typecheck; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T06.shared-persistence.build": {
+                "id": "F01-T06.shared-persistence.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:build; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T06.shared-persistence.test": {
+                "id": "F01-T06.shared-persistence.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-persistence:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-persistence:test; mandatory final candidate; archive actual nonempty meaningful test report; approve binding before reservation."
+            },
+            "F01-T07.shared-application.lint": {
+                "id": "F01-T07.shared-application.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:lint; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T07.shared-application.typecheck": {
+                "id": "F01-T07.shared-application.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:typecheck; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T07.shared-application.build": {
+                "id": "F01-T07.shared-application.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:build; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T07.shared-application.test": {
+                "id": "F01-T07.shared-application.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-application:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-application:test; mandatory final candidate; archive actual nonempty meaningful test report; approve binding before reservation."
+            },
+            "F01-T08.shared-messaging.lint": {
+                "id": "F01-T08.shared-messaging.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-messaging:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-messaging:lint; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T08.shared-messaging.typecheck": {
+                "id": "F01-T08.shared-messaging.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-messaging:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-messaging:typecheck; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T08.shared-messaging.build": {
+                "id": "F01-T08.shared-messaging.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-messaging:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-messaging:build; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T08.shared-messaging.test": {
+                "id": "F01-T08.shared-messaging.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-messaging:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/shared-messaging:test; mandatory final candidate; archive actual nonempty meaningful test report; approve binding before reservation."
+            },
+            "F01-T09.worker.lint": {
+                "id": "F01-T09.worker.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/worker:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/worker:lint; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T09.worker.typecheck": {
+                "id": "F01-T09.worker.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/worker:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/worker:typecheck; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T09.worker.build": {
+                "id": "F01-T09.worker.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/worker:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/worker:build; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T09.worker.test": {
+                "id": "F01-T09.worker.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/worker:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/worker:test; mandatory final candidate; archive actual nonempty meaningful test report; approve binding before reservation."
+            },
+            "F01-T10.core-api.lint": {
+                "id": "F01-T10.core-api.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/core-api:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/core-api:lint; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T10.core-api.typecheck": {
+                "id": "F01-T10.core-api.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/core-api:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/core-api:typecheck; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T10.core-api.build": {
+                "id": "F01-T10.core-api.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/core-api:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/core-api:build; mandatory final candidate; archive actual successful report; approve binding before reservation."
+            },
+            "F01-T10.core-api.test": {
+                "id": "F01-T10.core-api.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/core-api:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed @project/core-api:test; mandatory final candidate; archive actual nonempty meaningful test report; approve binding before reservation."
             }
         },
         "specDigests": {
@@ -1219,8 +1843,17 @@
             "UX-T01": [
                 {
                     "id": "UX-T01.AC-01",
-                    "description": "Acceptance: both portal navigation proposals, narrow and desktop layouts, keyboard and contrast considerations, approved reference under docs/design/.",
+                    "description": "Technical UX: both portal navigation proposals, narrow/desktop layouts, keyboard and contrast; verify current exact target artifacts independently.",
                     "required": true,
+                    "reference": "Acceptance: both portal navigation proposals, narrow and desktop layouts, keyboard and contrast considerations, approved reference under docs/design/."
+                },
+                {
+                    "id": "UX-T01.AC-VISUAL",
+                    "description": "Human approval of exact current target visual reference under docs/design/; separate from technical review, required before integration/reconciliation.",
+                    "required": true,
+                    "requiredPhases": [
+                        "integrationValidation"
+                    ],
                     "reference": "Acceptance: both portal navigation proposals, narrow and desktop layouts, keyboard and contrast considerations, approved reference under docs/design/."
                 }
             ]
@@ -1630,6 +2263,13 @@
                 "lineStart": 5,
                 "lineEnd": 5,
                 "fullText": "Acceptance: both portal navigation proposals, narrow and desktop layouts, keyboard and contrast considerations, approved reference under docs/design/."
+            },
+            {
+                "criterionId": "UX-T01.AC-VISUAL",
+                "path": "docs/implementation/tasks/UX/UX-T01.md",
+                "lineStart": 5,
+                "lineEnd": 5,
+                "fullText": "Acceptance: both portal navigation proposals, narrow and desktop layouts, keyboard and contrast considerations, approved reference under docs/design/."
             }
         ]
     },
@@ -1759,6 +2399,188 @@
             "reservationPrerequisite": "Approve exact names/commands and behavioral coverage before reservation. A creation deliverable need not preexist.",
             "candidatePrerequisite": "Targets must exist and execute meaningful checks; real PG18/Redis and criterion-specific suites where required. No N/A exemption.",
             "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T01",
+            "project": "task-harness",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory checks on final candidate; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T05",
+            "project": "@project/shared-application",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory checks on final candidate; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T06",
+            "project": "@project/shared-application",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory checks on final candidate; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T07",
+            "project": "@project/shared-kernel",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory checks on final candidate; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": true
+        },
+        {
+            "taskId": "F01-T08",
+            "project": "@project/shared-persistence",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory checks on final candidate; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": true
+        },
+        {
+            "taskId": "F01-T09",
+            "project": "@project/shared-messaging",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory checks on final candidate; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T10",
+            "project": "@project/shared-infrastructure",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory checks on final candidate; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T05",
+            "project": "@project/shared-persistence",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; target creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory final-candidate checks; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T06",
+            "project": "@project/shared-persistence",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; target creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory final-candidate checks; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T07",
+            "project": "@project/shared-application",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; target creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory final-candidate checks; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T08",
+            "project": "@project/shared-messaging",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; target creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory final-candidate checks; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T09",
+            "project": "@project/worker",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; target creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory final-candidate checks; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T10",
+            "project": "@project/core-api",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Approve exact future project/target binding before reservation; target creation may be task deliverable.",
+            "candidatePrerequisite": "Run meaningful mandatory final-candidate checks; archive identifiable actual nonempty test reports.",
+            "creationIsDeliverable": false
         }
     ],
     "ineligible": [
@@ -1875,6 +2697,15 @@
         "Approve deterministic future project/target names and explicit deliverable coverage; no product task has been edited",
         "Approve real service/test bindings and criterion-specific coverage before admitting relevant reservations",
         "Approve exact trusted PR repository and visual gates",
-        "Reconcile F01-T01 and UX-T01 through a separately approved structured contract before dependencies advance"
-    ]
+        "Reconcile F01-T01 and UX-T01 through a separately approved structured contract before dependencies advance",
+        "Approve every proposed multi-project binding and task-specific suite; no future target was created or activated.",
+        "UX technical assessment is separate from human approval of exact reference; tests cannot confer human authorization."
+    ],
+    "auditBaselineRule": {
+        "kind": "FIRST_PARENT_ROOT",
+        "command": "git rev-list --first-parent --max-parents=0 <current-target-sha>",
+        "requiresNonemptySpan": true,
+        "scope": "Current-target audit only; never historical implementation baseline",
+        "requiredProof": "Archive actual positive independent checks, meaningful nonempty mandatory tests, exact target and visual approval where applicable"
+    }
 }

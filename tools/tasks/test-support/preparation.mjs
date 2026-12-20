@@ -63,6 +63,7 @@ export function cliService({ cwd, storageMode = 'operational', namespace }) {
                 INPUT: inputFile,
                 SPEC: options.executionSpecFile,
                 BUNDLE: options.evidenceBundleFile,
+                AUDIT: options.legacyAuditFile,
             };
             const tokens = match[1]
                 .split(' ')

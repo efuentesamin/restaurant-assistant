@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import path from 'node:path';
 import { StorageError } from './storage.mjs';
-import { lifecycleInputs } from './execution-contracts.mjs';
+import { lifecycleInputs, legacyCompletionAuditMutationSchema } from './execution-contracts.mjs';
 
 export class TaskError extends StorageError {
     constructor(code, message, details = {}, exitCode) {
@@ -61,6 +61,7 @@ function recordOf(valueSchema) {
 const refs = { targetRef: text, observationRef: text };
 export const inputs = {
     ...lifecycleInputs,
+    'reconcile-legacy-completion': legacyCompletionAuditMutationSchema,
     init: z.strictObject({ command: z.literal('init'), requestId: text, ...refs }),
     reserve: z.strictObject({
         command: z.literal('reserve'),

@@ -11,6 +11,7 @@ const names = [
     'execution-result',
     'human-intervention',
     'evidence-bundle',
+    'legacy-completion-audit',
 ];
 const documents = Object.fromEntries(
     names.map((name) => [
@@ -172,7 +173,7 @@ export const lifecycleCommands = [
 export const resultCommands = ['implemented', 'request-changes', 'approve-review', 'complete'];
 export const lifecycleInputs = Object.fromEntries(
     documents['cli.schema.json'].oneOf
-        .filter((entry) => lifecycleCommands.includes(entry.properties.command.const))
+        .filter((entry) => lifecycleCommands.includes(entry.properties?.command?.const))
         .map((entry) => [entry.properties.command.const, compileWireSchema(entry)]),
 );
 export const humanInterventionSchema = compileWireSchema(
@@ -182,5 +183,17 @@ export const humanInterventionSchema = compileWireSchema(
 export const evidenceBundleSchema = compileWireSchema(
     documents['evidence-bundle.schema.json'],
     'evidence-bundle.schema.json',
+);
+export const legacyCompletionAuditSchema = compileWireSchema(
+    documents['legacy-completion-audit.schema.json'],
+    'legacy-completion-audit.schema.json',
+);
+export const legacyCompletionAuditMutationSchema = compileWireSchema(
+    documents['legacy-completion-audit.schema.json'].$defs.mutation,
+    'legacy-completion-audit.schema.json',
+);
+export const legacyCompletionAuditCheckReportSchema = compileWireSchema(
+    documents['legacy-completion-audit.schema.json'].$defs.checkReport,
+    'legacy-completion-audit.schema.json',
 );
 export const wireDocuments = documents;

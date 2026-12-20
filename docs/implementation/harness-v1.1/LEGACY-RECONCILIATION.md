@@ -1,72 +1,68 @@
-# Legacy completion reconciliation — decision required
+# Legacy completion reconciliation · API 1.1 extension
 
-**Release blocker. This procedure cannot yet finish with the implemented API.** Do not interpret migration, a generic human decision or old prose as new review/test evidence. The proposed extension below is NOT implemented, advertised or authorized by this report.
+**Implemented locally in H11-05b; inactive operationally until reviewed integration and separately authorized cutover.** The existing `node tools/tasks/cli.mjs` still defaults to v1.0. `reconcile-legacy-completion` can be exercised with `--development NAME` or via the staged, not-installed v1.1 entrypoint in disposable fixtures. This operation is not active-assignment recovery, historical test fabrication, a generic override or an automatic policy approval.
 
-## Actual inventory
+## Scope and authority
 
-Read-only inspection at H11-05 preflight found target `refs/heads/dev`, two records (`F01-T01`, `UX-T01`), both legacy COMPLETED, no active assignments in state, no released.jsonl and no legacy lock in the operational directory. Git has two registered real worktrees. This is not a live-worker/PR inventory or authenticated historical evidence. Before cutover repeat inspection with every participant settled and open PRs reviewed by the human; no GitHub/Orca inspection was performed here.
+Only an **imported, ended, COMPLETED** assignment with `requiresReconciliation:true`, `attestation:LEGACY_ATTESTATION` and mapping `PRESERVE_COMPLETED` is eligible. Original imported raw evidence, original validated commit and ended assignment/history remain immutable. Dependencies must each be **already reconciled**, COMPLETED and ancestrally valid; topological ordering cannot be skipped. Noncompleted, active, released, already reconciled, wrong-assignment and stale-revision requests reject before inserting audit evidence.
 
-The operational state.json SHA-256 was `e0b5298abb4d01636b3d417ab1515251015369de6d51a31f1bf023066d4c22a5`. Compare again before approving a migration input. Any change invalidates this inventory.
+The actual operational legacy source inventory at H11-05 preflight was target `refs/heads/dev`, two COMPLETED records `F01-T01` and `UX-T01`, no active state records or released.jsonl. The source SHA-256 was `e0b5298abb4d01636b3d417ab1515251015369de6d51a31f1bf023066d4c22a5`. **This is a historical observation, not live worker/PR inventory; recheck all facts at freeze.** No migration or live reconciliation was performed in H11-05b.
 
-## What the existing API does
+## Command and dedicated sidecar
 
-| Legacy fact | Import / postmigration behavior |
-| --- | --- |
-| COMPLETED with valid ancestry/dependencies and explicit PRESERVE_COMPLETED mapping | Keeps completion and validated commit, closes historical assignment; archives raw record and human mapping as LEGACY_ATTESTATION; sets requiresReconciliation:true |
-| IN_PROGRESS/IMPLEMENTED with safe explicit PRESERVE_ACTIVE_PHASE | Preserves only verifiable phase, branch/workspace/owner and raw facts; still requiresReconciliation:true; not an accepted v1.1 implementation |
-| Ambiguous review/block/ownership | Explicit HOLD_BLOCKED; no inferred approval or completion |
-| Released history | Immutable evidence and assignment/revision history retained; no new completion authority |
-| Dependent readiness | Requires reconciled COMPLETED dependency whose validatedCommit remains on target; legacy label alone does not admit it |
-| Generic block/resume/grant/repair | Cannot clear requiresReconciliation; lifecycle requires an active reconciled assignment, and completed legacy assignments are ended |
-
-Source: `tools/tasks/migration.mjs`, `task-state.mjs`, `lifecycle.mjs`. There is no legacy reconciliation capability. Do not use reserve, init, another migration, direct SQLite, a fabricated ExecutionSpec or an edited source JSON to bypass this.
-
-## Auditable operator procedure
-
-1. Freeze scheduling and settle legacy agents, CLI clients, helpers, linked worktrees and PRs. Unknown cessation means keep frozen. Preserve original source bytes and all unpublished effects.
-2. Review exact registry/spec/policy identities on the approved target. Approve all mappings and deterministic bindings before migration; unresolved tasks remain ineligible. Treat previously completed product tasks as historical claims, not new product work authorization.
-3. Back up and dry-run per CUTOVER-RUNBOOK. Authorize exactly one mapping for every current legacy record; review released history too. Preserve complete original prose, owner, candidate, review, completion and release facts.
-4. Explicitly migrate. Inspect info/status/show/history/ready/validate. Confirm original bytes, backup bytes/digests, archived LEGACY_ATTESTATION, revisions and receipts. Expect historical completion gates to remain set and dependents to remain blocked.
-5. For each legacy completion, collect an **independent current-target audit**, with actual current checks/criteria, exact target Git snapshot, approved policy/spec digests, source/archive evidence refs, reviewers/validators and limitations. Do not invent historical runs or authorize out-of-scope repairs. If current behavior fails, stop and request separately authorized corrective work.
-6. **STOP until the structured reconciliation extension is approved, implemented, independently reviewed and rehearsed.** The present CLI cannot register step 5 as reconciliation. Do not directly edit projection_json or requiresReconciliation.
-7. Once that separately approved implementation exists, reconcile dependencies in topological order. Recheck exact target ancestry, effective scope, all dependencies, audit freshness and external uncertainties for each operation. Verify history and receipt, then show/ready. Human approval alone cannot excuse a failed mandatory check.
-8. Resume manual scheduling only after every prerequisite needed for the next task is independently reconciled and the operator explicitly authorizes resume. Keep unrefined/unmapped tasks ineligible.
-
-## Smallest proposed extension (human review, not an API promise)
-
-One new command, narrowly restricted to **already COMPLETED, ended, imported legacy assignments**: `reconcile-legacy-completion ID --input FILE|- --legacy-audit FILE --json --api-version 1.1`. No active legacy takeover, release, repair, general override, reclassification of old prose or historical replacement is included. Actual deployment has no active legacy records; newly discovered active records require a separate reviewed recovery design and remain held.
-
-Proposed mutation fields:
+The accepted mutation fields remain exactly as proposed:
 
 ```json
 {
   "command": "reconcile-legacy-completion",
   "taskId": "F01-T01",
-  "requestId": "unique-request",
-  "assignmentId": "exact-imported-assignment",
+  "requestId": "new-unique-request",
+  "assignmentId": "exact-imported-assignment-id",
   "expectedRevision": 1,
-  "actor": { "role": "HUMAN", "id": "operator" },
-  "validatedCommit": "FULL_CURRENT_TARGET_SNAPSHOT",
+  "actor": { "role": "HUMAN", "id": "actual-operator" },
+  "validatedCommit": "FULL-CURRENT-OBSERVED-TARGET-SHA",
   "authorization": {
-    "interventionId": "unique-human-intervention",
-    "authorizedBy": { "role": "HUMAN", "id": "operator" },
-    "authorizedAt": "RFC3339-TIMESTAMP",
-    "reason": "Explicit current-target reconciliation, not historical evidence fabrication"
+    "interventionId": "unique-intervention-id",
+    "authorizedBy": { "role": "HUMAN", "id": "actual-operator" },
+    "authorizedAt": "2026-01-01T00:05:00.000Z",
+    "reason": "Explicit current-target audit, not reconstructed historical evidence"
   }
 }
 ```
 
-The separately versioned audit sidecar must bind the entire canonical mutation (reuse canonicalJson/mutationReference), repository common-directory identity, imported evidence ID/digest, original completion/candidate facts, current target snapshot, current approved registry/spec/policy bytes/digests, every mandatory criterion/check and exact artifact identities. It must include independent archive review and independent current-target validation identities, actual commands/cwds/exit statuses and complete reports. Require positive human attestation of independence from original producers; verify known identities do not conflict, without claiming provider authentication. Missing historical facts remain explicitly unknown.
+```sh
+node tools/tasks/cli.mjs reconcile-legacy-completion F01-T01 \
+  --input /absolute/private/mutation.json \
+  --legacy-audit /absolute/private/legacy-audit.json \
+  --api-version 1.1 --json
+```
 
-This is a **new evidence type for current-target legacy audit**, not a forged IMPLEMENTATION/REVIEW/INTEGRATION_VALIDATION result naming a nonexistent original integration. Its schema and policy resolution must be approved before implementation. Reusing old execution types would falsely imply prerequisites that legacy data cannot establish.
+The **strict versioned** schema is [`tools/tasks/schemas/legacy-completion-audit.schema.json`](../../../tools/tasks/schemas/legacy-completion-audit.schema.json); `tools/tasks/schemas/cli.schema.json` references its mutation shape. The sidecar is an absolute regular file outside all linked worktrees. It includes schemaVersion:1, exact canonical mutation, repository Git common dir/refs/observed target SHA, imported evidence ID and digest, original validated/candidate commits, **current** registry/spec/policy identities and hashes, independent review and validation, optional exact visual approval, and an explicit human independence attestation. The runtime compiler rejects unsupported schema vocabulary. Unused visual approval is exactly `null`; a required one cannot be omitted.
 
-Atomic handler requirements:
+Each stage identifies a distinct independent producer and **distinct detached, clean linked worktree at exactly the observed target SHA**; neither may be the imported assignment workspace or the historical owner. The review must be APPROVED before a PASSED independent validation, and the same human actor must explicitly authorize registration after both. These are cooperative attestations; Task CLI does not authenticate actual humans, providers or commands. Never supply historical prose as a new check.
 
-- Require the imported COMPLETED projection, ended matching assignment, LEGACY_ATTESTATION and requiresReconciliation:true; exact revision and unique decision/request identities. No ordinary active-assignment bypass.
-- Resolve the approved current policy/spec explicitly for this audit; preserve the immutable original assignment definition even if it had no policy. Archive new authority separately, never overwrite old authority or silently infer mappings.
-- Require current target snapshot/ancestry, all reconciled dependencies and applicable human visual approval. Apply D08 scope/history freshness and pre/postcommit Git checks; source/policy changes reject.
-- Validate every mandatory current criterion/check with nonempty meaningful suites where required. Negative, missing, stale or merely historical evidence cannot admit completion.
-- Append immutable audit evidence, applied authorization, transition and receipt in the same transaction; advance revision, retain status COMPLETED, record original validated commit separately, set the newly audited validatedCommit and clear only this task's reconciliation gate. Preserve raw legacy record, imported evidence, ended assignment and history.
-- Exact replay precedes mutable conditions, compares an existing supplied audit canonically, tolerates missing archived source files and does not rerun external effects. A changed request/audit conflicts. Ambiguous postcommit outcomes expose committed/requestId context.
+Every phase-required check and criterion from the **current target-pinned APPROVED policy** is validated by ID. Each check has an exact deterministic command, exit code, outcome, digest-pinned structured check report and, for executable checks, a separate nonempty archived output file. Assessment checks require their own report and criterion references. An executable `.test` check additionally needs a positive machine-readable report with nonempty passed test results, no failed/pending tests and passing suite/assertion identities. `configured-checks` additionally requires identifiable nonempty affected projects and executed tasks: a successful zero-affected Nx run is not proof. Absent, failed, stale, empty, changed, reused file paths across checks/stages, inconsistent or out-of-worktree evidence rejects atomically; claims are **not independently re-executed** by the CLI. Source/report/output bytes and hashes are archived; race rechecks precede and follow commit.
 
-Required acceptance before approval to activate: two historical completions with dependency ordering, missing/failed checks and empty suites, absent/changed policy, closed/active/nonlegacy wrong-assignment rejection, stale audit/visual gate, forged history rejection, concurrent revisions, full rollback, original-byte preservation, exact replay and before/after-commit crash recovery. Capability/schema/error-envelope updates must accompany the implementation. This session implements none of it.
+### Deterministic comparison base
+
+For this *current-target audit only*, `comparisonBase = git rev-list --first-parent --max-parents=0 <current-target-commit>`. This is the repository first-parent root, **not** the original candidate's implementation baseline or a claim about past test execution. It must be a strict ancestor of the audited commit; a single-commit or root-equal target is refused. `{baseline}` in policy command templates resolves to this root and `{commit}` to **the exact current observed target**. Audit report, authority and executed command must agree on both. Task-specific required checks remain separate from any affected aggregate; a vacuous aggregate cannot admit a dependent.
+
+### Human visual gate
+
+If current approved policy requires visual approval, the audit must contain a distinct human intervention with exact `referencePath` inside the effective task scope and `objectId` equal to that file's real blob at the **audited target SHA**. Authorization must precede independent validation completion. The separate human visual approval cannot be replaced by technical review, a passed test, the registration authorization or an old visual artifact. If policy does not require it, `visualApproval` must be null.
+
+## Atomicity, replay and history
+
+The handler compares the imported immutable LEGACY_ATTESTATION evidence and migration transition, preserves original `validatedCommit` as `legacyValidatedCommit`, records `legacyAuditEvidenceId`, retains `attestation` and raw legacy record, updates the current `validatedCommit` to the audited SHA, increments revision, appends an authorization/visual-aware transition and clears **only this completion's** reconciliation gate in one SQLite request transaction. The assignment stays ended and COMPLETED; no new assignment/worker or invented old review/merge is created. Complete history remains queryable through `show`/`history`.
+
+Exact replay uses the original request ID/payload/caller worktree and returns the immutable receipt before rechecking target/policy/eligibility. Existing supplied audit files are compared canonically to archived data; changed semantics conflict. A missing audit/report/output file on replay does not invalidate a committed receipt. Precommit failures roll back; postcommit target/evidence races report a committed outcome requiring receipt/Git reconciliation. A receipt never authorizes repeated external work.
+
+## Operator procedure and remaining release gate
+
+1. Freeze scheduling and settle **every** v1 CLI/client/agent/helper; inspect worktrees, active assignments and open PRs. Unknown writers keep freeze. Save original source bytes and inventory. A locked/unfetched/rewritten target is not an approval.
+2. Human approves exact revised real policy and future project/check bindings, including independent current-target suite coverage and UX visual gate. Install it only through separately authorized reviewed Git integration; unknown/unrefined mappings remain ineligible.
+3. Follow [CUTOVER-RUNBOOK.md](CUTOVER-RUNBOOK.md) to install the staged CLI/workflow overlay **and approved policy in a reviewed versioned target before operational migration**. Then back up originals, dry-run and obtain explicit migration authorization. Imported completion labels still require reconciliation and cannot admit dependents by status alone.
+4. For each legacy completion in dependency order, run actual meaningful current-target checks in independent snapshots, collect sidecars and exact blob-based human visual approval where needed. Obtain independent review/validator and human authorization. Submit one request; inspect immutable receipt/show/history. If audit fails, retain the gate and investigate—never edit SQLite or backfill fictional tests.
+5. Recheck status/ready and source bytes after each success. Resume manual scheduling only after all prerequisites for the selected task are reconciled and the human authorizes resume.
+
+**Release readiness is still conditional:** policy mappings/PR identity need explicit human approval, H11-05b needs independent review and integration, all legacy participants must be positively settled, and the actual cutover/migration requires separate authorization. H11-05b makes the previously missing narrow contract executable; it does not itself perform or approve an operational migration.

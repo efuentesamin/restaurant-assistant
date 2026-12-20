@@ -17,9 +17,11 @@ import { applyLifecycle } from './lifecycle.mjs';
 import { lineage } from './lifecycle-git.mjs';
 import { humanCommands } from './human-controls.mjs';
 import { verifyBundleReplay } from './human-evidence.mjs';
+import { reconcileLegacyCompletion, verifyLegacyAuditReplay } from './legacy-reconciliation.mjs';
 
 export const CAPABILITIES = [
     ...lifecycleCommands,
+    'reconcile-legacy-completion',
     'info',
     'status',
     'show',
@@ -281,7 +283,7 @@ export function taskService({
         }
         return snapshot;
     }
-    function mutate(input, executionSpecFile, evidenceBundleFile) {
+    function mutate(input, executionSpecFile, evidenceBundleFile, legacyAuditFile) {
         if (
             (storageMode === 'operational' || input.command === 'reserve') &&
             !['init', 'migrate'].includes(input.command) &&
@@ -350,6 +352,48 @@ export function taskService({
                     }
                     initialized(meta);
                     const targetCommit = observe(meta);
+                    if (input.command === 'reconcile-legacy-completion') {
+                        const registry = readRegistry(git, targetCommit),
+                            state = stateSnapshot(db, registry, git, targetCommit);
+                        const outcome = reconcileLegacyCompletion({
+                            db,
+                            input,
+                            auditFile: legacyAuditFile,
+                            git,
+                            paths,
+                            meta,
+                            targetCommit,
+                            registry,
+                            state,
+                        });
+                        setMetadata(db, 'observedTargetCommit', targetCommit);
+                        guard = targetGuard(meta.observationRef, targetCommit, input.requestId);
+                        const before = guard.beforeCommit,
+                            after = guard.afterCommit;
+                        guard.beforeCommit = () => {
+                            before();
+                            initialized(metadata(db));
+                            outcome.recheck();
+                        };
+                        guard.afterCommit = () => {
+                            after();
+                            try {
+                                outcome.recheck();
+                            } catch (error) {
+                                reject(
+                                    error.code ?? 'STORAGE_ERROR',
+                                    error.message,
+                                    {
+                                        ...error.details,
+                                        committed: true,
+                                        requestId: input.requestId,
+                                    },
+                                    error.exitCode ?? 3,
+                                );
+                            }
+                        };
+                        return outcome.response;
+                    }
                     if (lifecycleCommands.includes(input.command)) {
                         const registry = readRegistry(git, targetCommit);
                         const state = stateSnapshot(db, registry, git, targetCommit);
@@ -504,8 +548,11 @@ export function taskService({
                     };
                 },
                 {
-                    verifyReplay: (db, receipt) =>
-                        verifyBundleReplay(db, receipt, evidenceBundleFile),
+                    verifyReplay: (db, receipt) => {
+                        if (input.command === 'reconcile-legacy-completion')
+                            verifyLegacyAuditReplay(db, receipt, legacyAuditFile);
+                        else verifyBundleReplay(db, receipt, evidenceBundleFile);
+                    },
                     beforeCommit: () => guard.beforeCommit?.(),
                     afterCommit: () => guard.afterCommit?.(),
                 },
@@ -526,6 +573,7 @@ export function taskService({
                 observationRef,
                 executionSpecFile,
                 evidenceBundleFile,
+                legacyAuditFile,
             } = {},
         ) {
             if (!CAPABILITIES.includes(command))
@@ -534,6 +582,13 @@ export function taskService({
                 return analyzeMigration(paths, git, { targetRef, observationRef }).report;
             if (evidenceBundleFile && ![...humanCommands, 'resume'].includes(command))
                 reject('INVALID_ARGUMENT', 'This command does not accept --evidence-bundle', {}, 2);
+            if (legacyAuditFile && command !== 'reconcile-legacy-completion')
+                reject(
+                    'INVALID_ARGUMENT',
+                    '--legacy-audit is only valid for legacy reconciliation',
+                    {},
+                    2,
+                );
             if (executionSpecFile && !resultCommands.includes(command))
                 reject(
                     'INVALID_ARGUMENT',
@@ -542,7 +597,12 @@ export function taskService({
                     2,
                 );
             if (Object.hasOwn(inputs, command))
-                return mutate(parse(inputs[command], input), executionSpecFile, evidenceBundleFile);
+                return mutate(
+                    parse(inputs[command], input),
+                    executionSpecFile,
+                    evidenceBundleFile,
+                    legacyAuditFile,
+                );
             return query(command, id);
         },
     };

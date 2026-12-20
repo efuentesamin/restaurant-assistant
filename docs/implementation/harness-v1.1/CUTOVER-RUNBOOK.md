@@ -1,6 +1,6 @@
 # Coordinated cutover runbook — future human operation only
 
-**Do not execute operational steps in this session.** H11-05 stages/rehearses a release; it does not authorize activation, policy installation, migration or scheduling. The release remains blocked on approved real policy bindings and an implemented/reviewed legacy-completion reconciliation contract.
+**Do not execute operational steps in this session.** H11-05 stages/rehearses a release; it does not authorize activation, policy installation, migration or scheduling. H11-05b locally implements the narrow reconciliation contract; independent review/integration, approved real policy bindings and human cutover authorization remain blocked.
 
 ## Artifacts and application boundary
 
@@ -8,10 +8,10 @@
 | --- | --- |
 | `prepared-overlay/` | Full replacement files, with repository-root-relative suffixes as destinations |
 | `overlay-manifest.json` | Every source/destination plus exact current preimage and proposed content digests; null previousDigest means new file |
-| `cutover.patch` | Git-applicable patch for the same 23 destinations; tested with git apply --check and actual application in disposable repositories |
+| `cutover.patch` | Git-applicable patch for the same manifest destinations; tested with git apply --check and actual application in disposable repositories |
 | `validation-policy.proposal.json` | Pending review envelope; NOT accepted at runtime. Only its policy object can be installed at `docs/implementation/harness-v1.1/validation-policy.json` after explicit approval |
 | `MANUAL.md` | Executable commands/spec/publisher/canonical-reference examples used by the CLI E2E tests |
-| `LEGACY-RECONCILIATION.md` | Existing behavior, operator hold and proposed contract; no reconciliation capability exists yet |
+| `LEGACY-RECONCILIATION.md` | Versioned locally implemented contract and operator hold; integrate this contract alongside H11-05b code before overlay installation (not duplicated in overlay) |
 
 The patch replaces the stable `tools/tasks/cli.mjs` only at application time. Current real entrypoint remains unchanged and defaults to legacy v1.0. Its staged replacement dispatches explicit --development to isolated storage and otherwise selects operational v1.1. Shared preparation code alone does not activate it. `bun run task` already points to the stable path; no new alias or alternate mutation API is needed.
 
@@ -37,7 +37,7 @@ Review the complete proposal envelope, exact source anchors/digests, future targ
 
 ## 6 — Human review and integration of upgrade
 
-Obtain independent release review, human acceptance and explicit authorization for any commits/PR/merge. Integrate the preparation code and reviewed artifacts before application. Passing tests is not merge authority. H11-05's local worktree is not integrated completion. Resolve the legacy API gap first; do not mark release-ready on a procedure that cannot be executed.
+Obtain independent release review, human acceptance and explicit authorization for any commits/PR/merge. Integrate the preparation code and reviewed artifacts before application. Passing tests is not merge authority. H11-05's local worktree is not integrated completion. H11-05b closes the narrow local API gap, but has not been independently reviewed or integrated; do not mark release-ready based only on disposable rehearsal.
 
 ## 7 — Retire old CLI/workflow copies, then apply approved overlay
 
@@ -53,7 +53,7 @@ git apply docs/implementation/harness-v1.1/cutover.patch
 node tools/tasks/cli.mjs info --api-version 1.1 --json
 ```
 
-The last command must report API 1.1 and no implicit initialization. Installation/commit of active files is a separate authorized Git operation, not performed by an agent here. Review the exact diff and recheck every worktree's active copy. No dependency/toolchain/security rule is replaced: AGENTS/guardrails retain their original content with v1.1 additions. The overlay also replaces obsolete lifecycle/review/next-task/parallel coordination text and adds correction/validation protocols. Existing 30 skills, provider settings, hooks and CI retain their existing authority; inspect native discovery separately.
+The last command must report API 1.1 and no implicit initialization. Installation/commit of active files is a separate authorized Git operation, not performed by an agent here. Review the exact diff and recheck every worktree's active copy. **Before step 8 or any operational migration, integrate the reviewed overlay AND the exact approved policy as tracked files on the authorized target, observe/freeze the new target SHA, and verify `git show <observed-target>:tools/tasks/cli.mjs` and `git show <observed-target>:docs/implementation/harness-v1.1/validation-policy.json` match installed bytes.** Never migrate with an unversioned overlay/policy on the operator's local checkout; if the policy target SHA changes, redo review/approval and dry-run. Keep clients frozen through integration. No dependency/toolchain/security rule is replaced: AGENTS/guardrails retain their original content with v1.1 additions. The overlay also replaces obsolete lifecycle/review/next-task/parallel coordination text and adds correction/validation protocols. Existing 30 skills, provider settings, hooks and CI retain their existing authority; inspect native discovery separately.
 
 ## 8 — Back up and read-only dry-run
 
@@ -81,7 +81,7 @@ Archive the original receipt, input, sourceDigest and returned backupDirectory. 
 
 Run info, status, validate, show/history for every imported task and ready. Verify counts, active scope/workspace reservations, monotonic revisions, released evidence, original/backup byte identity, unchanged Git resources and exactly one receipt/transition per replayed mutation. Expect LEGACY_ATTESTATION/requiresReconciliation for historical completions and **no dependent admission** merely because status says COMPLETED.
 
-Follow LEGACY-RECONCILIATION. **With the current implementation, stop here.** Generic human grants or SQL edits cannot clear the gate. Run the separately approved future reconciliation implementation in topological order only after its own tests/review; retain historical unknowns.
+Follow LEGACY-RECONCILIATION. The H11-05b narrow command can clear only an eligible completed legacy assignment's gate after approved real policy, independent current-target review/validation and explicit human authorization (including a separate exact-reference visual approval when required). **Stop if any prerequisite is unknown, failed or stale.** Execute individually in dependency order; generic human grants or SQL edits cannot clear the gate. Retain original historical unknowns and archive audit evidence.
 
 ## 11 — Explicitly resume manual execution
 
@@ -115,4 +115,4 @@ Returning to v1 additionally requires explicit reconciliation of all v1.1 work a
 
 ## Rehearsal evidence and limits
 
-`tools/tasks/preparation.spec.mjs` applies this exact patch in disposable repositories, uses actual CLI argv from MANUAL, real linked worktrees/fixture remotes and isolated operational-layout SQLite. It covers dry-run, explicit mapping, source/backup bytes, refusal, SIGKILL before commit, SIGKILL after commit before receipt, replay, preserved legacy gates, active/released history, stale old clients and consistent backup/offline restore. Prior H11-01–04 suites retain their deeper constraint/concurrency/race coverage. No real migration, live scheduling freeze, GitHub/Orca, power-loss/filesystem crash or native provider discovery is claimed.
+`tools/tasks/preparation.spec.mjs` applies this exact patch in disposable repositories, uses actual CLI argv from MANUAL, real linked worktrees/fixture remotes and isolated operational-layout SQLite. It covers dry-run, explicit mapping, source/backup bytes, refusal, SIGKILL before commit, SIGKILL after commit before receipt, replay, preserved legacy gates, active/released history, stale old clients and consistent backup/offline restore. The H11-05b disposable reconciliation suite adds current-target source-pinned reports, dependency ordering, visual approval, concurrent requests and pre/postcommit crash replay. Prior H11-01–04 suites retain their deeper constraint/concurrency/race coverage. No real migration, live scheduling freeze, GitHub/Orca, power-loss/filesystem crash or native provider discovery is claimed.

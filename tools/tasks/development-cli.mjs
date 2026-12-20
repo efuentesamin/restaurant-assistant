@@ -12,6 +12,7 @@ export function parseArguments(args, { storageMode = 'development' } = {}) {
         '--input',
         '--execution-spec',
         '--evidence-bundle',
+        '--legacy-audit',
         '--api-version',
         '--target-ref',
         '--observation-ref',
@@ -42,7 +43,13 @@ export function parseArguments(args, { storageMode = 'development' } = {}) {
         reject('INVALID_ARGUMENT', 'Explicit development namespace required', {}, 2);
     if (storageMode === 'operational' && flags.has('--development'))
         reject('INVALID_ARGUMENT', 'Cannot mix operational and development storage', {}, 2);
-    const idCommand = ['show', 'history', 'reserve', ...lifecycleCommands].includes(command);
+    const idCommand = [
+        'show',
+        'history',
+        'reserve',
+        'reconcile-legacy-completion',
+        ...lifecycleCommands,
+    ].includes(command);
     if (positional.length > (idCommand ? 2 : 1) || (idCommand && !id))
         reject('INVALID_ARGUMENT', 'Unexpected or missing positional argument', {}, 2);
     const dryRun = flags.has('--dry-run');
@@ -67,7 +74,17 @@ export function parseArguments(args, { storageMode = 'development' } = {}) {
             {},
             2,
         );
+    if (flags.has('--legacy-audit') !== (command === 'reconcile-legacy-completion'))
+        reject(
+            'INVALID_ARGUMENT',
+            command === 'reconcile-legacy-completion'
+                ? 'Legacy reconciliation requires --legacy-audit FILE'
+                : 'Command does not accept --legacy-audit',
+            {},
+            2,
+        );
     return {
+        legacyAuditFile: flags.get('--legacy-audit'),
         executionSpecFile: flags.get('--execution-spec'),
         evidenceBundleFile: flags.get('--evidence-bundle'),
         command,

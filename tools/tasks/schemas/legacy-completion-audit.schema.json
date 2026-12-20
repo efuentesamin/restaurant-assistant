@@ -1,0 +1,241 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "legacy-completion-audit.schema.json",
+    "title": "Legacy completion current-target audit v1",
+    "description": "Current-target audit, not a reconstructed historical implementation or integration execution. Cross-record and Git invariants are enforced by the CLI.",
+    "$defs": {
+        "sha": { "$ref": "common.schema.json#/$defs/sha" },
+        "text": { "type": "string", "minLength": 1 },
+        "person": {
+            "type": "object",
+            "properties": { "role": { "const": "HUMAN" }, "id": { "$ref": "#/$defs/text" } },
+            "required": ["role", "id"],
+            "additionalProperties": false
+        },
+        "authorization": {
+            "type": "object",
+            "properties": {
+                "interventionId": { "$ref": "#/$defs/text" },
+                "authorizedBy": { "$ref": "#/$defs/person" },
+                "authorizedAt": { "type": "string", "format": "date-time" },
+                "reason": { "$ref": "#/$defs/text" }
+            },
+            "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+            "additionalProperties": false
+        },
+        "mutation": {
+            "type": "object",
+            "properties": {
+                "command": { "const": "reconcile-legacy-completion" },
+                "taskId": { "$ref": "#/$defs/text" },
+                "requestId": { "$ref": "#/$defs/text" },
+                "assignmentId": { "$ref": "#/$defs/text" },
+                "expectedRevision": { "type": "integer", "minimum": 1 },
+                "actor": { "$ref": "#/$defs/person" },
+                "validatedCommit": { "$ref": "#/$defs/sha" },
+                "authorization": { "$ref": "#/$defs/authorization" }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "validatedCommit",
+                "authorization"
+            ],
+            "additionalProperties": false
+        },
+        "file": {
+            "type": "object",
+            "properties": {
+                "path": { "$ref": "#/$defs/text" },
+                "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "required": ["path", "digest"],
+            "additionalProperties": false
+        },
+        "check": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/text" },
+                "command": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+                "outcome": { "const": "PASSED" },
+                "exitCode": { "anyOf": [{ "const": 0 }, { "type": "null" }] },
+                "report": { "$ref": "#/$defs/file" },
+                "output": { "anyOf": [{ "$ref": "#/$defs/file" }, { "type": "null" }] },
+                "summary": { "$ref": "#/$defs/text" }
+            },
+            "required": ["id", "command", "outcome", "exitCode", "report", "output", "summary"],
+            "additionalProperties": false
+        },
+        "criterion": {
+            "type": "object",
+            "properties": {
+                "id": { "$ref": "#/$defs/text" },
+                "status": { "const": "SATISFIED" },
+                "checkRefs": {
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/text" },
+                    "minItems": 1
+                },
+                "summary": { "$ref": "#/$defs/text" }
+            },
+            "required": ["id", "status", "checkRefs", "summary"],
+            "additionalProperties": false
+        },
+        "stage": {
+            "type": "object",
+            "properties": {
+                "producedBy": { "$ref": "#/$defs/text" },
+                "workspace": { "$ref": "#/$defs/text" },
+                "decision": { "enum": ["APPROVED", "PASSED"] },
+                "finishedAt": { "type": "string", "format": "date-time" },
+                "checks": { "type": "array", "items": { "$ref": "#/$defs/check" }, "minItems": 1 },
+                "criteria": {
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/criterion" },
+                    "minItems": 1
+                }
+            },
+            "required": ["producedBy", "workspace", "decision", "finishedAt", "checks", "criteria"],
+            "additionalProperties": false
+        },
+        "checkReport": {
+            "type": "object",
+            "properties": {
+                "schemaVersion": { "const": 1 },
+                "phase": { "enum": ["review", "integrationValidation"] },
+                "checkId": { "$ref": "#/$defs/text" },
+                "snapshot": { "$ref": "#/$defs/sha" },
+                "comparisonBase": { "$ref": "#/$defs/sha" },
+                "workingDirectory": { "$ref": "#/$defs/text" },
+                "command": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+                "exitCode": { "anyOf": [{ "const": 0 }, { "type": "null" }] },
+                "outcome": { "const": "PASSED" },
+                "summary": { "$ref": "#/$defs/text" }
+            },
+            "required": [
+                "schemaVersion",
+                "phase",
+                "checkId",
+                "snapshot",
+                "comparisonBase",
+                "workingDirectory",
+                "command",
+                "exitCode",
+                "outcome",
+                "summary"
+            ],
+            "additionalProperties": false
+        }
+    },
+    "type": "object",
+    "properties": {
+        "schemaVersion": { "const": 1 },
+        "mutation": { "$ref": "#/$defs/mutation" },
+        "repository": {
+            "type": "object",
+            "properties": {
+                "commonDirectory": { "$ref": "#/$defs/text" },
+                "targetRef": { "$ref": "#/$defs/text" },
+                "observationRef": { "$ref": "#/$defs/text" },
+                "targetCommit": { "$ref": "#/$defs/sha" },
+                "comparisonBase": { "$ref": "#/$defs/sha" }
+            },
+            "required": [
+                "commonDirectory",
+                "targetRef",
+                "observationRef",
+                "targetCommit",
+                "comparisonBase"
+            ],
+            "additionalProperties": false
+        },
+        "imported": {
+            "type": "object",
+            "properties": {
+                "evidenceId": { "$ref": "#/$defs/text" },
+                "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                "originalValidatedCommit": { "$ref": "#/$defs/sha" },
+                "candidateCommit": { "anyOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] }
+            },
+            "required": ["evidenceId", "digest", "originalValidatedCommit", "candidateCommit"],
+            "additionalProperties": false
+        },
+        "authority": {
+            "type": "object",
+            "properties": {
+                "registryPath": { "$ref": "#/$defs/text" },
+                "registryObjectId": { "$ref": "#/$defs/sha" },
+                "specPath": { "$ref": "#/$defs/text" },
+                "specDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                "policyPath": { "$ref": "#/$defs/text" },
+                "policyDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "required": [
+                "registryPath",
+                "registryObjectId",
+                "specPath",
+                "specDigest",
+                "policyPath",
+                "policyDigest"
+            ],
+            "additionalProperties": false
+        },
+        "review": { "$ref": "#/$defs/stage" },
+        "validation": { "$ref": "#/$defs/stage" },
+        "visualApproval": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": { "$ref": "#/$defs/text" },
+                        "authorizedBy": { "$ref": "#/$defs/person" },
+                        "authorizedAt": { "type": "string", "format": "date-time" },
+                        "reason": { "$ref": "#/$defs/text" },
+                        "referencePath": { "$ref": "common.schema.json#/$defs/relativePath" },
+                        "objectId": { "$ref": "#/$defs/sha" }
+                    },
+                    "required": [
+                        "interventionId",
+                        "authorizedBy",
+                        "authorizedAt",
+                        "reason",
+                        "referencePath",
+                        "objectId"
+                    ],
+                    "additionalProperties": false
+                },
+                { "type": "null" }
+            ]
+        },
+        "independence": {
+            "type": "object",
+            "properties": {
+                "confirmedBy": { "$ref": "#/$defs/person" },
+                "summary": { "$ref": "#/$defs/text" },
+                "evidenceRefs": {
+                    "type": "array",
+                    "items": { "$ref": "#/$defs/text" },
+                    "minItems": 1
+                }
+            },
+            "required": ["confirmedBy", "summary", "evidenceRefs"],
+            "additionalProperties": false
+        }
+    },
+    "required": [
+        "schemaVersion",
+        "mutation",
+        "repository",
+        "imported",
+        "authority",
+        "review",
+        "validation",
+        "visualApproval",
+        "independence"
+    ],
+    "additionalProperties": false
+}

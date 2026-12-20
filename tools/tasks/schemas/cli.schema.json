@@ -2069,6 +2069,9 @@
                 "safeRelease"
             ],
             "additionalProperties": false
+        },
+        {
+            "$ref": "legacy-completion-audit.schema.json#/$defs/mutation"
         }
     ]
 }

@@ -156,6 +156,13 @@ node tools/tasks/cli.mjs record-repair "$TASK" --input "$INPUT" --evidence-bundl
 node tools/tasks/cli.mjs reconcile-revert "$TASK" --input "$INPUT" --evidence-bundle "$BUNDLE" --api-version 1.1 --json
 ```
 
+<!-- harness-command: reconcile-legacy-completion -->
+```sh
+node tools/tasks/cli.mjs reconcile-legacy-completion "$TASK" --input "$INPUT" --legacy-audit "$AUDIT" --api-version 1.1 --json
+```
+
+Reconcile only an imported, ended, COMPLETED legacy assignment. `AUDIT` is an absolute versioned `legacy-completion-audit.schema.json` file outside all linked worktrees and contains the **exact mutation**. Its review and validation must independently inspect the current observed target commit, with current approved spec/policy and nonempty command reports; the comparison base is the repository first-parent root, **not** a fabricated historical implementation base. The separate exact-reference visual human approval is mandatory when the current policy requires it. Unknown/failed/empty/stale evidence leaves `requiresReconciliation` set and dependents ineligible. See [LEGACY-RECONCILIATION.md](LEGACY-RECONCILIATION.md); current v1.0 operational CLI remains installed until separately authorized cutover.
+
 <!-- harness-command: resume-correction -->
 ```sh
 node tools/tasks/cli.mjs resume "$TASK" --input "$INPUT" --api-version 1.1 --json

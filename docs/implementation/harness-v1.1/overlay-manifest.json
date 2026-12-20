@@ -121,19 +121,19 @@
             "source": "docs/implementation/harness-v1.1/prepared-overlay/docs/implementation/harness-v1.1/EXECUTION-CONTRACT.md",
             "destination": "docs/implementation/harness-v1.1/EXECUTION-CONTRACT.md",
             "previousDigest": null,
-            "preparedDigest": "b2ab3531d99f893b52fb22780662621ed7a25a865843fd97a650cf2b7909157d"
+            "preparedDigest": "ea804a905efc0171336b24c9cdac871ca008db90d85a825377dd7c5b29e7bf7d"
         },
         {
             "source": "docs/implementation/harness-v1.1/prepared-overlay/docs/implementation/harness-v1.1/HUMAN-INTERVENTION.md",
             "destination": "docs/implementation/harness-v1.1/HUMAN-INTERVENTION.md",
             "previousDigest": null,
-            "preparedDigest": "201b8e957d05e871195d19492470315b1941ed3d0d3d3b420ae2cfc94e894f34"
+            "preparedDigest": "5473002a02c9dfc9532f8ea39e89810f190fc83d023c6732b186fcf026f0b0ed"
         },
         {
             "source": "docs/implementation/harness-v1.1/prepared-overlay/docs/implementation/harness-v1.1/TASK-CLI.md",
             "destination": "docs/implementation/harness-v1.1/TASK-CLI.md",
             "previousDigest": null,
-            "preparedDigest": "449c10b1c3fb3bf3056f1cb93f63bda488afbb0e15b4df58af7536b68e89ac40"
+            "preparedDigest": "1a6b6de90234a9d47b329f32ed6bf02f776d4415b0b636da33eea20b7d1e458a"
         },
         {
             "source": "docs/implementation/harness-v1.1/prepared-overlay/tools/tasks/cli.mjs",

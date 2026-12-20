@@ -467,7 +467,7 @@ new file mode 100644
 +
 +## Implemented transports and release preparation
 +
-+The normative implementation-specific transport, examples and replay behavior are in [MANUAL.md](MANUAL.md). Result mutations require `--execution-spec FILE`; human controls use `--evidence-bundle FILE` as specified there. Legacy reconciliation is not implemented: see [LEGACY-RECONCILIATION.md](LEGACY-RECONCILIATION.md). No inbox, worker controller, GitHub adapter, scheduler or check re-executor is provided. This overlay is inactive until separately authorized application.
++The normative implementation-specific transport, examples and replay behavior are in [MANUAL.md](MANUAL.md). Result mutations require `--execution-spec FILE`; human controls use `--evidence-bundle FILE` as specified there. Narrow current-target reconciliation for imported, ended COMPLETED legacy assignments requires `--legacy-audit FILE`, independent review/validation and human authorization; see [LEGACY-RECONCILIATION.md](LEGACY-RECONCILIATION.md). No active legacy recovery or generic override exists. No inbox, worker controller, GitHub adapter, scheduler or check re-executor is provided. This overlay is inactive until separately authorized application.
 diff --git a/docs/implementation/harness-v1.1/HUMAN-INTERVENTION.md b/docs/implementation/harness-v1.1/HUMAN-INTERVENTION.md
 new file mode 100644
 --- /dev/null
@@ -511,12 +511,12 @@ new file mode 100644
 +
 +## Implemented transports and release preparation
 +
-+The normative implementation-specific transport, examples and replay behavior are in [MANUAL.md](MANUAL.md). Result mutations require `--execution-spec FILE`; human controls use `--evidence-bundle FILE` as specified there. Legacy reconciliation is not implemented: see [LEGACY-RECONCILIATION.md](LEGACY-RECONCILIATION.md). No inbox, worker controller, GitHub adapter, scheduler or check re-executor is provided. This overlay is inactive until separately authorized application.
++The normative implementation-specific transport, examples and replay behavior are in [MANUAL.md](MANUAL.md). Result mutations require `--execution-spec FILE`; human controls use `--evidence-bundle FILE` as specified there. Imported, ended COMPLETED legacy assignments have a separate narrow current-target audit command with explicit human authorization and exact-reference visual approval where required; see [LEGACY-RECONCILIATION.md](LEGACY-RECONCILIATION.md). This is not active legacy recovery or a generic human override. No inbox, worker controller, GitHub adapter, scheduler or check re-executor is provided. This overlay is inactive until separately authorized application.
 diff --git a/docs/implementation/harness-v1.1/TASK-CLI.md b/docs/implementation/harness-v1.1/TASK-CLI.md
 new file mode 100644
 --- /dev/null
 +++ b/docs/implementation/harness-v1.1/TASK-CLI.md
-@@ -0,0 +1,75 @@
+@@ -0,0 +1,76 @@
 +# Task CLI contract · API 1.1
 +Entry point: `node tools/tasks/cli.mjs`. Keep current path; implementation plan specifies phased replacement, not a second CLI.
 +
@@ -552,6 +552,7 @@ new file mode 100644
 +| request-human-changes ID | human authorization, candidateCommit, reason, structured findings; REVIEW_APPROVED and unmerged; invalidate review/design, create correction obligations | coordinator |
 +| record-repair ID | human authorization, repair merge commits and PR refs; only BLOCKED after verified ordinary integration; verify exact commits on target, in-scope change (outside original effective scope requires separately designed human reconciliation; hold in MVP); do not permit unreviewed repair | coordinator |
 +| reconcile-revert ID | human authorization, revertCommit, reason, safe release attestation; verify revert is on target, resolve PRs and partial effects, human confirms semantic restoration and dependency safety; fail if unknown | coordinator |
++| reconcile-legacy-completion ID | imported ended COMPLETED only; exact current-target independent audit sidecar, policy/spec identity, root comparison base, nonempty mandatory checks, human authorization and applicable exact-reference visual approval; dependency-safe atomic gate clearing | coordinator in same Git common dir |
 +| release ID | reason, human authorization, safe release attestation; no merge (including unrecorded merge) and no unresolved open PR/worker | coordinator |
 +
 +For manual integrated work without PR, the human records merge facts and authorization, and Git verification is identical. In orchestration mode the coordinator independently checks GitHub repository, PR number, head SHA, base, state, merge commit and human gate evidence. A candidate merely being an ancestor is insufficient if it is not the approved PR head merged into target. Do not mutate target ref to get a clean coordinator directory. Snapshot operations verify specified Git objects in same common dir; only reserve/implemented require assigned worktree, reviewer/validator check own snapshots. Never change the source checkout for inspection.
@@ -591,7 +592,7 @@ new file mode 100644
 +
 +## Implemented transports and release preparation
 +
-+The normative implementation-specific transport, examples and replay behavior are in [MANUAL.md](MANUAL.md). Result mutations require `--execution-spec FILE`; human controls use `--evidence-bundle FILE` as specified there. Legacy reconciliation is not implemented: see [LEGACY-RECONCILIATION.md](LEGACY-RECONCILIATION.md). No inbox, worker controller, GitHub adapter, scheduler or check re-executor is provided. This overlay is inactive until separately authorized application.
++The normative implementation-specific transport, examples and replay behavior are in [MANUAL.md](MANUAL.md). Result mutations require `--execution-spec FILE`; human controls use `--evidence-bundle FILE` as specified there. Imported, ended COMPLETED legacy assignments may use the separately versioned `reconcile-legacy-completion ID --input FILE|- --legacy-audit FILE` command only after reviewed current-target audit, independent review/validation and applicable human visual approval; see [LEGACY-RECONCILIATION.md](LEGACY-RECONCILIATION.md). No active legacy assignment recovery or generic override is implemented. No inbox, worker controller, GitHub adapter, scheduler or check re-executor is provided. This overlay is inactive until separately authorized application.
 diff --git a/tools/tasks/cli.mjs b/tools/tasks/cli.mjs
 --- a/tools/tasks/cli.mjs
 +++ b/tools/tasks/cli.mjs
