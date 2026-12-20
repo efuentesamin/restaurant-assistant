@@ -100,6 +100,28 @@ export function developmentStoragePaths({ cwd, namespace }) {
     }
 }
 
+// Inert until the reviewed replacement entrypoint is installed during cutover.
+// Path discovery alone never creates directories or databases.
+export function operationalStoragePaths({ cwd }) {
+    const paths = developmentStoragePaths({ cwd, namespace: 'path-discovery-only' });
+    const directory = path.join(paths.commonDirectory, 'restaurant-tasks');
+    return {
+        ...paths,
+        directory,
+        databasePath: path.join(directory, 'state.sqlite'),
+        legacySourceDirectory: directory,
+    };
+}
+export function taskStoragePaths(options) {
+    if (options.storageMode === undefined || options.storageMode === 'development')
+        return developmentStoragePaths(options);
+    if (options.storageMode === 'operational') return operationalStoragePaths(options);
+    invalid('Unsupported storage mode');
+}
+export function openDevelopmentStore(options) {
+    return openTaskStore({ ...options, storageMode: 'development' });
+}
+
 function checkVersion(db) {
     const version = db.prepare('PRAGMA user_version').get().user_version;
     if (version !== STORAGE_SCHEMA_VERSION)
@@ -109,9 +131,9 @@ function checkVersion(db) {
         throw new StorageError('STORAGE_ERROR', 'Inconsistent storage schema metadata');
 }
 
-/** Private development API, not a second CLI or an operational init/migration path. */
-export function openDevelopmentStore(options) {
-    const paths = developmentStoragePaths(options);
+/** Shared storage implementation; selecting a path is not initialization authority. */
+export function openTaskStore(options) {
+    const paths = taskStoragePaths(options);
     const busyTimeoutMs = options.busyTimeoutMs ?? 250;
     if (!Number.isInteger(busyTimeoutMs) || busyTimeoutMs < 0 || busyTimeoutMs > 5000)
         invalid('busyTimeoutMs must be an integer between 0 and 5000');
@@ -369,7 +391,7 @@ class DevelopmentStore {
             );
         // Backups stay in this isolated namespace and never overwrite an existing file.
         if (path.dirname(path.resolve(destination)) !== this.paths.directory)
-            invalid('Backup destination must be in the development namespace');
+            invalid('Backup destination must be in the selected storage directory');
         this.#backingUp = true;
         let created = false;
         try {

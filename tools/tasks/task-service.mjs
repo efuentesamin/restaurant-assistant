@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { randomUUID } from 'node:crypto';
-import { developmentStoragePaths, openDevelopmentStore, canonicalJson } from './storage.mjs';
+import { taskStoragePaths, openTaskStore, canonicalJson } from './storage.mjs';
 import { gitContext, readRegistry } from './git-context.mjs';
 import { inputs, parse, reject, normalizeScopes } from './contracts.mjs';
 import {
@@ -32,11 +32,18 @@ export const CAPABILITIES = [
     'migrate',
 ];
 
-export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }) {
-    const paths = developmentStoragePaths({ cwd, namespace });
+export function taskService({
+    cwd,
+    namespace,
+    storageMode = 'development',
+    hooks = {},
+    busyTimeoutMs = 1000,
+}) {
+    const paths = taskStoragePaths({ cwd, namespace, storageMode });
+    const cliVersion = storageMode === 'development' ? '1.1-development' : '1.1';
     const git = gitContext(paths.workspace);
     const open = (readOnly = false) =>
-        openDevelopmentStore({ cwd, namespace, readOnly, busyTimeoutMs });
+        openTaskStore({ cwd, namespace, storageMode, readOnly, busyTimeoutMs });
     function migrationRequired(meta = {}) {
         const source = legacySources(paths);
         if (meta.migrationSourceDigest)
@@ -47,7 +54,7 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
         if (meta.initialized !== 'true')
             reject(
                 migrationRequired(meta) ? 'MIGRATION_REQUIRED' : 'NOT_INITIALIZED',
-                'Explicit development init or reviewed migration required',
+                `Explicit ${storageMode} init or reviewed migration required`,
             );
         if (meta.apiVersion !== '1.1')
             reject('UNSUPPORTED_VERSION', 'Database has no supported API version');
@@ -108,7 +115,7 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
         if (!exists) {
             if (command !== 'info') initialized({});
             return {
-                cliVersion: '1.1-development',
+                cliVersion,
                 apiVersion: '1.1',
                 stateSchemaVersion: null,
                 initialized: false,
@@ -127,7 +134,7 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
                     reject('UNSUPPORTED_VERSION', 'Database has no supported API version');
                 if (command === 'info')
                     return {
-                        cliVersion: '1.1-development',
+                        cliVersion,
                         apiVersion: '1.1',
                         stateSchemaVersion: Number(meta.schemaVersion),
                         initialized: meta.initialized === 'true',
@@ -275,7 +282,12 @@ export function taskService({ cwd, namespace, hooks = {}, busyTimeoutMs = 1000 }
         return snapshot;
     }
     function mutate(input, executionSpecFile, evidenceBundleFile) {
-        if (input.command === 'reserve' && !fs.existsSync(paths.databasePath)) initialized({});
+        if (
+            (storageMode === 'operational' || input.command === 'reserve') &&
+            !['init', 'migrate'].includes(input.command) &&
+            !fs.existsSync(paths.databasePath)
+        )
+            initialized({});
         const store = open();
         let guard = {};
         try {

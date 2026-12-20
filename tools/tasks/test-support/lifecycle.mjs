@@ -9,11 +9,12 @@ import { specRequirements, specCriteria, expectedCommand } from '../validation-p
 export const human = { role: 'HUMAN', id: 'fixture-human' };
 export const coordinator = { role: 'COORDINATOR', id: 'fixture-coordinator' };
 export function lifecycleFixture(options) {
-    const f = fixture(options);
+    const f = options?.fixture ?? fixture(options);
+    const taskId = options?.taskId ?? 'A';
     const mode = options?.mode ?? 'MANUAL';
-    f.service().execute('init', { input: f.init });
-    f.service().execute('reserve', { input: f.reserve('A', 'reserve-A', mode) });
-    const view = () => f.service().execute('show', { id: 'A' });
+    if (!options?.skipInit) f.service().execute('init', { input: f.init });
+    f.service().execute('reserve', { input: f.reserve(taskId, `reserve-${taskId}`, mode) });
+    const view = () => f.service().execute('show', { id: taskId });
     const mutate = (
         command,
         extra = {},
@@ -23,7 +24,7 @@ export function lifecycleFixture(options) {
         const shown = view();
         const input = {
             command,
-            taskId: 'A',
+            taskId,
             requestId: randomUUID(),
             assignmentId: shown.task.record.assignmentId,
             expectedRevision: shown.task.revision,
@@ -54,8 +55,8 @@ export function lifecycleFixture(options) {
                 : own
                   ? git(f.one, 'rev-parse', 'HEAD')
                   : record.candidateCommit);
-        const cwd = own ? f.one : f.two;
-        if (!own) git(f.two, 'checkout', '--detach', actualSnapshot);
+        const cwd = own ? f.one : (options?.reviewWorkspace ?? f.two);
+        if (!own) git(cwd, 'checkout', '--detach', actualSnapshot);
         const phase = own
             ? 'implementation'
             : type === 'REVIEW'
@@ -72,7 +73,7 @@ export function lifecycleFixture(options) {
             type,
             mode,
             task: {
-                id: 'A',
+                id: taskId,
                 assignmentId: record.assignmentId,
                 expectedRevision: shown.task.revision,
                 registryCommit: frozen.baseline,
@@ -174,7 +175,7 @@ export function lifecycleFixture(options) {
             executionId: spec.executionId,
             attemptId: spec.attemptId,
             type,
-            taskId: 'A',
+            taskId,
             assignmentId: record.assignmentId,
             expectedRevision: shown.task.revision,
             specDigest: '',
@@ -273,7 +274,7 @@ export function lifecycleFixture(options) {
               : 'complete';
         const input = {
             command,
-            taskId: 'A',
+            taskId,
             requestId: randomUUID(),
             assignmentId: record.assignmentId,
             expectedRevision: shown.task.revision,
@@ -285,7 +286,7 @@ export function lifecycleFixture(options) {
             result,
             executionSpecFile,
             input,
-            cwd: own ? f.one : mode === 'ORCHESTRATED' ? f.repository : f.two,
+            cwd: own ? f.one : mode === 'ORCHESTRATED' ? f.repository : cwd,
             directory,
         };
     };

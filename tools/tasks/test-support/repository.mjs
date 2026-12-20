@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { developmentStoragePaths, openDevelopmentStore } from '../storage.mjs';
+import { taskStoragePaths, openTaskStore } from '../storage.mjs';
 import { taskService } from '../task-service.mjs';
 
 export const cli = fileURLToPath(new URL('../cli.mjs', import.meta.url));
@@ -39,6 +39,9 @@ export function fixture({
     ],
     policy = true,
     files = {},
+    storageMode = 'development',
+    serviceFactory = taskService,
+    prepareRepository,
 } = {}) {
     const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'restaurant-h11-02-'));
     const repository = path.join(temporary, 'repository');
@@ -128,13 +131,20 @@ export function fixture({
         fs.mkdirSync(path.dirname(destination), { recursive: true });
         fs.writeFileSync(destination, content);
     }
+    try {
+        prepareRepository?.(repository);
+    } catch (error) {
+        fs.rmSync(temporary, { recursive: true, force: true });
+        throw error;
+    }
     git(repository, 'add', '.');
     git(repository, 'commit', '-m', 'test: disposable target baseline');
     git(repository, 'worktree', 'add', '-b', 'fixture-one', one, 'dev');
     git(repository, 'worktree', 'add', '-b', 'fixture-two', two, 'dev');
     const baseline = git(repository, 'rev-parse', 'HEAD');
-    const paths = developmentStoragePaths({ cwd: repository, namespace });
-    const service = (cwd = one, options = {}) => taskService({ cwd, namespace, ...options });
+    const paths = taskStoragePaths({ cwd: repository, namespace, storageMode });
+    const service = (cwd = one, options = {}) =>
+        serviceFactory({ cwd, namespace, storageMode, ...options });
     const init = {
         command: 'init',
         requestId: 'init',
@@ -168,9 +178,10 @@ export function fixture({
         if (response.error) throw response.error;
         return { ...response, envelope: development ? JSON.parse(response.stdout) : null };
     };
-    const store = (cwd = one) => openDevelopmentStore({ cwd, namespace });
+    const store = (cwd = one) => openTaskStore({ cwd, namespace, storageMode });
     const legacy = (records, released = []) => {
-        const directory = path.join(paths.directory, 'legacy');
+        const directory =
+            storageMode === 'operational' ? paths.directory : path.join(paths.directory, 'legacy');
         fs.mkdirSync(directory, { recursive: true });
         fs.writeFileSync(
             path.join(directory, 'state.json'),

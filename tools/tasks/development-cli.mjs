@@ -3,7 +3,7 @@ import { failure, inputs, parseJson, reject, success } from './contracts.mjs';
 import { CAPABILITIES, taskService } from './task-service.mjs';
 import { lifecycleCommands, resultCommands } from './execution-contracts.mjs';
 
-export function parseArguments(args) {
+export function parseArguments(args, { storageMode = 'development' } = {}) {
     const flags = new Map(),
         positional = [];
     const booleans = new Set(['--json', '--dry-run']);
@@ -37,9 +37,11 @@ export function parseArguments(args) {
     if (!CAPABILITIES.includes(command))
         reject('INVALID_ARGUMENT', 'Unknown or unimplemented command', { command }, 2);
     if (flags.has('--api-version') && flags.get('--api-version') !== '1.1')
-        reject('UNSUPPORTED_VERSION', 'Only API 1.1 is supported in development mode', {}, 2);
-    if (!flags.has('--development'))
+        reject('UNSUPPORTED_VERSION', 'Only API 1.1 is supported', {}, 2);
+    if (storageMode === 'development' && !flags.has('--development'))
         reject('INVALID_ARGUMENT', 'Explicit development namespace required', {}, 2);
+    if (storageMode === 'operational' && flags.has('--development'))
+        reject('INVALID_ARGUMENT', 'Cannot mix operational and development storage', {}, 2);
     const idCommand = ['show', 'history', 'reserve', ...lifecycleCommands].includes(command);
     if (positional.length > (idCommand ? 2 : 1) || (idCommand && !id))
         reject('INVALID_ARGUMENT', 'Unexpected or missing positional argument', {}, 2);
@@ -80,12 +82,19 @@ export function parseArguments(args) {
 }
 
 export async function runDevelopmentCli(args = process.argv.slice(2)) {
+    return runTaskCli(args, 'development');
+}
+// Only the staged cutover entrypoint calls this. The installed CLI still defaults to legacy v1.
+export async function runOperationalCli(args = process.argv.slice(2)) {
+    return runTaskCli(args, 'operational');
+}
+async function runTaskCli(args, storageMode) {
     let command = args[0] && !args[0].startsWith('--') ? args[0] : 'unknown';
     const json = args.includes('--json');
     let envelope,
         exitCode = 0;
     try {
-        const invocation = parseArguments(args);
+        const invocation = parseArguments(args, { storageMode });
         command = invocation.command;
         let input;
         if (invocation.inputFile) {
@@ -104,7 +113,11 @@ export async function runDevelopmentCli(args = process.argv.slice(2)) {
                 reject('INVALID_ARGUMENT', 'Conflicting command/taskId in argv and payload', {}, 2);
             input = { ...input, command, ...(invocation.id ? { taskId: invocation.id } : {}) };
         }
-        const service = taskService({ cwd: process.cwd(), namespace: invocation.namespace });
+        const service = taskService({
+            cwd: process.cwd(),
+            namespace: invocation.namespace,
+            storageMode,
+        });
         envelope = success(command, service.execute(command, { ...invocation, input }));
     } catch (error) {
         ({ envelope, exitCode } = failure(command, error));

@@ -36,7 +36,8 @@ export function isolatedPath(paths, destination) {
     return absolute;
 }
 export function legacySources(paths) {
-    const directory = isolatedPath(paths, path.join(paths.directory, 'legacy'));
+    const directory =
+        paths.legacySourceDirectory ?? isolatedPath(paths, path.join(paths.directory, 'legacy'));
     const read = (name) => {
         const source = isolatedPath(paths, path.join(directory, name));
         return fs.existsSync(source) ? fs.readFileSync(source) : null;

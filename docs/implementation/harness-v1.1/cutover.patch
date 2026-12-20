@@ -1,0 +1,613 @@
+diff --git a/.agents/AGENT-INTEGRATION.md b/.agents/AGENT-INTEGRATION.md
+--- a/.agents/AGENT-INTEGRATION.md
++++ b/.agents/AGENT-INTEGRATION.md
+@@ -20,7 +20,7 @@
+ 
+ ## Worktrees
+ 
+-Commit the reviewed harness through your normal authorized Git workflow before creating worktrees. Each worktree must contain its own tracked copy of the canonical files at the correct revision. Start agents in separate roots; do not point them at a different worktree's skills. Isolate test services. Task reservation and integration coordination are deferred to phase 6; until then assign explicit non-overlapping tasks manually. Never infer completion from another worktree.
++Commit the reviewed harness through your normal authorized Git workflow before creating worktrees. Each worktree must contain its own tracked copy of the canonical files at the correct revision. Start agents in separate roots; do not point them at a different worktree's skills. Isolate test services. Use the installed Task CLI API 1.1 for exclusive reservation and functional transitions in both execution modes; read docs/implementation/COORDINATION.md and the execution protocol. Never infer completion from another worktree.
+ 
+ ## References
+ 
+diff --git a/.agents/GUARDRAILS.md b/.agents/GUARDRAILS.md
+--- a/.agents/GUARDRAILS.md
++++ b/.agents/GUARDRAILS.md
+@@ -57,3 +57,7 @@
+ - Hook failures must be resolved before proceeding.
+ - Passing Git hooks does not replace task-specific acceptance criteria or integrated validation.
+ - CI remains the authoritative quality gate.
++
++## Harness v1.1 evidence gates
++
++Freeze spec, policy, assignment, revision, scope and exact candidate before execution. Required future targets must have approved deterministic bindings before reservation and exist with meaningful nonempty tests at candidate validation. Never pass an empty/missing suite through a successful aggregate Nx command. Review and validation use independent clean exact snapshots. Evidence publishing uses the existing exclusive no-replace publisher outside linked worktrees; hashes bind bytes, not provider/human authenticity. Negative integrated validation retains ownership; repair needs pre-merge independent review, distinct applicable visual approval and human merge authorization. Unknown writers or ambiguous receipts require reconciliation, never takeover.
+diff --git a/.agents/SKILLS.md b/.agents/SKILLS.md
+--- a/.agents/SKILLS.md
++++ b/.agents/SKILLS.md
+@@ -39,3 +39,7 @@
+ - [review-ui](skills/review-ui/SKILL.md): Review portal UI against approved references, accessibility and behavior.
+ 
+ For UI design use design-screen or extend-design-system; for visual review use review-ui. Additional personal skills are permitted.
++
++## Harness v1.1 role preflight
++
++Existing implementation, test, review, documentation and UI skills remain in force. Every selected role also follows `workflows/EXECUTION-PROTOCOL.md`. Skills cannot grant Git mutations, waive criteria, replace structured evidence, bypass independent review or clear legacy reconciliation gates. Use existing templates for reports derived from the same ExecutionResult; no alternative mutation API.
+diff --git a/.agents/WORKFLOWS.md b/.agents/WORKFLOWS.md
+--- a/.agents/WORKFLOWS.md
++++ b/.agents/WORKFLOWS.md
+@@ -25,3 +25,7 @@
+ 
+ ## Validation
+ Inspect configured Nx targets and actual package scripts. Run relevant focused checks and affected lint/typecheck/test/build where configured. Use Vitest, not bun test. Record exact commands, exit status, skipped checks and reasons; use uncached checks when proving new guardrails or investigating cache-sensitive failures. Never claim a missing target passed. No external service provisioning; missing services may block required acceptance checks.
++
++## Harness v1.1 execution routing
++
++All task-driven roles first read `workflows/EXECUTION-PROTOCOL.md`. Implementation → independent REVIEW → optional CORRECTION → human INTEGRATION → independent INTEGRATION-VALIDATION. TASK-LIFECYCLE defines functional state; manual/orchestrated differ in who registers evidence, not in gates. Actual transports and executable examples: `docs/implementation/harness-v1.1/MANUAL.md`. Do not use superseded prose-only coordination commands.
+diff --git a/.agents/templates/HANDOFF.md b/.agents/templates/HANDOFF.md
+--- a/.agents/templates/HANDOFF.md
++++ b/.agents/templates/HANDOFF.md
+@@ -12,3 +12,7 @@
+ Remaining checks / blockers: <details>
+ Integration action required: <next authorized action>
+ This handoff is not completion or permission to merge.
++
++## Structured execution trace (API 1.1)
++
++Task / assignment / expected revision; mode and actor; execution / attempt IDs; exact candidate or integrated validation snapshot; immutable spec/result locations and byte digests; policy/criterion IDs; actual commands, outcomes and missing checks; findings/waivers/human gates; requestId and original receipt; partial effects and remaining external uncertainty. Derive this report from the same structured evidence, never substitute prose for CLI validation. Local implementation is not integrated completion.
+diff --git a/.agents/templates/REVIEW-REPORT.md b/.agents/templates/REVIEW-REPORT.md
+--- a/.agents/templates/REVIEW-REPORT.md
++++ b/.agents/templates/REVIEW-REPORT.md
+@@ -12,3 +12,7 @@
+ <commands, results, skipped checks>
+ ## Residual risks
+ <untested areas and limitations>
++
++## Structured execution trace (API 1.1)
++
++Task / assignment / expected revision; mode and actor; execution / attempt IDs; exact candidate or integrated validation snapshot; immutable spec/result locations and byte digests; policy/criterion IDs; actual commands, outcomes and missing checks; findings/waivers/human gates; requestId and original receipt; partial effects and remaining external uncertainty. Derive this report from the same structured evidence, never substitute prose for CLI validation. Local implementation is not integrated completion.
+diff --git a/.agents/templates/TASK.md b/.agents/templates/TASK.md
+--- a/.agents/templates/TASK.md
++++ b/.agents/templates/TASK.md
+@@ -18,3 +18,7 @@
+ <Required commands, tests, failure cases, integration criteria>
+ ## Open decisions
+ <None or explicit blockers>
++
++## Structured execution trace (API 1.1)
++
++Task / assignment / expected revision; mode and actor; execution / attempt IDs; exact candidate or integrated validation snapshot; immutable spec/result locations and byte digests; policy/criterion IDs; actual commands, outcomes and missing checks; findings/waivers/human gates; requestId and original receipt; partial effects and remaining external uncertainty. Derive this report from the same structured evidence, never substitute prose for CLI validation. Local implementation is not integrated completion.
+diff --git a/.agents/templates/VALIDATION-REPORT.md b/.agents/templates/VALIDATION-REPORT.md
+--- a/.agents/templates/VALIDATION-REPORT.md
++++ b/.agents/templates/VALIDATION-REPORT.md
+@@ -11,3 +11,7 @@
+ Skipped or missing checks: <reason and whether mandatory>
+ Architecture / security checks: <evidence>
+ Overall: PASS / FAIL / BLOCKED
++
++## Structured execution trace (API 1.1)
++
++Task / assignment / expected revision; mode and actor; execution / attempt IDs; exact candidate or integrated validation snapshot; immutable spec/result locations and byte digests; policy/criterion IDs; actual commands, outcomes and missing checks; findings/waivers/human gates; requestId and original receipt; partial effects and remaining external uncertainty. Derive this report from the same structured evidence, never substitute prose for CLI validation. Local implementation is not integrated completion.
+diff --git a/.agents/workflows/CORRECTION.md b/.agents/workflows/CORRECTION.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/workflows/CORRECTION.md
+@@ -0,0 +1,11 @@
++# Correct a reviewed candidate · Harness v1.1
++
++Follow EXECUTION-PROTOCOL.md and IMPLEMENTATION.md. Coordinator must have authorized resume from CHANGES_REQUESTED. Use same assignment, implementation worktree, branch and existing draft PR; new execution, previous agent cannot interfere.
++
++Read original spec, exact predecessor candidate, review evidence and outstanding findings. Analyze causes and apply minimal in-scope fixes preserving already correct behavior. Add regression tests. For each finding report ADDRESSED, DISPUTED or NOT_ADDRESSED with evidence. A dispute must cite approved requirements or demonstrate a regression; never close a finding yourself. If material decision required, report BLOCKED. If safe to address other findings, preserve that work.
++
++Re-run mandatory checks and self-review on final candidate. Commit/push only if authorized; update existing draft PR, do not create a replacement. Return new candidate and evidence, or accurately report partial effects/failure. Coordinator registers implemented then starts independent review. Manual mode follows same transitions. Do not choose further tasks or continue after result.
++
++## Actual repository transport
++
++Use `docs/implementation/harness-v1.1/MANUAL.md` and its tested CLI examples. All mutations require `--input FILE|-`; result mutations additionally require `--execution-spec FILE`. Human grants and blocked resume use `--evidence-bundle FILE`. `block` may attach a bundle for negative validation/observations; ordinary correction resume uses the approved payload without fabricating a human grant. Mutations are bound to current assignment/revision and exact input. Never copy a fixture's PASSED evidence into a product execution. Scheduling, agent stop, PR state and Draft timing remain explicit external responsibilities; no real Orca/GitHub automation is installed.
+diff --git a/.agents/workflows/EXECUTION-PROTOCOL.md b/.agents/workflows/EXECUTION-PROTOCOL.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/workflows/EXECUTION-PROTOCOL.md
+@@ -0,0 +1,16 @@
++# Common execution protocol · Harness v1.1
++Read root AGENTS.md, guardrails, workflow router and matching skills; load only relevant project docs. Read the assigned immutable ExecutionSpec and [contract](../../docs/implementation/harness-v1.1/EXECUTION-CONTRACT.md). If no orchestration spec, confirm manual authorization, assignment and exact snapshot; produce equivalent structured evidence for direct authorized Task CLI operation.
++
++Before editing or running checks:
++1. Verify schema version, type, execution/attempt IDs, task ID, assignment and revision with Task CLI, pinned task spec/registry/policy and applicable criteria.
++2. Verify common repository, workspace path, branch, exact HEAD, clean status (or precisely described verified recovery effects). Stop on unexpected changes; never repair by reset/deletion.
++3. Verify task dependencies, effective scope, project guardrails, tools and authorizations. No new dependencies, contracts or material decisions without explicit approval.
++4. Follow named role workflow. Do not select another task or mutate state in ORCHESTRATED mode. No subdelegation without authorization.
++5. Execute and honestly record required and additional checks on final snapshot. Mandatory missing/failed/skipped checks prevent positive conclusion; NOT_APPLICABLE needs policy and proof. No fabrication, secrets or unapproved changes.
++6. Publish immutable result atomically outside checkout, including partial effects and actionable blocker when applicable; derive human report from same evidence. Follow provider completion instructions if supplied, then stop. No further source mutations.
++
++Malformed/stale spec, unavailable tool or wrong HEAD → FAILED (do not blindly retry). Unexpected dirty worktree, material ambiguity, scope expansion, unresolved permission/credential → BLOCKED where decision/action needed. Preserve existing work. Technical execution failure differs from negative review or integrated validation. Manual agent may register authorized result directly; never invent a registry record or mark task completed from implementation.
++
++## Actual repository transport
++
++Use `docs/implementation/harness-v1.1/MANUAL.md` and its tested CLI examples. All mutations require `--input FILE|-`; result mutations additionally require `--execution-spec FILE`. Human grants and blocked resume use `--evidence-bundle FILE`. `block` may attach a bundle for negative validation/observations; ordinary correction resume uses the approved payload without fabricating a human grant. Mutations are bound to current assignment/revision and exact input. Never copy a fixture's PASSED evidence into a product execution. Scheduling, agent stop, PR state and Draft timing remain explicit external responsibilities; no real Orca/GitHub automation is installed.
+diff --git a/.agents/workflows/IMPLEMENTATION.md b/.agents/workflows/IMPLEMENTATION.md
+--- a/.agents/workflows/IMPLEMENTATION.md
++++ b/.agents/workflows/IMPLEMENTATION.md
+@@ -1,10 +1,15 @@
+-# Implement a task
++# Implement a task · Harness v1.1
+ 
+-## Before editing
+-Read root AGENTS.md, task mini-PRD, lifecycle and relevant docs. Use implement-vertical-slice and select specialist skills via SKILLS.md. Inspect git status, current branch, configured targets and existing code. Preserve unrelated changes. Verify assignment and dependency evidence for planned work; explicit unplanned tasks still require actual prerequisites. Identify write scope and shared files. Stop affected work if a material decision or dependency is missing.
++Follow EXECUTION-PROTOCOL.md. Read task mini-PRD, criteria, lifecycle and relevant docs. Load implement-vertical-slice and specialist skills via SKILLS.md. Inspect configured targets and existing code. Explicit unplanned manual tasks require actual prerequisites but must not invent registry state.
+ 
+-## Execute
+-Create a concise working plan mapping acceptance criteria to changes and tests; no approval gate for routine implementation. Implement the smallest complete slice, including composition and public contracts where specified. Add tests for invariants, failure paths, authorization and concurrency when relevant. Do not scaffold future modules, copy POCs blindly or change dependencies without approval. Keep external effects outside business transactions. Record minor decisions. If scope changes materially, stop and request authorization using DECISION-REQUEST.
++Create a concise plan mapping criteria to changes/tests. No approval gate for routine implementation. Implement smallest complete vertical slice including composition/contracts where specified. Test invariants, failure paths, authorization, isolation and concurrency as relevant. No future scaffolds, blind POC copying, unapproved dependencies or business/architecture changes. Keep external effects outside business transactions. Record minor decisions. Stop affected work on material scope/decision impediment; present structured request.
+ 
+-## Validate and hand off
+-Run focused tests and configured affected checks; invoke review-implementation and review-architecture. Map each acceptance criterion to evidence. Fix in-scope findings and rerun affected checks. Use VALIDATION-REPORT and HANDOFF templates. Only mark IMPLEMENTED if required local checks pass; never mark COMPLETED here. Do not commit or merge unless authorized. Stop after this task unless the user explicitly requests another.
++Run focused tests and affected checks from the resolved policy, apply review-implementation and review-architecture skills, fix in-scope issues and rerun affected checks. Trace each criterion to implementation/test/check evidence. Validate final exact candidate and in-scope diff against baseline (include rename/delete). No mandatory unverified criterion or check may be claimed satisfied.
++
++When explicitly authorized, commit using project conventions, verify clean HEAD, push only assigned branch (no force), create or reuse matching Draft PR on configured target; use taskId and assignmentId HTML marker, human-readable changes/checks/limitations. Inspect existing remote/PR before create or retry; incompatible or ambiguous result stops progression. Never approve, ready or merge PR. For visual-gated tasks, include screenshots, viewport/state/reproduction evidence with artifact refs. Manual mode without commit authorization hand off and leave IN_PROGRESS. Manual PR optional.
++
++Publish structured result, partial effects and human-readable handoff from same evidence. In ORCHESTRATED mode do not register implemented; coordinator verifies it. In MANUAL mode only register implemented after authorized commit, clean candidate and all required evidence. Never mark completed. Stop after this task.
++
++## Actual repository transport
++
++Use `docs/implementation/harness-v1.1/MANUAL.md` and its tested CLI examples. All mutations require `--input FILE|-`; result mutations additionally require `--execution-spec FILE`. Human grants and blocked resume use `--evidence-bundle FILE`. `block` may attach a bundle for negative validation/observations; ordinary correction resume uses the approved payload without fabricating a human grant. Mutations are bound to current assignment/revision and exact input. Never copy a fixture's PASSED evidence into a product execution. Scheduling, agent stop, PR state and Draft timing remain explicit external responsibilities; no real Orca/GitHub automation is installed.
+diff --git a/.agents/workflows/INTEGRATION-VALIDATION.md b/.agents/workflows/INTEGRATION-VALIDATION.md
+new file mode 100644
+--- /dev/null
++++ b/.agents/workflows/INTEGRATION-VALIDATION.md
+@@ -0,0 +1,11 @@
++# Validate integrated candidate · Harness v1.1
++
++Follow EXECUTION-PROTOCOL.md. Coordinator must have registered INTEGRATED and supplied exact validation snapshot, approved candidate, merge commit, original premerge target parent and authorized repairs where applicable. Verify ancestry and dependencies. Use independent temporary workspace pinned to snapshot; no source edits, commits, push, merge, revert or target mutations.
++
++Prepare environment, inspect actual integrated diff and interactions with other changes. Run focused acceptance/regression tests, mandatory integration checks, architecture boundaries, migration/tenancy/isolation tests as relevant. Use correct base/head for affected computations; include any repair commits. Record actual commands, commit, checks, findings, criteria evidence and remaining risks. Finish with unchanged source.
++
++Return SUCCEEDED/PASSED only if all required evidence passes; SUCCEEDED/FAILED when actual defect/check failure observed; FAILED if environment prevents conclusion; BLOCKED for necessary external decision. Never perform repairs. In orchestrated mode coordinator verifies and records complete or block; in manual mode authorized validator registers complete with exact snapshot only if target ancestry and D08 scope/history remain valid. Staleness requires fresh validation. Negative integrated validation retains assignment/scope and leaves dependents ineligible. Do not start another task.
++
++## Actual repository transport
++
++Use `docs/implementation/harness-v1.1/MANUAL.md` and its tested CLI examples. All mutations require `--input FILE|-`; result mutations additionally require `--execution-spec FILE`. Human grants and blocked resume use `--evidence-bundle FILE`. `block` may attach a bundle for negative validation/observations; ordinary correction resume uses the approved payload without fabricating a human grant. Mutations are bound to current assignment/revision and exact input. Never copy a fixture's PASSED evidence into a product execution. Scheduling, agent stop, PR state and Draft timing remain explicit external responsibilities; no real Orca/GitHub automation is installed.
+diff --git a/.agents/workflows/INTEGRATION.md b/.agents/workflows/INTEGRATION.md
+--- a/.agents/workflows/INTEGRATION.md
++++ b/.agents/workflows/INTEGRATION.md
+@@ -1,12 +1,9 @@
+-# Integrate and complete a task
++# Human integration · Harness v1.1
+ 
+-Integration is separate from implementation. Confirm user authorization for Git mutations and identify target branch, integration owner, task and candidate. Read handoff, review report and acceptance criteria. Verify dependencies are still completed and present in current target, candidate scope and mandatory local checks. Check working tree and preserve unrelated changes.
++Only the human integration owner approves and merges. An agent may prepare evidence and verify prerequisites, but cannot approve or execute merge. Task CLI has no mark-ready or GitHub approval operation; any external PR state change is a separately authorized human/coordinator responsibility, not installed automation. Review exact candidate and acceptance criteria; require REVIEW_APPROVED, valid technical review, all mandatory findings resolved/waived per policy, and applicable visual approval. Confirm PR/head/base/assignment and that no worker can modify the candidate. Human uses GitHub (or authorized local manual merge) with merge-commit strategy, not squash/rebase or force push. If conflicts or code changes alter reviewed candidate, obtain fresh evidence and review before merge. Preserve unrelated work.
+ 
+-If integration is authorized, use the repository's approved merge strategy; no assumed squash/rebase policy. Do not force push, reset or discard work. Stop on conflicts requiring semantic decisions, especially migrations, public contracts or security. Resolve only authorized conflicts and repeat review of changed behavior.
++Coordinator observes merge, refreshes configured target observation ref, verifies actual merge commit and candidate/PR correlation, and records integrated. Do not change checked-out target automatically. Unexpected/unapproved merge is recorded as an inconsistency and blocked for human recovery. Never silently revert. Use INTEGRATION-VALIDATION.md for independent postmerge checks; merge is not completion. Only successful integrated validation can enable dependents. No automatic worktree cleanup unless safe and explicitly allowed by policy.
+ 
+-Validate the actual integrated candidate against current target: focused acceptance tests, configured affected checks with correct base/head, architecture rules, migration and isolation checks as relevant. Record exact commit and commands. If required checks fail, do not mark completed or unlock dependents; report failure and coordinate a safe correction. Do not silently roll back shared history.
++## Actual repository transport
+ 
+-Only after required checks pass on the authorized target may the integration owner mark COMPLETED and release assignment using the shared registry mechanism. If no registry exists, report integrated status without inventing a record. Do not push or remove worktrees unless explicitly authorized. Return evidence and newly eligible task IDs if known; do not start them automatically.
+-
+-## Active phase 6 protocol (supersedes provisional reservation instructions)
+-Read `docs/implementation/COORDINATION.md`. Use the task CLI for selection, reservation and transitions. No manual checklist state. Unrefined tasks are ineligible. Git mutations still require explicit authorization.
++Use `docs/implementation/harness-v1.1/MANUAL.md` and its tested CLI examples. All mutations require `--input FILE|-`; result mutations additionally require `--execution-spec FILE`. Human grants and blocked resume use `--evidence-bundle FILE`. `block` may attach a bundle for negative validation/observations; ordinary correction resume uses the approved payload without fabricating a human grant. Mutations are bound to current assignment/revision and exact input. Never copy a fixture's PASSED evidence into a product execution. Scheduling, agent stop, PR state and Draft timing remain explicit external responsibilities; no real Orca/GitHub automation is installed.
+diff --git a/.agents/workflows/NEXT-TASK.md b/.agents/workflows/NEXT-TASK.md
+--- a/.agents/workflows/NEXT-TASK.md
++++ b/.agents/workflows/NEXT-TASK.md
+@@ -1,14 +1,9 @@
+-# Select next task
++# Select one task · Harness v1.1
+ 
+-1. Locate the plan and task specs. If absent, report that automatic selection is unavailable and ask for an explicit task. Do not generate a roadmap implicitly.
+-2. Inspect the authorized target branch and commit, registry and known assignments. Do not assume the current worktree is the integration baseline.
+-3. Validate unique IDs, existing dependency IDs and acyclic dependencies. Report malformed plans; do not repair them silently.
+-4. Filter to tasks with all dependencies COMPLETED and present in target code. Exclude blocked, assigned and already completed tasks. Respect explicit phase gates; otherwise phases are grouping, not implicit dependencies.
+-5. Check declared write scope, shared contracts, migrations and active worktrees. Select by plan priority, then stable task ID as tie-breaker unless the plan specifies another order.
+-6. Obtain exclusive assignment using the phase 6 mechanism when available; until then request explicit manual assignment confirmation. If reservation fails, re-read and select again; never race by editing a local checklist.
+-7. Load the selected mini-PRD and invoke IMPLEMENTATION. A request to continue authorizes the selected task only, not a chain of subsequent tasks.
++1. Read AGENTS.md, execution protocol and `docs/implementation/COORDINATION.md`.
++2. Run `info`, `status`, `validate`, `ready` and `next` through API 1.1. Stop for uninitialized/migration-required state, incompatible history or unresolved legacy prerequisites. A global ready list is not local worktree availability.
++3. Inspect exact target/observation refs, refined specification, frozen approved policy, dependencies, effective scope and existing linked worktrees. Unrefined/unmapped tasks are ineligible.
++4. With explicit assignment and Git authority, reserve an explicit ID using current `targetCommit`, new requestId, owner and MANUAL/ORCHESTRATED mode. Reservation is atomic; a preview is not ownership. On conflict reread, never edit coordination JSON/SQLite.
++5. Read the returned assignment and revision, then invoke IMPLEMENTATION and matching skills. Do not implement prerequisites or automatically select another task. No branch/worktree/commit/push/merge authority is implied by task selection.
+ 
+-If no task is eligible, report incomplete dependencies, active assignments and blockers. Do not implement a prerequisite or choose a blocked task. Return task ID, baseline, dependency evidence and assignment status.
+-
+-## Active phase 6 protocol (supersedes provisional reservation instructions)
+-Read `docs/implementation/COORDINATION.md`. Use the task CLI for selection, reservation and transitions. No manual checklist state. Unrefined tasks are ineligible. Git mutations still require explicit authorization.
++Executable queries/reservation: `docs/implementation/harness-v1.1/MANUAL.md`.
+diff --git a/.agents/workflows/PARALLEL-WORK.md b/.agents/workflows/PARALLEL-WORK.md
+--- a/.agents/workflows/PARALLEL-WORK.md
++++ b/.agents/workflows/PARALLEL-WORK.md
+@@ -1,14 +1,5 @@
+-# Parallel work with Git worktrees
++# Parallel work · Harness v1.1
+ 
+-Read lifecycle and plan. Use `git worktree list --porcelain`, `git status --short`, and read-only branch/commit inspection to identify existing work. Worktree listings cannot prove task ownership. Verify assignments via the shared phase 6 mechanism or explicit user coordination. No automatic worktree creation or branch changes without permission.
++Read AGENTS.md, TASK-LIFECYCLE, EXECUTION-PROTOCOL and coordination docs. Inspect actual `git worktree list --porcelain`, branches, status and API 1.1 status/ready/history. A worktree listing is not assignment or cessation proof. Use explicit task IDs and atomic reservation; scopes exclude equal/ancestor/descendant conflicts. A ready list is global, not a set of mutually compatible reservations.
+ 
+-Choose tasks whose dependencies are completed on the same authorized target baseline. Reject tasks with overlapping write scopes or semantic conflicts, even if the DAG says independent. Treat root package/lockfile, Nx/TS config, shared primitives, public contracts, composition roots, migrations and shared registry as conflict-sensitive. Coordinate an exclusive owner or sequence changes. Unknown scope is not proof of independence.
+-
+-Each agent works only in its assigned worktree and task. Never edit another worktree, reuse its uncommitted code or treat its branch as integrated. Keep local environment files and test databases/Redis namespaces isolated; never run destructive tests against shared or production services. If isolation is unavailable, coordinate serial execution.
+-
+-Before handoff record task, baseline, branch/worktree, changed paths, candidate commit if authorized, validation evidence and conflicts. Do not update shared completion from a feature worktree. Integration owner serializes integration, rechecks current target, resolves conflicts with authorization, reruns checks and releases assignment. Stale assignments require explicit recovery; no automatic takeover based on age.
+-
+-Phase 6 will provide atomic reservation. Until then the user assigns tasks explicitly; two independent Markdown copies are not a lock.
+-
+-## Active phase 6 protocol (supersedes provisional reservation instructions)
+-Read `docs/implementation/COORDINATION.md`. Use the task CLI for selection, reservation and transitions. No manual checklist state. Unrefined tasks are ineligible. Git mutations still require explicit authorization.
++Only independently eligible tasks with nonoverlapping scope may progress concurrently. Review migration/shared contracts and semantic interactions manually. Do not split a task's authority among workers, transfer an active orchestrated assignment to a human or start a replacement writer after an unknown stop. No automatic worktree/branch creation, reset, cleanup or merge. Preserve all unpublished work and independent review/validation snapshots. Requery after conflict or release; legacy reconciliation and validated completion, not text evidence, control dependents.
+diff --git a/.agents/workflows/REVIEW.md b/.agents/workflows/REVIEW.md
+--- a/.agents/workflows/REVIEW.md
++++ b/.agents/workflows/REVIEW.md
+@@ -1,23 +1,15 @@
+-# Review a candidate
++# Review a candidate · Harness v1.1
+ 
+-Read task spec, acceptance criteria, relevant approved docs and candidate diff against the stated baseline. Review only the requested scope, but flag material adjacent risks. Load review-implementation, review-architecture and relevant specialist skills. Review is read-only unless fixes are explicitly requested.
++Follow EXECUTION-PROTOCOL.md. Review independently, from separate worktree pinned at exact registered candidate. Read task spec, criteria and approved docs before inspecting full baseline-to-candidate diff. Load review-implementation, review-architecture and relevant specialist skills. Inspect implementation evidence, previous findings and current waivers. Review is read-only for source: no fixes, commits, push, target changes or GitHub approval. Flag adjacent risks without extending implementation scope.
+ 
+-Check behavior and invariants, public contracts, module boundaries, tenant authorization/RLS, transaction atomicity, concurrency, event idempotency, migration compatibility, error handling, secrets/PII and test adequacy as applicable. Verify tests actually exercise claimed cases. Run permitted relevant checks and distinguish observed failures from inferred risks.
++Check behavior and invariants, public contracts, module boundaries, tenancy authorization/RLS, transaction atomicity, concurrency, event idempotency, migration compatibility, error handling, secrets/PII and test adequacy as relevant. Verify tests exercise claimed cases. Run required review checks, differentiate observed failures from inferred risks. Verify exact snapshot and clean source at end.
+ 
+-Use REVIEW-REPORT. Findings first, with severity, file/line, evidence, impact and actionable correction. BLOCKER: security/data integrity or acceptance failure; HIGH: material regression or architecture violation; MEDIUM: meaningful risk; LOW: minor issue. Do not invent findings. If no findings, state scope and residual untested areas. Approval is not integration or completion. Return changes to implementer when blocking findings remain.
++Findings first: stable assignment-wide ID, severity, category, path/line where applicable, evidence, impact, actionable correction and verification. BLOCKER: security/data integrity or acceptance failure; HIGH: material regression or architecture violation; MEDIUM: meaningful risk; LOW: minor issue. Do not invent findings. Prior mandatory findings remain open unless independently resolved or validly waived (MEDIUM only); supersession preserves obligations. If no findings state reviewed scope and residual untested areas.
+ 
+-## Task Lifecycle Integration
++APPROVED requires mandatory review/criteria checks and no unclosed mandatory finding. CHANGES_REQUESTED if required correction; execution outcome still SUCCEEDED. If unable to assess, report FAILED or BLOCKED, not approval. Technical approval is not GitHub approval or merge.
+ 
+-When reviewing a registered implementation task:
++Publish structured result for exact candidate. ORCHESTRATED: coordinator records review decision. MANUAL: authorized coordinator starts review and reviewer records request-changes/approve-review using structured evidence. Corrections require new candidate registration and independent review; no integration with unresolved blockers.
+ 
+-1. Verify the task state and registered candidate using the task CLI.
+-2. Perform the review from the authorized target worktree.
+-3. Register the review outcome using `task review`, including the candidate reviewed and the relevant findings.
+-4. If blocking findings exist, leave the task in IN_REVIEW and return the review report to the original implementer.
+-5. The implementer must execute `task resume` from the assigned worktree before applying corrections.
+-6. Require a new candidate registration and an independent review after corrections.
+-7. Never integrate a candidate with unresolved blocking findings.
++## Actual repository transport
+ 
+-The reviewer is responsible for registering the review outcome. Do not delegate routine task lifecycle transitions to the user.
+-
+-Review authorization includes the corresponding task CLI transition, but does not authorize Git commits, merges or pushes.
++Use `docs/implementation/harness-v1.1/MANUAL.md` and its tested CLI examples. All mutations require `--input FILE|-`; result mutations additionally require `--execution-spec FILE`. Human grants and blocked resume use `--evidence-bundle FILE`. `block` may attach a bundle for negative validation/observations; ordinary correction resume uses the approved payload without fabricating a human grant. Mutations are bound to current assignment/revision and exact input. Never copy a fixture's PASSED evidence into a product execution. Scheduling, agent stop, PR state and Draft timing remain explicit external responsibilities; no real Orca/GitHub automation is installed.
+diff --git a/.agents/workflows/TASK-LIFECYCLE.md b/.agents/workflows/TASK-LIFECYCLE.md
+--- a/.agents/workflows/TASK-LIFECYCLE.md
++++ b/.agents/workflows/TASK-LIFECYCLE.md
+@@ -1,47 +1,54 @@
+-# Task lifecycle (phase 6 contract proposal)
++# Task lifecycle · Harness v1.1
++Normative after v1.1 cutover. See [CLI contract](../../docs/implementation/harness-v1.1/TASK-CLI.md).
+ 
+-The planned registry is `docs/implementation/IMPLEMENTATION-PLAN.md`; task specs live under `docs/implementation/tasks/`. These paths and states are a proposed interface, not an existing registry. Do not create a competing plan now.
++## State and authority
++The registry is `docs/implementation/tasks.json` at the observed target commit. Task specs are relative to `docs/implementation/`. State is shared in the Git common directory, never in Markdown checkboxes. The Task CLI is the only state writer. The coordinator may be a human or Harness Orchestrator. In orchestrated mode, agents publish results; only the coordinator records their transitions. No agent approves/merges PRs.
+ 
+ | State | Meaning |
+-| --- | --- |
+-| PENDING | Not yet eligible or not evaluated |
+-| READY | All dependencies completed on target, no known blockers |
+-| IN_PROGRESS | Exclusively assigned, implementation underway |
+-| IMPLEMENTED | Local acceptance checks passed; not integrated |
+-| IN_REVIEW | Candidate under review |
+-| COMPLETED | Integrated into target and required checks passed there |
+-| BLOCKED | Explicit impediment, with reason and resume condition |
+-
+-READY is derived from dependencies and availability, not a promise of reservation. A task is eligible only if every dependency is COMPLETED and its required code is present in the target baseline. A branch or worktree alone is not evidence. Record target branch and commit, task ID, owner, worktree, candidate commit if authorized, blockers and evidence. Never store secrets.
+-
+-Allowed normal transitions: PENDING → READY → IN_PROGRESS → IMPLEMENTED → IN_REVIEW → COMPLETED. Review failure returns to IN_PROGRESS. An impediment can move noncompleted work to BLOCKED; resume only after rechecking dependencies and assignment. Release an abandoned assignment explicitly, preserving evidence; reevaluate eligibility. Completed work is not silently reopened: report regression and request a corrective task or explicit reopening, reevaluating dependents.
+-
+-A local implementation with missing mandatory checks remains IN_PROGRESS or BLOCKED, not IMPLEMENTED. Optional checks may be skipped only with documented justification consistent with the task. Integration failure must not unlock dependents. Only an authorized integration owner updates shared completion state after target validation.
+-
+-Phase 6 will define registry syntax, atomic reservation, state update commands and conflict handling. Until then, coordinate assignment manually with the user; do not simulate locking with a local Markdown edit. If no plan exists, explicit implementation requests can proceed after inspecting prerequisites, but 'next task' cannot be resolved reliably.
+-
+-## Active phase 6 protocol (supersedes provisional reservation instructions)
+-Read `docs/implementation/COORDINATION.md`. Use the task CLI for selection, reservation and transitions. No manual checklist state. Unrefined tasks are ineligible. Git mutations still require explicit authorization.
+-
+-
+-
+-## Authorized Scope Extensions
+-
+-The effective task scope consists of its declared scope and explicitly authorized scope extensions.
+-
+-When additional changes are necessary:
+-
+-1. Identify the exact paths outside the effective scope.
+-2. Explain why the additional changes are required.
+-3. Obtain explicit user approval.
+-4. Request the integration coordinator to execute `task extend-scope` from the clean target worktree.
+-5. Resume the task if it is blocked.
+-6. Execute the required validations before registering the candidate.
+-
+-Scope extensions must be as narrow as possible.
+-
+-Never modify the task registry to bypass scope validation, directly edit coordination state, or extend scope without explicit user approval.
+-
+-Scope extensions participate in conflict detection and remain associated with the current assignment.
++|---|---|
++| PENDING | No active assignment; retained history may exist. |
++| IN_PROGRESS | Assigned; implementation/correction pending or under way. |
++| IMPLEMENTED | Exact candidate and required implementation evidence registered. |
++| IN_REVIEW | Independent review of exact registered candidate pending or under way. |
++| CHANGES_REQUESTED | Review/human corrections required. |
++| REVIEW_APPROVED | Technical approval for exact candidate; may await visual gate or human merge. |
++| INTEGRATED | Candidate integrated by verified merge commit; validation pending. |
++| COMPLETED | Valid integrated snapshot passed all mandatory checks. |
++| BLOCKED | Active assignment requires functional resolution; retains previous phase. |
++
++PENDING derives eligibility: UNREFINED, WAITING_DEPENDENCIES, SCOPE_CONFLICT, READY (all reasons can be exposed; deterministic ordering by priority, then ID). A READY list is not a reservation or proof that all listed tasks are mutually compatible. Worktree availability is a separate reservation precondition. A completed dependency is valid only if its recorded validated commit remains an ancestor of observed target. History rewrites or incompatible registry changes suspend affected operations; do not silently reset or reopen.
++
++## Transition table
++| From | Command | To | Required evidence / precondition |
++|---|---|---|---|
++| PENDING | reserve | IN_PROGRESS | refined, dependencies valid, scopes exclusive, clean assigned workspace on current observed target baseline |
++| IN_PROGRESS | implemented | IMPLEMENTED | clean committed exact candidate, in-scope diff, mandatory acceptance/check evidence; PR required in orchestrated mode |
++| IMPLEMENTED | start-review | IN_REVIEW | candidate current, accepted implementation evidence |
++| IN_REVIEW | request-changes | CHANGES_REQUESTED | independent review result for exact candidate, at least one unsatisfied obligation |
++| IN_REVIEW | approve-review | REVIEW_APPROVED | valid independent approval, mandatory checks and findings policy satisfied |
++| CHANGES_REQUESTED | resume | IN_PROGRESS | correction authorized by policy; same assignment/branch/PR; safe predecessor |
++| CHANGES_REQUESTED | start-review | IN_REVIEW | same candidate, only remaining mandatory findings have newly recorded valid MEDIUM waivers; no code change |
++| IMPLEMENTED / IN_REVIEW / CHANGES_REQUESTED / REVIEW_APPROVED | invalidate-review | IN_PROGRESS | preintegration only; candidate/approval invalidated with reason; retain history; fresh evidence required |
++| REVIEW_APPROVED | request-human-changes | CHANGES_REQUESTED | explicit human request bound to candidate; coordinator demotes PR to draft before scheduling further work |
++| REVIEW_APPROVED | integrated | INTEGRATED | valid technical approval + applicable visual gate, human merge evidence, exact merge verified |
++| INTEGRATED | complete | COMPLETED | passed independent validation on valid integrated snapshot (D08) |
++| any active state except BLOCKED | block | BLOCKED | typed reason, prior state, resume condition; attach unexpected merge facts if any |
++| BLOCKED | resume | prior phase | resolution explicitly matches current block and all preconditions rechecked |
++| active preintegration (including BLOCKED with preintegration previous state) | release | PENDING | human authorized, no observed integration, workers cannot interfere, open PR resolved |
++| BLOCKED after integration | record-repair | BLOCKED | exact human-authorized repair merge recorded after normal integration; keep scope |
++| BLOCKED after integration | reconcile-revert | PENDING | explicit human decision with verified revert and drift reconciliation; release only after safe resource/PR disposition |
++
++Administrative mutations `extend-scope`, `waive-finding`, `approve-design` preserve state and increment revision. `record-repair` does not complete or release; resume to INTEGRATED then independently validate original + repairs. Unexpected merges are factual records, not normal approvals: hold BLOCKED; hold for explicit human-approved revert reconciliation in the MVP if the originally merged candidate lacked approval; no automatic acceptance of an unapproved merge. No generic override of technical/visual approval or completion. A new candidate invalidates applicable review, design approval and waivers. A changed scope changes revision and invalidates outstanding specs; if material to prior evidence, return to IN_PROGRESS via explicit invalidation before further review/integration.
++
++## Invariants
++- One active assignment per task and per implementation worktree. Each reserve creates a fresh assignment ID; task revision increases monotonically across releases/reassignments. Active scopes overlap neither by equal path nor parent/child path.
++- Effective scope = frozen declared scope + explicit approved extensions. Keep scope reserved through review, merge wait, integration validation and functional blocks. End active ownership only on COMPLETED or safe authorized release/revert reconciliation.
++- Revisions, candidate SHAs and request IDs bind mutations to current context; stale results cannot advance state. Preserve immutable history of assignments, candidates, checks, findings, decisions and integrations.
++- Git actual object IDs, clean workspace, canonical paths and ancestry must be checked; no force push, reset, automatic merge, automatic revert, or unilateral scope extension. Use independent snapshots for reviewer and validator.
++- Only human decisions release blockers requiring authorization. No release or new writer if prior process may still affect branch/worktree. Task CLI relies on cooperative coordinator attestations of external liveness/authorization; it cannot enforce process isolation.
++- Technical failure/recovery, pause, provider states and ordinary wait for merge are operational, not task states. No task completion solely from agent status.
++- Manual operation follows identical functional transitions and evidence checks. See COORDINATION.md.
+ 
++## Actual repository transport
+ 
++Use `docs/implementation/harness-v1.1/MANUAL.md` and its tested CLI examples. All mutations require `--input FILE|-`; result mutations additionally require `--execution-spec FILE`. Human grants and blocked resume use `--evidence-bundle FILE`. `block` may attach a bundle for negative validation/observations; ordinary correction resume uses the approved payload without fabricating a human grant. Mutations are bound to current assignment/revision and exact input. Never copy a fixture's PASSED evidence into a product execution. Scheduling, agent stop, PR state and Draft timing remain explicit external responsibilities; no real Orca/GitHub automation is installed.
+diff --git a/AGENTS.md b/AGENTS.md
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -150,3 +150,7 @@
+ - The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
+ 
+ <!-- nx configuration end-->
++
++## Task coordination API 1.1
++
++The coordinated cutover replaces only task coordination, not the stack, architecture, security, Git authority or product rules above. Follow `.agents/workflows/EXECUTION-PROTOCOL.md` and `docs/implementation/COORDINATION.md`. Use the single installed `node tools/tasks/cli.mjs` entrypoint with structured API 1.1 payloads. Manual execution needs no Orca or orchestrator. No text-evidence mutations, checklist edits, implicit initialization, automatic approval/merge or automatic cleanup. Scheduling remains frozen until the operator completes the reviewed migration and legacy reconciliation runbook.
+diff --git a/docs/implementation/COORDINATION.md b/docs/implementation/COORDINATION.md
+--- a/docs/implementation/COORDINATION.md
++++ b/docs/implementation/COORDINATION.md
+@@ -1,15 +1,13 @@
+-# Local task coordination
++# Local task coordination · API 1.1
+ 
+-One Git repository with linked worktrees, one target branch, one integration owner. The user initializes once with `node tools/tasks/cli.mjs init refs/heads/main` (replace main with actual target). Commit the installed plan first with explicit authorization. All worktrees must share Git common directory. Independent clones and remote agents are not coordinated. State is local, not versioned: back up the common-directory restaurant-tasks/state.json when needed; do not copy between active repositories. No automatic takeover. Atomic mkdir lock serializes reads and mutations; atomic rename publishes state. A crash may leave lock: only the user may remove the empty lock directory after confirming no CLI process is running. No automatic expiry.
++Use `node tools/tasks/cli.mjs`; `bun run task` is the same installed entrypoint. This file becomes normative only when the reviewed overlay is installed during a separately authorized coordinated cutover. See [manual operation](harness-v1.1/MANUAL.md), [cutover runbook](harness-v1.1/CUTOVER-RUNBOOK.md) and [legacy reconciliation](harness-v1.1/LEGACY-RECONCILIATION.md).
+ 
+-- `node tools/tasks/cli.mjs status` — live state and eligibility.
+-- `node tools/tasks/cli.mjs next` — preview only.
+-- `node tools/tasks/cli.mjs reserve F01-T01 codex` — atomically reserve explicit task; omit ID to reserve next. Clean worktree with target baseline required. One active assignment per worktree. Overlapping declared scopes are exclusive. Inspect semantic conflicts manually before reserving; scopes are conservative, not exhaustive. Stop if scope must expand; coordinate release and registry refinement first.
+-- `node tools/tasks/cli.mjs implemented ID COMMIT "validation evidence"` — local checks passed, clean committed candidate. Commit only with user authorization. If not authorized, report handoff and leave IN_PROGRESS.
+-- `node tools/tasks/cli.mjs review ID "review evidence"` — integration owner from clean target worktree after review.
+-- `node tools/tasks/cli.mjs complete ID TARGET_COMMIT "validation evidence"` — integration owner only after authorized integration and target checks. Candidate must be ancestor of target; squash/rebase integration not supported by this initial CLI. No automatic merge or commit. Evidence is human/agent attestation, not proof of test execution. Never fabricate evidence.
+-- `node tools/tasks/cli.mjs block ID "reason and resume condition"` — retain exclusive assignment.
+-- `node tools/tasks/cli.mjs resume ID "reason"` — assigned worktree after blocker resolved or review correction.
+-- `node tools/tasks/cli.mjs release ID "reason"` — integration owner from clean target after coordinating with assignee; preserves release history. No automatic abandoned assignment recovery.
++One Git common directory coordinates linked worktrees; independent clones are not coordinated. Operational SQLite is `<canonical-git-common-dir>/restaurant-tasks/state.sqlite`. `--development NAME` remains isolated under `restaurant-tasks/development/NAME/state.sqlite`, with legacy fixture inputs in that namespace's `legacy/`. Operational migration reads original `state.json` and optional `released.jsonl` in the operational directory, never silently rewrites their bytes. Do not run v1 clients after cutover.
+ 
+-Registry is read from target commit, not feature worktree. Do not change active task specs/scopes/dependencies or remove recorded tasks. Refine null-spec milestones on target with user agreement before reservation; split into smaller tasks and update dependent IDs. Completed commits must remain ancestors of target. If history changes, stop and reconcile manually; no automatic reset. The CLI is coordination for cooperative local agents, not an authorization/security boundary. Integration owner is a human convention, not authenticated. Use status rather than editing Markdown checkboxes. The plan does not authorize Git mutations. UI design dependencies apply only to relevant UI tasks.
++`info --json --api-version 1.1` discovers capabilities without initializing. Queries never create missing state. Only explicit `init --input` or human-authorized `migrate --input` may bootstrap; ordinary mutations also refuse missing state. Legacy JSON/lock presence prevents fresh init; legacy changes after migration prevent advancement. Completed legacy facts retain LEGACY_ATTESTATION/requiresReconciliation; they do not unlock dependents by themselves.
++
++Use explicit task IDs. Mutation JSON is the approved schema, not legacy free text. Every task mutation needs requestId, assignmentId, expectedRevision, actor and operation-specific fields (reserve instead needs owner/mode/targetCommit). Result registration needs the exact immutable ExecutionSpec plus result embedded in the mutation. Human decisions use a versioned evidence bundle bound to the complete canonical mutation. Follow the manual guide for actual flags, evidence paths and replay semantics.
++
++Assignment scope persists through review, human gates, merge waiting, integration validation and blocks. Releasing is not cancellation or cleanup; positive stopped-writer/effect/PR inventory and absence of unreconciled integration are required. Never remove branches/worktrees/unpublished work automatically. Only a human approves/merges. Manual PRs are optional; orchestrated evidence must correlate the frozen trusted PR repository, assigned branch and PR identity. PR facts, cessation and authorization are cooperative attestations, not authenticated external verification.
++
++An exact request replay retrieves the original receipt, not current permission to repeat external actions. Changed payload or supplied changed sidecar semantics conflicts. A lost response or committed:true error is ambiguous: preserve request and evidence, replay from the same caller worktree, then inspect show/history/status and Git before any next action. Do not blindly use a new requestId or start another writer.
+diff --git a/docs/implementation/harness-v1.1/EXECUTION-CONTRACT.md b/docs/implementation/harness-v1.1/EXECUTION-CONTRACT.md
+new file mode 100644
+--- /dev/null
++++ b/docs/implementation/harness-v1.1/EXECUTION-CONTRACT.md
+@@ -0,0 +1,55 @@
++# Execution contract · schema version 1
++
++Independent of execution provider. The repository-root schemas in `tools/tasks/schemas/` define shape; this document defines cross-record invariants. Validation against JSON Schema alone does not establish authorization or evidence truth.
++
++## Identity and storage
++Task ID (registry), assignment ID (Task CLI), execution ID (logical stage), attempt ID (physical attempt), provider reference (orchestrator only). Technical retries keep execution ID and receive new attempt ID/spec; new candidate review, correction, authorized scope change or stale integrated validation creates a new execution. Provider references are opaque; Orca Run/Task/Dispatch map to project/execution/attempt respectively.
++
++Store immutable execution.json, per-attempt spec.json and prompt.md, result.json, checks/artifacts and diagnostics under coordinator data directory outside the checkout. Manual operator may use a dedicated local temporary directory. Publish result via exclusive single-writer temp file and same-directory atomic rename; never overwrite accepted result. Coordinator snapshots bytes/digest and relevant artifacts before releasing workers. Artifact references are relative to the attempt artifact root, canonical and nonescaping; reject symlink escapes. Result may include no secrets, tokens, raw environment dumps or unnecessary PII. Restrict local file permissions.
++
++## ExecutionSpec
++See execution-spec.schema.json. Specify exact task revision, mode, registry/spec path, stable acceptance criterion IDs, baseline/target/assigned branch and expected workspace HEAD, effective scope, type-specific inputs, explicit authorizations, fixed validation requirements, result path. Resolve and pin registry, task specification and validation policy from trusted target before launching; candidate modifications to those files cannot relax current rules. Manual mode uses same contract when recording structured results; CLI may generate local IDs/metadata for convenience. Coordinator pinning and task-state verification use immutable inputs, not agent-provided policy claims.
++
++- IMPLEMENTATION: baseline start (or verified partial state on retry).
++- CORRECTION: same assignment, branch, worktree and PR; exact predecessor candidate, review evidence and required findings; include human findings/disputes.
++- REVIEW: separate worktree at exact candidate SHA, no source edits/commit/push, input implementation evidence and all prior findings/waivers.
++- INTEGRATION_VALIDATION: separate worktree at exact validated snapshot; include merge commit, first parent (integration base), repair commits, review and implementation evidence. No target modification.
++- Recovery input lists verified local/remote effects, expected tree/path state, and outstanding work. Unknown dirty files block; never reset. Read-only snapshots may produce ignored build artifacts and external result files, but must finish without tracked/unexpected untracked changes.
++
++Spec authorizations are strictly limited by type. IMPLEMENTATION and CORRECTION allow writing in scope, committing and pushing assigned branch, updating PR content; only IMPLEMENTATION may create draft PR. CORRECTION uses existing draft. No force push, target writes, scope extension, GitHub approve/merge or new task selection. Manual Git permission is explicit; an absent permission is false. Validate authorizations against role and project guardrails independently of the supplied booleans.
++
++## ExecutionResult
++See execution-result.schema.json. Validate exact IDs, type, task revision, spec digest and snapshot, expected role, time order, required fields, and immutable result path. Outcomes:
++- SUCCEEDED: role achieved its objective. REVIEW can return CHANGES_REQUESTED; INTEGRATION_VALIDATION can return FAILED (defect observed). These are successfully completed executions, not technical retries.
++- FAILED: no valid role conclusion (technical/protocol issue), with code, description, retry hint and partial effects.
++- BLOCKED: decision or operator action required; structured block request and partial effects. Functional block recorded by coordinator; operational waiting is separate.
++
++Missing output when worker is settled is a protocol failure; output while worker active is not accepted until provider completion and safe handling of residual processes. If provider and result contradict, record and reconcile; never convert failing validation to pass. BLOCKED or FAILED results need not have all required checks, but must truthfully report known partial effects.
++
++## Validation evidence
++Requirements are stable check IDs scoped to phase and profile; required vs optional is determined by trusted policy, not agent evidence. A requirement also specifies whether an explicitly proven NOT_APPLICABLE is permitted and proof rule. Each check records ID, command (if executable), exact commit, cwd, outcome, exit code where applicable, duration, summary, artifact refs and trust level (ATTESTED, ARTIFACT_BACKED, INDEPENDENTLY_VERIFIED). PASSED executable requires exitCode 0; FAILED executable has nonzero exit; SKIPPED/NOT_APPLICABLE/ERROR need reason. Missing required check, wrong SHA, duplicate ID, failed/skipped mandatory check or unapproved applicability prevents positive conclusion. Non-executable reviews use null command/exitCode and an explicit evidence summary. Coordinator checks schema/policy, Git, GitHub and artifacts; no automatic rerun of all checks in MVP. Do not claim that attestation proves execution.
++
++For implementation and review, each required acceptance criterion from spec must be represented exactly once; SATISFIED status with references and evidence needed for approval/implementation success. Resolve IDs from existing stable heading/number references or add explicit IDs during refinement (no agent guessing). Validation also traces required integrated criteria. Store previous candidates and findings. Finding IDs are assignment-unique and stable over correction rounds. Reviewer gives location if relevant, severity, category, description, evidence, impact, required action, verification and status. Superseded findings must point to an equivalent replacement obligation; may not hide unresolved mandatory defects. Only reviewer verifies RESOLVED. MEDIUM ACCEPTED requires exact matching human waiver for current candidate/finding/review evidence. Never waive BLOCKER/HIGH. Reviewer approval requires all mandatory previous/current obligations resolved or validly accepted. Corrector reports dispositions ADDRESSED/DISPUTED/NOT_ADDRESSED with references; not authoritative closure.
++
++## Coordinator protocol and recovery
++1. Persist intention, spec digest, attempt identity and exact expected task revision before any external launch.
++2. Launch once; persist receipt. Replay same provider operation ID only when supported. When response missing entirely, reconcile exact inventory/correlation; missing/truncated/omitted inventory is not proof of absence. If uncertainty persists, ask human. No fresh launch blindly.
++3. Observe provider via read-only polling; distinguish phase, outcome, liveness, attention and resource state. Missing/unknown states fail closed. Do not consume mail indiscriminately.
++4. Agent atomically publishes result before provider completion protocol; no further source mutations. Provider instructions supplied by adapter, not repository.
++5. On settled outcome verify result identity, policy, current assignment/revision, Git and GitHub state; archive evidence; persist exact Task CLI mutation intent/requestId; invoke and reconcile using replay and fresh show.
++6. Release eligible settled worker, verify no former process can interfere, clean temporary clean review/validation worktree if safe. Do not hand off same writer workspace/branch while predecessor liveness or write authority is uncertain.
++7. Mark execution accepted only after intended transition recorded, not on worker_done alone. Schedule next stage only if unpaused and no unresolved gate/attention exists.
++
++Partial effects: inspect existing working tree, commits, branches, PRs and remote heads; never discard work. PR creation checks exact repo/head/base and assignment marker (`<!-- harness\ntaskId: ...\nassignmentId: ...\n-->`); adopt only unambiguous matching open draft. Existing mismatched or merged PR is intervention, not automatic duplicate. Correction requires same PR. GitHub remains authority. Review of a changed candidate must be invalidated; automatic draft demotion is best-effort and cannot undo a concurrent human merge. Hold and reconcile if race occurs.
++
++Defaults (configurable): initial + 2 technical attempts subject to provider breaker and proof previous writer stopped; 3 automatic correction rounds. No limit permits unsafe retries. Settled is not process exit; use exact release/stop verification. Timeouts trigger observation/attention, not permission to kill or retry. Stable finding identities and tree/diff equivalence detect D29 cycles (see HUMAN-INTERVENTION.md).
++
++## Agent prompt template
++Read supplied spec.json, AGENTS.md, .agents instructions, EXECUTION-PROTOCOL and named role workflow. Verify context and operate only under authorized scope/actions. Produce schema-valid result at prescribed path; if blocked preserve work, report requested decision and partial effects. Do not directly mutate task state in ORCHESTRATED mode; never merge. Publish final result, follow provider completion instructions (injected separately by adapter) and stop. Manual workflow uses same evidence requirements and direct authorized CLI transitions.
++
++## Project policy activation (Restaurant Platform)
++The accompanying validation-policy.example.json is intentionally inactive. During implementation map each logical ID to a documented executable command/assessment and applicability proof rule using actual Nx targets and task specs; verify correct base/head, use Bun and Vitest as in AGENTS.md. Add explicit per-refined-task profile IDs, extra checks, stable acceptance criteria and visual gate flag (including UX tasks where specified) to the pinned registry/policy without changing existing task IDs/dependencies. Unknown or missing profile/gate requirements are UNREFINED for automation; do not default to fewer checks. Manual work follows the same policy. Resolve union, deduplicate checks with strictest requirement, reject conflicting definitions. Persist exact resolved policy in assignment before first execution and include phase requirements in every spec; correction uses implementation requirements. Project changes to validation requirements require explicit reconciliation rather than silent weakening. No arbitrary commands from untrusted PR content.
++
++## Implemented transports and release preparation
++
++The normative implementation-specific transport, examples and replay behavior are in [MANUAL.md](MANUAL.md). Result mutations require `--execution-spec FILE`; human controls use `--evidence-bundle FILE` as specified there. Legacy reconciliation is not implemented: see [LEGACY-RECONCILIATION.md](LEGACY-RECONCILIATION.md). No inbox, worker controller, GitHub adapter, scheduler or check re-executor is provided. This overlay is inactive until separately authorized application.
+diff --git a/docs/implementation/harness-v1.1/HUMAN-INTERVENTION.md b/docs/implementation/harness-v1.1/HUMAN-INTERVENTION.md
+new file mode 100644
+--- /dev/null
++++ b/docs/implementation/harness-v1.1/HUMAN-INTERVENTION.md
+@@ -0,0 +1,39 @@
++# Human intervention
++Authority: human decides product, architecture, scope and final approval; coordinator executes authorized operational actions; agent provides evidence. No autonomous escalation of authority.
++
++## Model
++Operational inbox in orchestrator owns requests, resolutions, version and notification deduplication; Task CLI records applied authorization and functional block/historical facts. Manual operator can supply equivalent structured resolutions without orchestrator. A request contains interventionId, type, revision, status, taskId, assignmentId, taskRevision, execution/attempt IDs if applicable, candidate SHA where relevant, summary, description, impact, alternatives, requested parameters, createdAt. A resolution contains decision, reason, exact authorized parameters, authorizedBy, authorizedAt, interventionId/revision and matching task context. Retain immutable history; no credentials or secrets.
++
++States OPEN → DECIDED → APPLIED → CLOSED. OPEN/DECIDED may become SUPERSEDED if context invalid; old decisions must not apply to new assignment/candidate/revision. Recheck current revision and context before applying. Scope conflict may defer application without losing approval if approval's semantic context remains unchanged; any changed material context requires fresh confirmation. Associate operation requestId for atomic CLI application/reconciliation. Functional block recorded separately with previousStatus, reasonCode, description, requiresHuman, resumeCondition, interventionId if available. Resume requires matching resolution and all actual conditions, not a text assertion.
++
++| Intervention | Functional effect |
++|---|---|
++| PRODUCT_DECISION, ARCHITECTURE_DECISION | BLOCKED; durable decision reflected in authorized spec/ADR or explicit refinement before continuing |
++| SCOPE_EXTENSION | BLOCKED; human specifies exact new paths, CLI checks conflicts under transaction, new spec after revision change |
++| REVIEW_EXCEPTION | Only MEDIUM; waiver tied to candidate/finding/review evidence; new independent review on unchanged candidate, no correction round |
++| DESIGN_APPROVAL | Gate on REVIEW_APPROVED before ready; candidate-bound visual artifact evidence; rejection records human findings and invalidates approvals |
++| ENVIRONMENT_ACTION | Operational; human resolves trust/permissions/credentials in live session if spec stays valid; never auto-accept |
++| EXECUTION_RECOVERY, RETRY_LIMIT_REACHED | Operational hold; preserve ownership; safe retry only on positive evidence |
++| CORRECTION_LIMIT_REACHED | BLOCKED; human decides whether to continue |
++| INTEGRATION_FAILURE | BLOCKED, retain scope and dependencies locked |
++| UNEXPECTED_CHANGE | Hold affected task; BLOCKED if functional Git/registry discrepancy; record observed merge even if invalid |
++| CANCELLATION | Explicit human request; operational hold until stop reconciled |
++
++Normal human PR approval/merge is a gate, not failure or BLOCKED. An orchestrator cannot approve or merge even if user gives general autonomy. GitHub review comments do not automatically authorize corrections; use explicit human request. Configure branch rules and credential model to prevent agent merges/target updates as far as supported. Verify human identity/role conventions at repo setup; GitHub draft/ready alone is not security. If unexpected merge, stop normal progression; no auto-revert.
++
++## Cancellation / release / cleanup
++Separate operations: cancel execution, release assignment, cleanup workspace. Persist cancellation intent and prevent applying late results before provider stop call. Confirm exact process and helpers stopped or no write interference; provider abandon/fence alone is insufficient. On unknown stop retain assignment and resources; no replacement. Reconcile Git and PR effects; cancel only on confirmed cessation. Human authorizes release of an incomplete preintegration assignment; settle all workers, close/resolve PR explicitly, preserve uncommitted work and commits; no branch deletion or force cleanup by default. Never release when integration (including unexpected merge) observed. After completed task, optional safe cleanup only when all owned work published, worker exit proven and workspace clean; temporary review/validation worktrees can be removed safely with same verification.
++
++## Postintegration defects
++No automatic revert/repair. Record observed integration and failed validation. Keep original assignment and scope. Human may authorize a separately reviewed repair branch and draft PR on current target (manual workflow); record exact repair merge and PR on original assignment after human merge and verify target ancestry, in-scope diff (or authorized extension), review and approval evidence. No second competing assignment. Resume INTEGRATED, validate original + repair snapshot from original integration base with required checks and criteria. For authorized revert, verify revert commit on target, check dependency/semantic restoration with human evidence, settle resources and explicitly reconcile. Only then may task become PENDING. Unexpected merge of an unapproved candidate requires human-approved revert reconciliation in MVP or remain blocked pending separately designed recovery. Do not turn it into normal INTEGRATED solely from ancestry. Do not silently reopen COMPLETED; plan a corrective task or explicitly reconcile dependencies with human.
++
++## Operational control and limits
++Global/project/task pause is no-new-work, non-destructive. Continue observing, accepting already valid results and recording external facts, but do not launch next stage or mark a new PR ready while paused. Cancellation is a separate command. Functional blocks retain scope and affect dependents/conflicting tasks, not unrelated work; project-wide inconsistency suspends affected repo.
++
++Default max two additional technical attempts, max three automatic correction rounds. Stop earlier if same mandatory finding remains OPEN after two consecutive correction rounds; candidate has no material tree difference (canonical Git tree/diff), tree equals a previously rejected candidate (SHA alone insufficient), or a material dispute requires human decision. Record reason; no semantic LLM arbitration. Waiver-only rereview does not consume correction round. Prevent loops of repeated identical decisions.
++
++CLI conceptual surface: harness inbox; intervention show/resolve ID; execution show/cancel/retry ID; task request-changes/release/pause/resume ID; project pause/resume; global pause/resume. Resolutions include expected intervention revision. Dedup by intervention ID and relevant state change. INFO (ready/completed), ACTION_REQUIRED (decision), CRITICAL (uncontrolled worker, integration failure, inconsistent authority). Durable inbox and logs only in MVP. External notifications/dashboard deferred.
++
++## Implemented transports and release preparation
++
++The normative implementation-specific transport, examples and replay behavior are in [MANUAL.md](MANUAL.md). Result mutations require `--execution-spec FILE`; human controls use `--evidence-bundle FILE` as specified there. Legacy reconciliation is not implemented: see [LEGACY-RECONCILIATION.md](LEGACY-RECONCILIATION.md). No inbox, worker controller, GitHub adapter, scheduler or check re-executor is provided. This overlay is inactive until separately authorized application.
+diff --git a/docs/implementation/harness-v1.1/TASK-CLI.md b/docs/implementation/harness-v1.1/TASK-CLI.md
+new file mode 100644
+--- /dev/null
++++ b/docs/implementation/harness-v1.1/TASK-CLI.md
+@@ -0,0 +1,75 @@
++# Task CLI contract · API 1.1
++Entry point: `node tools/tasks/cli.mjs`. Keep current path; implementation plan specifies phased replacement, not a second CLI.
++
++## Invocation and envelope
++All commands support `--json`; stdout exactly one JSON document, stderr diagnostics. Human mode formats the same data/errors. Exit codes: 0 success, 1 precondition/domain rejection, 2 malformed input/unknown command, 3 operational/storage/Git failure. Unexpected crash/transport loss is an ambiguous outcome, not a rejection.
++
++Success: `{"apiVersion":"1.1","ok":true,"command":"show","data":{...}}`.
++Error: `{"apiVersion":"1.1","ok":false,"command":"reserve","error":{"code":"SCOPE_CONFLICT","message":"...","retryable":false,"details":{...}}}`.
++No parsing human message text. Explicitly fail unknown versions/features. IDs opaque nonempty strings; use UUIDs for new locally generated IDs. Git SHAs canonical full hash (40 or 64 lowercase hex according to repo). UTC ISO timestamps.
++
++Queries: `info` (CLI version, API, state schema version, initialized, migrationRequired, capabilities, targetRef, observationRef); `status` (target snapshot, ordered task summaries and active records); `show ID` (full task or PENDING view); `next` (first globally eligible task or null); `ready` (all globally eligible ordered tasks, targetCommit); `history ID` (ordered transitions, evidence/decision refs); `validate` (registry/state diagnostics; inconsistent state rejects). Query snapshots are consistent under read transaction. Include all ineligibility reasons; no local worktree-busy filtering in global readiness.
++
++Mutations: canonical `<command> [ID] --input FILE|- --json`. Read stdin only for explicit `-`. The implementation accepts only its documented flags; no convenience mutation flags. Do not maintain an alternative validation path for legacy text evidence. `init --input` includes targetRef, observationRef and requestId; `migrate --dry-run --json` reads without writing; `migrate --input` applies explicit reviewed migration. Programmatic reserve includes explicit ID, requestId, owner, mode (MANUAL/ORCHESTRATED), targetCommit; no assignmentId yet. The implemented CLI requires an explicit task ID in both modes; next is a query, not an atomic reserve-next. Other task writes require requestId, assignmentId, expectedRevision, actor plus operation-specific fields. See repository-root `tools/tasks/schemas/cli.schema.json` for shape. CLI returns original result on identical replay; clients must re-read current state before acting on an old receipt.
++
++## Operations
++Lifecycle transitions are defined in .agents/workflows/TASK-LIFECYCLE.md. All mutations validate current state, repository, assignment, actor role (cooperative), revision and target consistency. External facts require documented sources/attestations; Task CLI does not call Orca or GitHub.
++
++| Command | Additional input / checks | Caller context |
++|---|---|---|
++| init | explicit targetRef + observationRef; registry valid, refuse overwrite/legacy state | same Git common dir |
++| reserve ID | owner, mode, observed targetCommit; HEAD exactly target snapshot; correct registry and clean worktree, non-target branch, new assignment; retain pinned registry/spec/policy identities | assigned worktree |
++| implemented ID | successful IMPLEMENTATION/CORRECTION result; verify exact candidate HEAD, clean, nonempty diff, base ancestry, scope, same PR on correction, checks | assigned worktree |
++| start-review ID | candidateCommit; exact current candidate; if CHANGES_REQUESTED, only remaining obligations covered by current MEDIUM waivers | coordinator |
++| request-changes / approve-review ID | successful REVIEW result bound to candidate; verify decision, findings, required check/criterion evidence; preserve old finding IDs; validate waiver scope | independent review workspace in manual mode or coordinator with verified snapshot in orchestrated mode |
++| resume ID | reason, optional human resolution; verify previous status/block and dependencies, scope, safe predecessor; do not resume integrated failure without resolution | coordinator |
++| invalidate-review ID | candidateCommit (last registered), reason; clear applicable approvals/waivers, retain previous evidence, require fresh candidate registration | coordinator |
++| integrated ID | candidateCommit + integration object; require human merge attestation, applicable gates, exact PR correlation; merge must have exactly two parents; second parent = approved candidate; first parent lies on target first-parent lineage; merge must be on target first-parent lineage | coordinator |
++| complete ID | successful INTEGRATION_VALIDATION result with PASSED decision; validatedCommit contains merge and authorized repairs, ancestor of target; no subsequent touches in effective scope; valid dependencies and checks | validation snapshot (manual) or coordinator |
++| block ID | typed block; previous status is derived from persisted state, not client; optional observedIntegration for an unexpected merge | authorized actor/coordinator |
++| extend-scope ID | paths, human authorization, reason; IN_PROGRESS or BLOCKED preintegration; preserve scope reservation, reject overlaps | coordinator |
++| waive-finding ID | human authorization, candidateCommit, findingId, reviewEvidenceId, reason; MEDIUM only, current candidate/review | coordinator |
++| approve-design ID | human authorization, candidateCommit, artifactRefs; REVIEW_APPROVED and gate is applicable | coordinator |
++| request-human-changes ID | human authorization, candidateCommit, reason, structured findings; REVIEW_APPROVED and unmerged; invalidate review/design, create correction obligations | coordinator |
++| record-repair ID | human authorization, repair merge commits and PR refs; only BLOCKED after verified ordinary integration; verify exact commits on target, in-scope change (outside original effective scope requires separately designed human reconciliation; hold in MVP); do not permit unreviewed repair | coordinator |
++| reconcile-revert ID | human authorization, revertCommit, reason, safe release attestation; verify revert is on target, resolve PRs and partial effects, human confirms semantic restoration and dependency safety; fail if unknown | coordinator |
++| release ID | reason, human authorization, safe release attestation; no merge (including unrecorded merge) and no unresolved open PR/worker | coordinator |
++
++For manual integrated work without PR, the human records merge facts and authorization, and Git verification is identical. In orchestration mode the coordinator independently checks GitHub repository, PR number, head SHA, base, state, merge commit and human gate evidence. A candidate merely being an ancestor is insufficient if it is not the approved PR head merged into target. Do not mutate target ref to get a clean coordinator directory. Snapshot operations verify specified Git objects in same common dir; only reserve/implemented require assigned worktree, reviewer/validator check own snapshots. Never change the source checkout for inspection.
++
++## Target observation and scope
++Configure logical targetRef (refs/heads/dev) and observationRef (refs/heads/dev for local mode, refs/remotes/origin/dev for GitHub automation). Orchestrator fetches configured remote target without changing checked-out branch before scheduling/merge/complete; failed fetch or non-fast-forward target change suspends advancement. CLI resolves the observed ref once, validates it under transaction and rechecks before commit; external Git changes cannot be fully serialized with SQLite. Reconcile if ref changes, including after commit. Persist last accepted target commit and reject incompatible history. For registry/spec/policy use pinned target identities. Active task spec, dependency graph entries and declared scope cannot mutate materially; block/report incompatible changes. Revalidate registry IDs, DAG, priority, spec existence and canonical paths. Normalize duplicate scopes.
++
++Use repo-relative POSIX path segments; reject absolute, traversal, empty or dot segments, backslashes, controls and .git (case-insensitive). Normalize comparison consistently with filesystem case behavior or explicitly reject ambiguous collisions. Git diff with NUL separation and --no-renames from baseline to candidate verifies both sides of rename/delete; require nonempty tree changes, verify ancestor and expected branch. Dirty includes tracked/untracked nonignored files; do not whitelist arbitrary paths. Verify no later source changes after checks. For D08, inspect all changes along target first-parent history between validatedCommit and current target (not just net diff, which can hide reverted changes); if validatedCommit not on that lineage, or any touch overlaps effective scope, return VALIDATION_STALE. Ancestry/dependency mismatch blocks; D08 is a path-based policy, not proof of semantic compatibility.
++
++## Persistence and concurrency
++SQLite at <git-common-dir>/restaurant-tasks/state.sqlite (project-specific legacy directory retained). No ORM or shared access from orchestrator. Minimal tables: metadata (versions, observed target), tasks (current projection/revision), assignments (immutable identity + frozen definition and mode), evidence (immutable payloads/digests), transitions (append-only ordered audit), requests (requestId unique, operation + normalized payload and context digest, original response). Store simple structured values as JSON where useful, rather than normalizing every nested field. Current projection authoritative; not event sourcing.
++
++Use foreign keys, unique active assignment constraints for task and canonical workspace, transactional writers (BEGIN IMMEDIATE), bounded busy timeout and explicit rollback. All read/validate/write/idempotency steps for a mutation use one transaction. Check exact request replay first, before expectedRevision and mutable preconditions; same requestId with different canonical normalized operation/payload/repository/caller worktree identity rejects. Record successful mutation + response + history atomically. A rejected request with no commit need not be stored; retry only after observing appropriate preconditions. Idempotency receipts persist across assignments and restarts. Do not expire them in MVP. Compute monotonic revision per task across release/re-reserve. Scope and dependency checks inside the writer transaction. A Git failure other than definitive nonancestry must not be swallowed.
++
++Use full durability settings appropriate for local SQLite, no network filesystem; test crash-before/after-commit, lock contention and backup/restore with real SQLite. Do not read/copy live WAL database as a single file; use consistent backup API or offline backup. A single coordinator per project, plus SQLite request/assignment safeguards. The CLI is not authenticated and does not prevent a malicious local process from editing Git/DB; GitHub protections and human credential control are still required.
++
++## Error codes
++| Code | Meaning |
++|---|---|
++| NOT_INITIALIZED / MIGRATION_REQUIRED / ALREADY_INITIALIZED | storage not ready or already exists |
++| INVALID_ARGUMENT / INVALID_EVIDENCE / UNSUPPORTED_VERSION | malformed request/result/version |
++| TASK_NOT_FOUND / TASK_NOT_REFINED / INVALID_REGISTRY | missing/invalid definition |
++| DEPENDENCIES_NOT_COMPLETED / SCOPE_CONFLICT / SCOPE_VIOLATION | task eligibility or scope |
++| ALREADY_ASSIGNED / WORKTREE_BUSY / WORKTREE_DIRTY / INVALID_BASELINE | reservation/workspace |
++| ASSIGNMENT_MISMATCH / REVISION_CONFLICT / INVALID_TRANSITION / CANDIDATE_MISMATCH | obsolete or invalid change |
++| REVIEW_REQUIRED / HUMAN_AUTHORIZATION_REQUIRED / VALIDATION_STALE | an acceptance gate is not satisfied |
++| INTEGRATION_NOT_VERIFIED / TARGET_HISTORY_CHANGED / TARGET_CHANGED | target or integration inconsistency |
++| IDEMPOTENCY_CONFLICT | reused request with different semantics |
++| STORAGE_BUSY / STORAGE_ERROR / GIT_ERROR | operational problem |
++
++Only clearly transient conditions (e.g. STORAGE_BUSY) are retryable by default. Unknown errors fail closed. Reconcile on any ambiguous response. SCOPE_CONFLICT is normal scheduling feedback, not a functional block.
++
++## Migration
++Offline controlled cutover, never implicit on startup. Dry-run reads state.json and released.jsonl, target/registry and records; report malformed data, stale locks, target ancestry, active assignments, missing evidence and policy mappings. Require no active v1 CLI/agents; inspect all linked worktrees and any open PRs before applying. v1 old copies can still write JSON, so migrate only when all participants stop and have upgraded/retired old CLI versions. Back up original JSON/history unchanged. No auto-delete stale lock; human confirms no running old CLI.
++
++COMPLETED keeps legacy validated commit only if ancestry/dependencies hold, attestation marked LEGACY_ATTESTATION (do not invent review or test outcomes). If legacy evidence is insufficient for new policy, report explicitly for human reconciliation before admitting dependent automation; do not silently destroy completion. IN_PROGRESS/IMPLEMENTED/IN_REVIEW/BLOCKED preserve raw record and history; ambiguous approval, prior phase, owner, candidate, scope or PR require human mapping; never infer APPROVED or COMPLETED from text. Migrate only with explicit reconciled mapping for each active task (default hold BLOCKED), unique assignment IDs and initial monotonic revision. Legacy released history retained. Import in a SQLite transaction, validate before marking initialized; dry-run and repeated migration cannot overwrite live DB. Reject legacy CLI use by cutover procedure and v1.1 startup when migrationRequired. Record source digest and report. Rollback to v1 requires deliberate offline reconciliation of all new effects; never restore stale JSON over progressed v1.1 state.
++
++## Implemented transports and release preparation
++
++The normative implementation-specific transport, examples and replay behavior are in [MANUAL.md](MANUAL.md). Result mutations require `--execution-spec FILE`; human controls use `--evidence-bundle FILE` as specified there. Legacy reconciliation is not implemented: see [LEGACY-RECONCILIATION.md](LEGACY-RECONCILIATION.md). No inbox, worker controller, GitHub adapter, scheduler or check re-executor is provided. This overlay is inactive until separately authorized application.
+diff --git a/tools/tasks/cli.mjs b/tools/tasks/cli.mjs
+--- a/tools/tasks/cli.mjs
++++ b/tools/tasks/cli.mjs
+@@ -1,9 +1,6 @@
+-// v1 remains the default until coordinated cutover. No SQLite import on this path.
+-if (
+-    process.argv.slice(2).some((arg) => arg === '--development' || arg.startsWith('--development='))
+-) {
+-    const { runDevelopmentCli } = await import('./development-cli.mjs');
+-    await runDevelopmentCli();
+-} else {
+-    await import('./legacy-cli.mjs');
+-}
++// Install ONLY during separately authorized coordinated cutover.
++const args = process.argv.slice(2);
++const { runDevelopmentCli, runOperationalCli } = await import('./development-cli.mjs');
++if (args.some((arg) => arg === '--development' || arg.startsWith('--development=')))
++    await runDevelopmentCli(args);
++else await runOperationalCli(args);
