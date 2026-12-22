@@ -1,0 +1,145 @@
+{
+    "schemaVersion": 1,
+    "status": "INACTIVE_PENDING_REVIEW_AND_CUTOVER_AUTHORIZATION",
+    "baseCommit": "7a67c45fe80f331dd12d09fd5743be714033fa13",
+    "entries": [
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/AGENT-INTEGRATION.md",
+            "destination": ".agents/AGENT-INTEGRATION.md",
+            "previousDigest": "763a4a3d2dedfd598f791d4f06a03de83ac6cb606f19491d17885901562ffc90",
+            "preparedDigest": "84404956600232eec59fe623759766a57251dbed067fcf6a48e17de1bfbab062"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/GUARDRAILS.md",
+            "destination": ".agents/GUARDRAILS.md",
+            "previousDigest": "5566eece368bb3c6ed1f96537b267dac3e0e7c9dd0e9e1602f3b56a02ea6425c",
+            "preparedDigest": "f1f719c726d25badbf451fcad9731a36f5cd5b36a9f11ca75562c630f4934df5"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/SKILLS.md",
+            "destination": ".agents/SKILLS.md",
+            "previousDigest": "9f6e8f04bbccb07a65704ca1463fd04af8dabcac2b69fae543d15df9abf73a44",
+            "preparedDigest": "67441b7a2d9970c398355ea5471919bfe0e319074ebe83277a609f908b677518"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/WORKFLOWS.md",
+            "destination": ".agents/WORKFLOWS.md",
+            "previousDigest": "b18334a72114a2862519ce55f47f62af502c44456bd9ec28707d84c976b47835",
+            "preparedDigest": "2fc9afeed466868a785381948d21affb4640bbb4b2a5c26aa5b3b74351112bae"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/templates/HANDOFF.md",
+            "destination": ".agents/templates/HANDOFF.md",
+            "previousDigest": "0a4d8c537a06d4dd8dbedc65d2c29423d8a73d505ea7b01d60e86d5cd8524f3c",
+            "preparedDigest": "d3e4cf003ec4571fd9a3f58ac2f0a6fe2a4126a2c533f52e32671834c25e83a0"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/templates/REVIEW-REPORT.md",
+            "destination": ".agents/templates/REVIEW-REPORT.md",
+            "previousDigest": "2060d41fe759b0610fb226b6dfa0eeab124171e725451f359db32b85da5fb1d6",
+            "preparedDigest": "6a004fd91fda6394d632eb14af1672274612caa9ae7cdcf0c29fb6e8ff42cd37"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/templates/TASK.md",
+            "destination": ".agents/templates/TASK.md",
+            "previousDigest": "c6940d6a506ee8ef59ead0eb03feaf421944703e5bf723ac8b27ecf5f9063d4f",
+            "preparedDigest": "2680e0d69c15fff78bf1147c92d8418957bb33ed5bc57a4a6cd117c1284896a7"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/templates/VALIDATION-REPORT.md",
+            "destination": ".agents/templates/VALIDATION-REPORT.md",
+            "previousDigest": "e3473a1d9ba8f06c396372f9684340f3d2efc53cafd0fff6f2d9b0639c47e741",
+            "preparedDigest": "aca66048d341bd07e9a51dbb84cdbcd15d3a7c462651e4354252d66b0c4769d7"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/workflows/CORRECTION.md",
+            "destination": ".agents/workflows/CORRECTION.md",
+            "previousDigest": null,
+            "preparedDigest": "7087e23fd187346d6461cabaeacceee841e7fa3d5054e7f0b463217cf0c355a9"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/workflows/EXECUTION-PROTOCOL.md",
+            "destination": ".agents/workflows/EXECUTION-PROTOCOL.md",
+            "previousDigest": null,
+            "preparedDigest": "c0bbf8a154457c9a537c1b5d6de302f87b20ff6ac5e1c6ac24b4f6d7968a09ea"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/workflows/IMPLEMENTATION.md",
+            "destination": ".agents/workflows/IMPLEMENTATION.md",
+            "previousDigest": "01e8ec052e4fc094692c58535d0b3ac034b5ea78bca7bd419516c1a814e1269d",
+            "preparedDigest": "54fed969b153235fc7bcbe1390e4a8361c27a2790c7118ebbde5904e20148304"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/workflows/INTEGRATION-VALIDATION.md",
+            "destination": ".agents/workflows/INTEGRATION-VALIDATION.md",
+            "previousDigest": null,
+            "preparedDigest": "822f85c8a49c1d83ed7a1755157f5d5856a9465819f585dd3b5113a2a202b5a4"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/workflows/INTEGRATION.md",
+            "destination": ".agents/workflows/INTEGRATION.md",
+            "previousDigest": "ab141a2c25cef5511475dbb849150aa1463085bb80729b56f10370c927d8cdb0",
+            "preparedDigest": "7488b86604a16b7e26f62d2df6b11551155bac34c01f961a5c73c83371dc39d0"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/workflows/NEXT-TASK.md",
+            "destination": ".agents/workflows/NEXT-TASK.md",
+            "previousDigest": "f7e4fbb410a328317e7d8727a2ef9dbc55c253df8d99aa6f302bb72b86975414",
+            "preparedDigest": "51a83aee9c27e094e29200ea168b7f164c9acb5bae3270f91947e05864cbbfbe"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/workflows/PARALLEL-WORK.md",
+            "destination": ".agents/workflows/PARALLEL-WORK.md",
+            "previousDigest": "0e166268f22344d30cea5bf88697ed00d59b5802b6bb6545b335bfe303080250",
+            "preparedDigest": "114b6b3008d121a4ad3753429d11dd5737f63a2596b14b1a53403c1bfec0cf56"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/workflows/REVIEW.md",
+            "destination": ".agents/workflows/REVIEW.md",
+            "previousDigest": "de3bfe59300b19db64d8675ff8830c7b4f5e9829a88ec501e172516c4dc3eb76",
+            "preparedDigest": "4ea9f2ae34f4e6a1f953a77b1392fd03f2439cafd9c6c41816357b50ce1cfb76"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/.agents/workflows/TASK-LIFECYCLE.md",
+            "destination": ".agents/workflows/TASK-LIFECYCLE.md",
+            "previousDigest": "f1b61fac1eac0e3731a1c4bab43aa6348c0bc8ee80fa8cba3573b411667dd772",
+            "preparedDigest": "3dfd019e7eeb5bce9a75af6b05918314268e1c6b6eb397d8e42991136f7aa081"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/AGENTS.md",
+            "destination": "AGENTS.md",
+            "previousDigest": "bb17e9e67448b15c86624715a0f200083ba27078ad2b42de64cae09c88a5e4f7",
+            "preparedDigest": "5986da734bfbcb441563d7d23a61df250b6ae6539ebd4ed39889dd433994d271"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/docs/implementation/COORDINATION.md",
+            "destination": "docs/implementation/COORDINATION.md",
+            "previousDigest": "42868efa52c4c25323c06ecefe783a539054a699c776ecbad21bf30f609bf2d3",
+            "preparedDigest": "5dbbaa469c3f60daff80c3608d73a2d61979106370e20869d546fcf3aea0efb5"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/docs/implementation/harness-v1.1/EXECUTION-CONTRACT.md",
+            "destination": "docs/implementation/harness-v1.1/EXECUTION-CONTRACT.md",
+            "previousDigest": null,
+            "preparedDigest": "ea804a905efc0171336b24c9cdac871ca008db90d85a825377dd7c5b29e7bf7d"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/docs/implementation/harness-v1.1/HUMAN-INTERVENTION.md",
+            "destination": "docs/implementation/harness-v1.1/HUMAN-INTERVENTION.md",
+            "previousDigest": null,
+            "preparedDigest": "5473002a02c9dfc9532f8ea39e89810f190fc83d023c6732b186fcf026f0b0ed"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/docs/implementation/harness-v1.1/TASK-CLI.md",
+            "destination": "docs/implementation/harness-v1.1/TASK-CLI.md",
+            "previousDigest": null,
+            "preparedDigest": "1a6b6de90234a9d47b329f32ed6bf02f776d4415b0b636da33eea20b7d1e458a"
+        },
+        {
+            "source": "docs/implementation/harness-v1.1/prepared-overlay/tools/tasks/cli.mjs",
+            "destination": "tools/tasks/cli.mjs",
+            "previousDigest": "38d9548a8a3605a0b753adbc1560c6eb93c8c91bad9f3dc5804ed555cc6a1e0d",
+            "preparedDigest": "ce4113cc2ed98417a2d5ff3894eb56ce5c254dd65a830428bba827fc53e2dca0"
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+# Parallel work · Harness v1.1
+
+Read AGENTS.md, TASK-LIFECYCLE, EXECUTION-PROTOCOL and coordination docs. Inspect actual `git worktree list --porcelain`, branches, status and API 1.1 status/ready/history. A worktree listing is not assignment or cessation proof. Use explicit task IDs and atomic reservation; scopes exclude equal/ancestor/descendant conflicts. A ready list is global, not a set of mutually compatible reservations.
+
+Only independently eligible tasks with nonoverlapping scope may progress concurrently. Review migration/shared contracts and semantic interactions manually. Do not split a task's authority among workers, transfer an active orchestrated assignment to a human or start a replacement writer after an unknown stop. No automatic worktree/branch creation, reset, cleanup or merge. Preserve all unpublished work and independent review/validation snapshots. Requery after conflict or release; legacy reconciliation and validated completion, not text evidence, control dependents.

@@ -1,0 +1,715 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "common.schema.json",
+    "$defs": {
+        "sha": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "relativePath": {
+            "type": "string",
+            "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*[\\x00-\\x1f])(?!.*(?:^|/)(?:\\.|\\.\\.|\\.git)(?:/|$))(?!.*//).+[^/]$|^[a-zA-Z0-9_]$"
+        },
+        "actor": {
+            "type": "object",
+            "properties": {
+                "role": {
+                    "enum": [
+                        "IMPLEMENTER",
+                        "CORRECTOR",
+                        "REVIEWER",
+                        "VALIDATOR",
+                        "COORDINATOR",
+                        "HUMAN"
+                    ]
+                },
+                "id": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": ["role", "id"],
+            "additionalProperties": false
+        },
+        "humanAuthorization": {
+            "type": "object",
+            "properties": {
+                "interventionId": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "authorizedBy": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "const": "HUMAN"
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "authorizedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "Z$"
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+            "additionalProperties": false
+        },
+        "pullRequest": {
+            "type": "object",
+            "properties": {
+                "repository": {
+                    "type": "string",
+                    "pattern": "^[^/\\s]+/[^/\\s]+$"
+                },
+                "number": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "headRef": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "baseRef": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "headCommit": {
+                    "$ref": "common.schema.json#/$defs/sha"
+                },
+                "draft": {
+                    "type": "boolean"
+                }
+            },
+            "required": ["repository", "number", "headRef", "baseRef", "headCommit", "draft"],
+            "additionalProperties": false
+        },
+        "finding": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "severity": {
+                    "enum": ["BLOCKER", "HIGH", "MEDIUM", "LOW"]
+                },
+                "category": {
+                    "enum": [
+                        "CORRECTNESS",
+                        "ARCHITECTURE",
+                        "SECURITY",
+                        "TESTING",
+                        "RELIABILITY",
+                        "MAINTAINABILITY",
+                        "SCOPE",
+                        "DOCUMENTATION"
+                    ]
+                },
+                "location": {
+                    "anyOf": [
+                        {
+                            "type": "object",
+                            "properties": {
+                                "path": {
+                                    "$ref": "common.schema.json#/$defs/relativePath"
+                                },
+                                "line": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 1
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                }
+                            },
+                            "required": ["path", "line"],
+                            "additionalProperties": false
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "description": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "evidence": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "impact": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requiredAction": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "verification": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "status": {
+                    "enum": ["OPEN", "RESOLVED", "ACCEPTED", "SUPERSEDED"]
+                },
+                "supersededBy": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "waiverId": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "severity",
+                "category",
+                "location",
+                "description",
+                "evidence",
+                "impact",
+                "requiredAction",
+                "verification",
+                "status",
+                "supersededBy",
+                "waiverId"
+            ],
+            "additionalProperties": false
+        },
+        "waiver": {
+            "type": "object",
+            "properties": {
+                "waiverId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "candidateCommit": {
+                    "$ref": "common.schema.json#/$defs/sha"
+                },
+                "findingId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "reviewEvidenceId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "authorization": {
+                    "$ref": "common.schema.json#/$defs/humanAuthorization"
+                }
+            },
+            "required": [
+                "waiverId",
+                "candidateCommit",
+                "findingId",
+                "reviewEvidenceId",
+                "authorization"
+            ],
+            "additionalProperties": false
+        },
+        "block": {
+            "type": "object",
+            "properties": {
+                "reasonCode": {
+                    "enum": [
+                        "SPECIFICATION_AMBIGUOUS",
+                        "ARCHITECTURE_DECISION_REQUIRED",
+                        "SCOPE_EXTENSION_REQUIRED",
+                        "DESIGN_APPROVAL_REQUIRED",
+                        "DEPENDENCY_INVALIDATED",
+                        "REVIEW_DISPUTE",
+                        "CORRECTION_LIMIT_REACHED",
+                        "INTEGRATION_VALIDATION_FAILED",
+                        "UNEXPECTED_REPOSITORY_CHANGE",
+                        "MANUAL_INTERVENTION_REQUIRED"
+                    ]
+                },
+                "description": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requiresHuman": {
+                    "type": "boolean"
+                },
+                "resumeCondition": {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "paths": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "common.schema.json#/$defs/relativePath"
+                            },
+                            "minItems": 0
+                        }
+                    },
+                    "required": ["type", "description", "paths"],
+                    "additionalProperties": false
+                },
+                "interventionId": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "reasonCode",
+                "description",
+                "requiresHuman",
+                "resumeCondition",
+                "interventionId"
+            ],
+            "additionalProperties": false
+        },
+        "check": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "command": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "workingDirectory": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "commit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                },
+                "outcome": {
+                    "enum": ["PASSED", "FAILED", "SKIPPED", "NOT_APPLICABLE", "ERROR"]
+                },
+                "exitCode": {
+                    "anyOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "durationMs": {
+                    "anyOf": [
+                        {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "summary": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "artifactRefs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "common.schema.json#/$defs/relativePath"
+                    },
+                    "minItems": 0
+                },
+                "trust": {
+                    "enum": ["ATTESTED", "ARTIFACT_BACKED", "INDEPENDENTLY_VERIFIED"]
+                }
+            },
+            "required": [
+                "id",
+                "command",
+                "workingDirectory",
+                "commit",
+                "outcome",
+                "exitCode",
+                "durationMs",
+                "summary",
+                "artifactRefs",
+                "trust"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "outcome": {
+                                "const": "PASSED"
+                            },
+                            "command": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "exitCode": {
+                                "const": 0
+                            }
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "outcome": {
+                                "const": "FAILED"
+                            },
+                            "command": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "exitCode": {
+                                "type": "integer",
+                                "not": {
+                                    "const": 0
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "command": {
+                                "type": "null"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "exitCode": {
+                                "type": "null"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "criterion": {
+            "type": "object",
+            "properties": {
+                "criterionId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "status": {
+                    "enum": ["SATISFIED", "NOT_SATISFIED", "NOT_VERIFIED"]
+                },
+                "summary": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "implementationRefs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "common.schema.json#/$defs/relativePath"
+                    },
+                    "minItems": 0
+                },
+                "testRefs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "common.schema.json#/$defs/relativePath"
+                    },
+                    "minItems": 0
+                },
+                "checkRefs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "minItems": 0
+                }
+            },
+            "required": [
+                "criterionId",
+                "status",
+                "summary",
+                "implementationRefs",
+                "testRefs",
+                "checkRefs"
+            ],
+            "additionalProperties": false
+        },
+        "partialEffects": {
+            "type": "object",
+            "properties": {
+                "workspaceModified": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "commitsCreated": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                    },
+                    "minItems": 0
+                },
+                "remoteBranchPublished": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "pullRequest": {
+                    "anyOf": [
+                        {
+                            "type": "object",
+                            "properties": {
+                                "repository": {
+                                    "type": "string",
+                                    "pattern": "^[^/\\s]+/[^/\\s]+$"
+                                },
+                                "number": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                "headRef": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "baseRef": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "headCommit": {
+                                    "$ref": "common.schema.json#/$defs/sha"
+                                },
+                                "draft": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "required": [
+                                "repository",
+                                "number",
+                                "headRef",
+                                "baseRef",
+                                "headCommit",
+                                "draft"
+                            ],
+                            "additionalProperties": false
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "knownPaths": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "common.schema.json#/$defs/relativePath"
+                    },
+                    "minItems": 0
+                }
+            },
+            "required": [
+                "workspaceModified",
+                "commitsCreated",
+                "remoteBranchPublished",
+                "pullRequest",
+                "knownPaths"
+            ],
+            "additionalProperties": false
+        },
+        "integration": {
+            "type": "object",
+            "properties": {
+                "method": {
+                    "const": "MERGE_COMMIT"
+                },
+                "mergeCommit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                },
+                "targetRef": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "pullRequestNumber": {
+                    "anyOf": [
+                        {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "mergedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "Z$"
+                },
+                "humanAuthorization": {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "authorizedBy": {
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "const": "HUMAN"
+                                },
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": ["role", "id"],
+                            "additionalProperties": false
+                        },
+                        "authorizedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+                    "additionalProperties": false
+                }
+            },
+            "required": [
+                "method",
+                "mergeCommit",
+                "targetRef",
+                "pullRequestNumber",
+                "mergedAt",
+                "humanAuthorization"
+            ],
+            "additionalProperties": false
+        },
+        "requirement": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "required": {
+                    "type": "boolean"
+                },
+                "commandKind": {
+                    "enum": ["EXECUTABLE", "ASSESSMENT"]
+                },
+                "allowNotApplicable": {
+                    "type": "boolean"
+                },
+                "applicabilityProofRule": {
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "description": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": [
+                "id",
+                "required",
+                "commandKind",
+                "allowNotApplicable",
+                "applicabilityProofRule",
+                "description"
+            ],
+            "additionalProperties": false
+        }
+    }
+}

@@ -1,0 +1,2049 @@
+{
+    "proposalVersion": 1,
+    "approval": "PENDING_EXPLICIT_HUMAN_REVIEW",
+    "runtimeDestination": "docs/implementation/harness-v1.1/validation-policy.json",
+    "activation": "INACTIVE FINAL CANDIDATE FOR HUMAN APPROVAL: extract only policy after approval of exact envelope digest, proposed bindings, repository identity, UX applicability and observation ref. Proposed task mappings remain excluded/ineligible until separately resolved. Not installed.",
+    "trustedRepositoryIdentity": {
+        "value": "efuentesamin/restaurant-assistant",
+        "source": "Inspected local origin URL; no GitHub access or ownership authentication",
+        "approval": "PENDING"
+    },
+    "policy": {
+        "schemaVersion": 1,
+        "status": "APPROVED",
+        "pullRequestRepository": "efuentesamin/restaurant-assistant",
+        "profiles": {
+            "F01-T01": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "F01-T01.behavior",
+                    "F01-T01.task-harness.lint",
+                    "F01-T01.workspace.typecheck",
+                    "F01-T01.workspace.build",
+                    "F01-T01.task-harness.test"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "F01-T01.behavior",
+                    "independent-review",
+                    "F01-T01.task-harness.lint",
+                    "F01-T01.workspace.typecheck",
+                    "F01-T01.workspace.build",
+                    "F01-T01.task-harness.test"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "F01-T01.behavior",
+                    "integrated-interactions",
+                    "F01-T01.task-harness.lint",
+                    "F01-T01.workspace.typecheck",
+                    "F01-T01.workspace.build",
+                    "F01-T01.task-harness.test"
+                ]
+            },
+            "F01-T02": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-kernel.lint",
+                    "project.shared-kernel.typecheck",
+                    "project.shared-kernel.build",
+                    "project.shared-kernel.test",
+                    "F01-T02.behavior"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-kernel.lint",
+                    "project.shared-kernel.typecheck",
+                    "project.shared-kernel.build",
+                    "project.shared-kernel.test",
+                    "F01-T02.behavior",
+                    "independent-review"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-kernel.lint",
+                    "project.shared-kernel.typecheck",
+                    "project.shared-kernel.build",
+                    "project.shared-kernel.test",
+                    "F01-T02.behavior",
+                    "integrated-interactions"
+                ]
+            },
+            "F01-T03": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test",
+                    "F01-T03.behavior"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test",
+                    "F01-T03.behavior",
+                    "independent-review"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test",
+                    "F01-T03.behavior",
+                    "integrated-interactions"
+                ]
+            },
+            "F01-T04": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test",
+                    "F01-T04.behavior"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test",
+                    "F01-T04.behavior",
+                    "independent-review"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test",
+                    "F01-T04.behavior",
+                    "integrated-interactions"
+                ]
+            },
+            "F01-T05": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test",
+                    "F01-T05.behavior",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test",
+                    "F01-T05.behavior",
+                    "independent-review",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test",
+                    "F01-T05.behavior",
+                    "integrated-interactions",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test"
+                ]
+            },
+            "F01-T06": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test",
+                    "F01-T06.behavior",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test",
+                    "F01-T06.behavior",
+                    "independent-review",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test",
+                    "F01-T06.behavior",
+                    "integrated-interactions",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test"
+                ]
+            },
+            "F01-T07": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test",
+                    "F01-T07.behavior",
+                    "project.shared-kernel.lint",
+                    "project.shared-kernel.typecheck",
+                    "project.shared-kernel.build",
+                    "project.shared-kernel.test"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test",
+                    "F01-T07.behavior",
+                    "independent-review",
+                    "project.shared-kernel.lint",
+                    "project.shared-kernel.typecheck",
+                    "project.shared-kernel.build",
+                    "project.shared-kernel.test"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-application.lint",
+                    "project.shared-application.typecheck",
+                    "project.shared-application.build",
+                    "project.shared-application.test",
+                    "F01-T07.behavior",
+                    "integrated-interactions",
+                    "project.shared-kernel.lint",
+                    "project.shared-kernel.typecheck",
+                    "project.shared-kernel.build",
+                    "project.shared-kernel.test"
+                ]
+            },
+            "F01-T08": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-messaging.lint",
+                    "project.shared-messaging.typecheck",
+                    "project.shared-messaging.build",
+                    "project.shared-messaging.test",
+                    "F01-T08.behavior",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-messaging.lint",
+                    "project.shared-messaging.typecheck",
+                    "project.shared-messaging.build",
+                    "project.shared-messaging.test",
+                    "F01-T08.behavior",
+                    "independent-review",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.shared-messaging.lint",
+                    "project.shared-messaging.typecheck",
+                    "project.shared-messaging.build",
+                    "project.shared-messaging.test",
+                    "F01-T08.behavior",
+                    "integrated-interactions",
+                    "project.shared-persistence.lint",
+                    "project.shared-persistence.typecheck",
+                    "project.shared-persistence.build",
+                    "project.shared-persistence.test"
+                ]
+            },
+            "F01-T09": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.worker.lint",
+                    "project.worker.typecheck",
+                    "project.worker.build",
+                    "project.worker.test",
+                    "F01-T09.behavior",
+                    "project.shared-messaging.lint",
+                    "project.shared-messaging.typecheck",
+                    "project.shared-messaging.build",
+                    "project.shared-messaging.test"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.worker.lint",
+                    "project.worker.typecheck",
+                    "project.worker.build",
+                    "project.worker.test",
+                    "F01-T09.behavior",
+                    "independent-review",
+                    "project.shared-messaging.lint",
+                    "project.shared-messaging.typecheck",
+                    "project.shared-messaging.build",
+                    "project.shared-messaging.test"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.worker.lint",
+                    "project.worker.typecheck",
+                    "project.worker.build",
+                    "project.worker.test",
+                    "F01-T09.behavior",
+                    "integrated-interactions",
+                    "project.shared-messaging.lint",
+                    "project.shared-messaging.typecheck",
+                    "project.shared-messaging.build",
+                    "project.shared-messaging.test"
+                ]
+            },
+            "F01-T10": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.core-api.lint",
+                    "project.core-api.typecheck",
+                    "project.core-api.build",
+                    "project.core-api.test",
+                    "F01-T10.behavior"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.core-api.lint",
+                    "project.core-api.typecheck",
+                    "project.core-api.build",
+                    "project.core-api.test",
+                    "F01-T10.behavior",
+                    "independent-review"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "configured-checks",
+                    "project.core-api.lint",
+                    "project.core-api.typecheck",
+                    "project.core-api.build",
+                    "project.core-api.test",
+                    "F01-T10.behavior",
+                    "integrated-interactions"
+                ]
+            },
+            "UX-T01": {
+                "implementation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "UX-T01.configured-checks",
+                    "UX-T01.behavior"
+                ],
+                "review": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "UX-T01.configured-checks",
+                    "UX-T01.behavior",
+                    "independent-review"
+                ],
+                "integrationValidation": [
+                    "architecture",
+                    "boundaries",
+                    "harness",
+                    "format",
+                    "UX-T01.configured-checks",
+                    "UX-T01.behavior",
+                    "integrated-interactions"
+                ]
+            }
+        },
+        "checks": {
+            "architecture": {
+                "id": "architecture",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "bun run architecture:check",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Static architecture, not semantic proof"
+            },
+            "boundaries": {
+                "id": "boundaries",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run architecture-guards:test --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Executable positive/negative import boundaries"
+            },
+            "harness": {
+                "id": "harness",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "bun run harness:check",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Canonical paths and skills; not native provider discovery"
+            },
+            "format": {
+                "id": "format",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "bun run format:check",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Configured formatter; Markdown exclusions require document review"
+            },
+            "configured-checks": {
+                "id": "configured-checks",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx affected -t lint typecheck test build --base={baseline} --head={commit} --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Archive identifiable executed targets/projects; zero affected cannot pass; dedicated nonempty mandatory task tests remain separate."
+            },
+            "independent-review": {
+                "id": "independent-review",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Independent source-pinned technical review only; cannot supply human visual authorization."
+            },
+            "integrated-interactions": {
+                "id": "integrated-interactions",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Independent current-target assessment; legacy audit compares from first-parent repository root, NOT an invented implementation baseline."
+            },
+            "F01-T01.behavior": {
+                "id": "F01-T01.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Assess every full source anchor and task-specific tests, including real PG18/RLS/UoW/Redis semantics where required; generic scaffold tests do not substitute"
+            },
+            "project.shared-kernel.lint": {
+                "id": "project.shared-kernel.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-kernel:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-kernel:lint; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-kernel.typecheck": {
+                "id": "project.shared-kernel.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-kernel:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-kernel:typecheck; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-kernel.build": {
+                "id": "project.shared-kernel.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-kernel:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-kernel:build; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-kernel.test": {
+                "id": "project.shared-kernel.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-kernel:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-kernel:test; execute actual configured target and archive identifiable positive nonempty machine-readable test evidence. Proposed binding, not yet approved. Preserve actual positive JSON outputFile outside source worktrees and attach its digest as immutable result artifact; missing/empty suite cannot count."
+            },
+            "F01-T02.behavior": {
+                "id": "F01-T02.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Assess every full source anchor and task-specific tests, including real PG18/RLS/UoW/Redis semantics where required; generic scaffold tests do not substitute"
+            },
+            "project.shared-application.lint": {
+                "id": "project.shared-application.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-application:lint; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-application.typecheck": {
+                "id": "project.shared-application.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-application:typecheck; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-application.build": {
+                "id": "project.shared-application.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-application:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-application:build; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-application.test": {
+                "id": "project.shared-application.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-application:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-application:test; execute actual configured target and archive identifiable positive nonempty machine-readable test evidence. Proposed binding, not yet approved. Preserve actual positive JSON outputFile outside source worktrees and attach its digest as immutable result artifact; missing/empty suite cannot count."
+            },
+            "F01-T03.behavior": {
+                "id": "F01-T03.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Assess every full source anchor and task-specific tests, including real PG18/RLS/UoW/Redis semantics where required; generic scaffold tests do not substitute"
+            },
+            "project.shared-persistence.lint": {
+                "id": "project.shared-persistence.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-persistence:lint; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-persistence.typecheck": {
+                "id": "project.shared-persistence.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-persistence:typecheck; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-persistence.build": {
+                "id": "project.shared-persistence.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-persistence:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-persistence:build; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-persistence.test": {
+                "id": "project.shared-persistence.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-persistence:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-persistence:test; execute actual configured target and archive identifiable positive nonempty machine-readable test evidence. Proposed binding, not yet approved. Preserve actual positive JSON outputFile outside source worktrees and attach its digest as immutable result artifact; missing/empty suite cannot count."
+            },
+            "F01-T04.behavior": {
+                "id": "F01-T04.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Assess every full source anchor and task-specific tests, including real PG18/RLS/UoW/Redis semantics where required; generic scaffold tests do not substitute"
+            },
+            "F01-T05.behavior": {
+                "id": "F01-T05.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Assess every full source anchor and task-specific tests, including real PG18/RLS/UoW/Redis semantics where required; generic scaffold tests do not substitute"
+            },
+            "F01-T06.behavior": {
+                "id": "F01-T06.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Assess every full source anchor and task-specific tests, including real PG18/RLS/UoW/Redis semantics where required; generic scaffold tests do not substitute"
+            },
+            "F01-T07.behavior": {
+                "id": "F01-T07.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Assess every full source anchor and task-specific tests, including real PG18/RLS/UoW/Redis semantics where required; generic scaffold tests do not substitute"
+            },
+            "project.shared-messaging.lint": {
+                "id": "project.shared-messaging.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-messaging:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-messaging:lint; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-messaging.typecheck": {
+                "id": "project.shared-messaging.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-messaging:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-messaging:typecheck; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-messaging.build": {
+                "id": "project.shared-messaging.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/shared-messaging:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-messaging:build; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.shared-messaging.test": {
+                "id": "project.shared-messaging.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/shared-messaging:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/shared-messaging:test; execute actual configured target and archive identifiable positive nonempty machine-readable test evidence. Proposed binding, not yet approved. Preserve actual positive JSON outputFile outside source worktrees and attach its digest as immutable result artifact; missing/empty suite cannot count."
+            },
+            "F01-T08.behavior": {
+                "id": "F01-T08.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Assess every full source anchor and task-specific tests, including real PG18/RLS/UoW/Redis semantics where required; generic scaffold tests do not substitute"
+            },
+            "project.worker.lint": {
+                "id": "project.worker.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/worker:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/worker:lint; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.worker.typecheck": {
+                "id": "project.worker.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/worker:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/worker:typecheck; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.worker.build": {
+                "id": "project.worker.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/worker:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/worker:build; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.worker.test": {
+                "id": "project.worker.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/worker:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/worker:test; execute actual configured target and archive identifiable positive nonempty machine-readable test evidence. Proposed binding, not yet approved. Preserve actual positive JSON outputFile outside source worktrees and attach its digest as immutable result artifact; missing/empty suite cannot count."
+            },
+            "F01-T09.behavior": {
+                "id": "F01-T09.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Assess every full source anchor and task-specific tests, including real PG18/RLS/UoW/Redis semantics where required; generic scaffold tests do not substitute"
+            },
+            "project.core-api.lint": {
+                "id": "project.core-api.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/core-api:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/core-api:lint; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.core-api.typecheck": {
+                "id": "project.core-api.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/core-api:typecheck --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/core-api:typecheck; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.core-api.build": {
+                "id": "project.core-api.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run @project/core-api:build --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/core-api:build; execute actual configured target and archive identifiable nonempty command evidence. Proposed binding, not yet approved."
+            },
+            "project.core-api.test": {
+                "id": "project.core-api.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run @project/core-api:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Mandatory final-candidate @project/core-api:test; execute actual configured target and archive identifiable positive nonempty machine-readable test evidence. Proposed binding, not yet approved. Preserve actual positive JSON outputFile outside source worktrees and attach its digest as immutable result artifact; missing/empty suite cannot count."
+            },
+            "F01-T10.behavior": {
+                "id": "F01-T10.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Assess every full source anchor and task-specific tests, including real PG18/RLS/UoW/Redis semantics where required; generic scaffold tests do not substitute"
+            },
+            "UX-T01.behavior": {
+                "id": "UX-T01.behavior",
+                "required": true,
+                "commandKind": "ASSESSMENT",
+                "command": null,
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Independent technical UX assessment of exact target navigation, layouts, keyboard and contrast; does NOT attest human visual approval."
+            },
+            "F01-T01.task-harness.lint": {
+                "id": "F01-T01.task-harness.lint",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run task-harness:lint --skip-nx-cache",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed task-harness:lint; mandatory on final candidate; successful command report required; approve target before reservation."
+            },
+            "F01-T01.task-harness.test": {
+                "id": "F01-T01.task-harness.test",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "umask 077 && d=$(mktemp -d) && NX_DAEMON=false bunx nx run task-harness:test --skip-nx-cache --run --passWithNoTests=false --reporter=json --outputFile=\"$d/result.json\" && node --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.argv[1],\"utf8\")); if(r.success!==true || !(r.numPassedTests>0) || r.numFailedTests!==0 || r.numPendingTests!==0) process.exit(1);' \"$d/result.json\"",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Proposed task-harness:test; mandatory on final candidate; nonempty machine-readable test report required; approve target before reservation. Preserve actual positive JSON outputFile outside source worktrees and attach its digest as immutable result artifact; missing/empty suite cannot count."
+            },
+            "F01-T01.workspace.typecheck": {
+                "id": "F01-T01.workspace.typecheck",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run-many -t typecheck --skip-nx-cache --output-style=static",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Required repository-wide configured Nx typecheck targets, not task-harness:typecheck (which does not exist). Archive actual nonempty executed-project/target output; this is not a claim that the harness itself has a typecheck target."
+            },
+            "F01-T01.workspace.build": {
+                "id": "F01-T01.workspace.build",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx run-many -t build --skip-nx-cache --output-style=static",
+                "allowNotApplicable": false,
+                "applicabilityProofRule": null,
+                "description": "Required repository-wide configured Nx build targets, not task-harness:build (which does not exist). Archive actual nonempty executed-project/target output; this is not a claim that the harness itself has a build target."
+            },
+            "UX-T01.configured-checks": {
+                "id": "UX-T01.configured-checks",
+                "required": true,
+                "commandKind": "EXECUTABLE",
+                "command": "NX_DAEMON=false bunx nx affected -t lint typecheck test build --base={baseline} --head={commit} --skip-nx-cache --output-style=static",
+                "allowNotApplicable": true,
+                "applicabilityProofRule": "NO_AFFECTED_PROJECTS",
+                "description": "Documentation-only UX-T01: execute affected checks when projects exist. Only exact commit/base Nx NO_AFFECTED_PROJECTS inventory proof permits N/A; mandatory independent technical and human visual approvals remain. Never applicable to code changes. Static output identifies executed Nx projects/targets for independent archiving."
+            }
+        },
+        "specDigests": {
+            "F01-T01": "19c5549142b418e50edade5b716f7096efdef3bc21fa1bbbfdc52f62520ad7c0",
+            "F01-T02": "b794048071782f0158fe1cc41cb634fbc5b5f55d7114c8ebcfe9173a4b2995fc",
+            "F01-T03": "bd7dce53bba6abea8f54b11b60dbf6ece67a80db33867833ce6ed827f8fba3b3",
+            "F01-T04": "46fbdf0e0c19b3415c54fb0fe063adcd681afd14963c8bb92c82f4f2b7b846e0",
+            "F01-T05": "3fb9f37ec2e4977ba3c5d39e787ac495f1b42b970b48220d4572a2cb010b159e",
+            "F01-T06": "b922336ee6a7caa18075e5cb40e7706c62ffb628722a3b6b6eb7af076cb7d672",
+            "F01-T07": "8601e8a5a2e199f792d5f78307d86a0bd8b4e65884f9a6d2c3b2ffe64227d977",
+            "F01-T08": "1e2e59776a52096f510037ee47eaed47087960ba04662b0aeca5c559db825a40",
+            "F01-T09": "70963af769fb45a6b20e49eb11ca79876a0ff904591483c3bc4a5aaaa50098a0",
+            "F01-T10": "1a4cf507ff8152cbfb2716481455778ff08de67ff30a64fec877e7e49d5332d3",
+            "UX-T01": "4a158dd86dd903b41e7217470e59af5758b583704d07c0f83510f54742cded81"
+        },
+        "criteria": {
+            "F01-T01": [
+                {
+                    "id": "F01-T01.AC-01",
+                    "description": "Existing app targets inventoried and baseline failures reported",
+                    "required": true,
+                    "reference": "- Existing app targets inventoried and baseline failures reported"
+                },
+                {
+                    "id": "F01-T01.AC-02",
+                    "description": "Allowed and forbidden imports tested with actual configuration",
+                    "required": true,
+                    "reference": "- Allowed and forbidden imports tested with actual configuration"
+                },
+                {
+                    "id": "F01-T01.AC-03",
+                    "description": "Harness and architecture checks runnable; no weakened rules",
+                    "required": true,
+                    "reference": "- Harness and architecture checks runnable; no weakened rules"
+                },
+                {
+                    "id": "F01-T01.AC-VALIDATION",
+                    "description": "Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks.",
+                    "required": true,
+                    "reference": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+                }
+            ],
+            "F01-T02": [
+                {
+                    "id": "F01-T02.AC-01",
+                    "description": "Domain events immutable and recorded in order",
+                    "required": true,
+                    "reference": "- Domain events immutable and recorded in order"
+                },
+                {
+                    "id": "F01-T02.AC-02",
+                    "description": "UUIDv7 format and clock injection tested",
+                    "required": true,
+                    "reference": "- UUIDv7 format and clock injection tested"
+                },
+                {
+                    "id": "F01-T02.AC-03",
+                    "description": "No infrastructure imports; public entrypoint and Nx tags verified",
+                    "required": true,
+                    "reference": "- No infrastructure imports; public entrypoint and Nx tags verified"
+                },
+                {
+                    "id": "F01-T02.AC-VALIDATION",
+                    "description": "Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks.",
+                    "required": true,
+                    "reference": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+                }
+            ],
+            "F01-T03": [
+                {
+                    "id": "F01-T03.AC-01",
+                    "description": "Missing and duplicate handlers rejected",
+                    "required": true,
+                    "reference": "- Missing and duplicate handlers rejected"
+                },
+                {
+                    "id": "F01-T03.AC-02",
+                    "description": "Typed results and errors propagated",
+                    "required": true,
+                    "reference": "- Typed results and errors propagated"
+                },
+                {
+                    "id": "F01-T03.AC-03",
+                    "description": "Command and query dispatch tests; no cross-context transaction",
+                    "required": true,
+                    "reference": "- Command and query dispatch tests; no cross-context transaction"
+                },
+                {
+                    "id": "F01-T03.AC-VALIDATION",
+                    "description": "Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks.",
+                    "required": true,
+                    "reference": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+                }
+            ],
+            "F01-T04": [
+                {
+                    "id": "F01-T04.AC-01",
+                    "description": "Real PostgreSQL 18 connection and migration fixture",
+                    "required": true,
+                    "reference": "- Real PostgreSQL 18 connection and migration fixture"
+                },
+                {
+                    "id": "F01-T04.AC-02",
+                    "description": "Pool cleanup and configuration failure tested",
+                    "required": true,
+                    "reference": "- Pool cleanup and configuration failure tested"
+                },
+                {
+                    "id": "F01-T04.AC-03",
+                    "description": "No secrets or production service configuration",
+                    "required": true,
+                    "reference": "- No secrets or production service configuration"
+                },
+                {
+                    "id": "F01-T04.AC-VALIDATION",
+                    "description": "Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks.",
+                    "required": true,
+                    "reference": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+                }
+            ],
+            "F01-T05": [
+                {
+                    "id": "F01-T05.AC-01",
+                    "description": "Real PG commit and rollback including caught nested failure",
+                    "required": true,
+                    "reference": "- Real PG commit and rollback including caught nested failure"
+                },
+                {
+                    "id": "F01-T05.AC-02",
+                    "description": "Concurrent ALS scopes isolated; identity map per scope",
+                    "required": true,
+                    "reference": "- Concurrent ALS scopes isolated; identity map per scope"
+                },
+                {
+                    "id": "F01-T05.AC-03",
+                    "description": "CAS conflict and flush failure rollback",
+                    "required": true,
+                    "reference": "- CAS conflict and flush failure rollback"
+                },
+                {
+                    "id": "F01-T05.AC-04",
+                    "description": "No implicit flush or external I/O",
+                    "required": true,
+                    "reference": "- No implicit flush or external I/O"
+                },
+                {
+                    "id": "F01-T05.AC-VALIDATION",
+                    "description": "Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks.",
+                    "required": true,
+                    "reference": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+                }
+            ],
+            "F01-T06": [
+                {
+                    "id": "F01-T06.AC-01",
+                    "description": "Cross-tenant reads and writes rejected in real PG",
+                    "required": true,
+                    "reference": "- Cross-tenant reads and writes rejected in real PG"
+                },
+                {
+                    "id": "F01-T06.AC-02",
+                    "description": "Missing scope fails closed",
+                    "required": true,
+                    "reference": "- Missing scope fails closed"
+                },
+                {
+                    "id": "F01-T06.AC-03",
+                    "description": "Pool reuse after commit and rollback leaks no scope",
+                    "required": true,
+                    "reference": "- Pool reuse after commit and rollback leaks no scope"
+                },
+                {
+                    "id": "F01-T06.AC-04",
+                    "description": "Privileged discovery explicit and restricted",
+                    "required": true,
+                    "reference": "- Privileged discovery explicit and restricted"
+                },
+                {
+                    "id": "F01-T06.AC-VALIDATION",
+                    "description": "Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks.",
+                    "required": true,
+                    "reference": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+                }
+            ],
+            "F01-T07": [
+                {
+                    "id": "F01-T07.AC-01",
+                    "description": "Events emitted by handlers drained in order",
+                    "required": true,
+                    "reference": "- Events emitted by handlers drained in order"
+                },
+                {
+                    "id": "F01-T07.AC-02",
+                    "description": "Failure and cycle limit rollback",
+                    "required": true,
+                    "reference": "- Failure and cycle limit rollback"
+                },
+                {
+                    "id": "F01-T07.AC-03",
+                    "description": "No events leaked after rollback",
+                    "required": true,
+                    "reference": "- No events leaked after rollback"
+                },
+                {
+                    "id": "F01-T07.AC-VALIDATION",
+                    "description": "Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks.",
+                    "required": true,
+                    "reference": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+                }
+            ],
+            "F01-T08": [
+                {
+                    "id": "F01-T08.AC-01",
+                    "description": "Real PG business write and outbox atomic",
+                    "required": true,
+                    "reference": "- Real PG business write and outbox atomic"
+                },
+                {
+                    "id": "F01-T08.AC-02",
+                    "description": "Duplicate consumer delivery applies business effect once",
+                    "required": true,
+                    "reference": "- Duplicate consumer delivery applies business effect once"
+                },
+                {
+                    "id": "F01-T08.AC-03",
+                    "description": "Envelope version and scope validated",
+                    "required": true,
+                    "reference": "- Envelope version and scope validated"
+                },
+                {
+                    "id": "F01-T08.AC-04",
+                    "description": "Rollback leaves no false acknowledgement",
+                    "required": true,
+                    "reference": "- Rollback leaves no false acknowledgement"
+                },
+                {
+                    "id": "F01-T08.AC-VALIDATION",
+                    "description": "Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks.",
+                    "required": true,
+                    "reference": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+                }
+            ],
+            "F01-T09": [
+                {
+                    "id": "F01-T09.AC-01",
+                    "description": "Independent subscriber delivery and duplicate jobs tested",
+                    "required": true,
+                    "reference": "- Independent subscriber delivery and duplicate jobs tested"
+                },
+                {
+                    "id": "F01-T09.AC-02",
+                    "description": "Redis loss recovery from PG durable state",
+                    "required": true,
+                    "reference": "- Redis loss recovery from PG durable state"
+                },
+                {
+                    "id": "F01-T09.AC-03",
+                    "description": "Eight attempts with documented backoff and jitter; dead-letter/redrive tested",
+                    "required": true,
+                    "reference": "- Eight attempts with documented backoff and jitter; dead-letter/redrive tested"
+                },
+                {
+                    "id": "F01-T09.AC-04",
+                    "description": "No Redis I/O in business transaction",
+                    "required": true,
+                    "reference": "- No Redis I/O in business transaction"
+                },
+                {
+                    "id": "F01-T09.AC-VALIDATION",
+                    "description": "Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks.",
+                    "required": true,
+                    "reference": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+                }
+            ],
+            "F01-T10": [
+                {
+                    "id": "F01-T10.AC-01",
+                    "description": "Supertest validates errors and malformed input",
+                    "required": true,
+                    "reference": "- Supertest validates errors and malformed input"
+                },
+                {
+                    "id": "F01-T10.AC-02",
+                    "description": "No untrusted tenant header accepted as authority",
+                    "required": true,
+                    "reference": "- No untrusted tenant header accepted as authority"
+                },
+                {
+                    "id": "F01-T10.AC-03",
+                    "description": "Logs redact credentials; startup fails on invalid config",
+                    "required": true,
+                    "reference": "- Logs redact credentials; startup fails on invalid config"
+                },
+                {
+                    "id": "F01-T10.AC-VALIDATION",
+                    "description": "Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks.",
+                    "required": true,
+                    "reference": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+                }
+            ],
+            "UX-T01": [
+                {
+                    "id": "UX-T01.AC-01",
+                    "description": "Technical UX: both portal navigation proposals, narrow/desktop layouts, keyboard and contrast; verify current exact target artifacts independently.",
+                    "required": true,
+                    "reference": "Acceptance: both portal navigation proposals, narrow and desktop layouts, keyboard and contrast considerations, approved reference under docs/design/."
+                },
+                {
+                    "id": "UX-T01.AC-VISUAL",
+                    "description": "Human approval of exact current target visual reference under docs/design/; separate from technical review, required before integration/reconciliation.",
+                    "required": true,
+                    "requiredPhases": [
+                        "integrationValidation"
+                    ],
+                    "reference": "Acceptance: both portal navigation proposals, narrow and desktop layouts, keyboard and contrast considerations, approved reference under docs/design/."
+                }
+            ]
+        },
+        "tasks": {
+            "F01-T01": {
+                "profiles": [
+                    "F01-T01"
+                ],
+                "visualApprovalRequired": false
+            },
+            "UX-T01": {
+                "profiles": [
+                    "UX-T01"
+                ],
+                "visualApprovalRequired": true
+            }
+        }
+    },
+    "sourceAnchors": {
+        "F01-T01": [
+            {
+                "criterionId": "F01-T01.AC-01",
+                "path": "docs/implementation/tasks/F01/F01-T01.md",
+                "lineStart": 14,
+                "lineEnd": 14,
+                "fullText": "- Existing app targets inventoried and baseline failures reported"
+            },
+            {
+                "criterionId": "F01-T01.AC-02",
+                "path": "docs/implementation/tasks/F01/F01-T01.md",
+                "lineStart": 15,
+                "lineEnd": 15,
+                "fullText": "- Allowed and forbidden imports tested with actual configuration"
+            },
+            {
+                "criterionId": "F01-T01.AC-03",
+                "path": "docs/implementation/tasks/F01/F01-T01.md",
+                "lineStart": 16,
+                "lineEnd": 16,
+                "fullText": "- Harness and architecture checks runnable; no weakened rules"
+            },
+            {
+                "criterionId": "F01-T01.AC-VALIDATION",
+                "path": "docs/implementation/tasks/F01/F01-T01.md",
+                "lineStart": 17,
+                "lineEnd": 17,
+                "fullText": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+            }
+        ],
+        "F01-T02": [
+            {
+                "criterionId": "F01-T02.AC-01",
+                "path": "docs/implementation/tasks/F01/F01-T02.md",
+                "lineStart": 14,
+                "lineEnd": 14,
+                "fullText": "- Domain events immutable and recorded in order"
+            },
+            {
+                "criterionId": "F01-T02.AC-02",
+                "path": "docs/implementation/tasks/F01/F01-T02.md",
+                "lineStart": 15,
+                "lineEnd": 15,
+                "fullText": "- UUIDv7 format and clock injection tested"
+            },
+            {
+                "criterionId": "F01-T02.AC-03",
+                "path": "docs/implementation/tasks/F01/F01-T02.md",
+                "lineStart": 16,
+                "lineEnd": 16,
+                "fullText": "- No infrastructure imports; public entrypoint and Nx tags verified"
+            },
+            {
+                "criterionId": "F01-T02.AC-VALIDATION",
+                "path": "docs/implementation/tasks/F01/F01-T02.md",
+                "lineStart": 17,
+                "lineEnd": 17,
+                "fullText": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+            }
+        ],
+        "F01-T03": [
+            {
+                "criterionId": "F01-T03.AC-01",
+                "path": "docs/implementation/tasks/F01/F01-T03.md",
+                "lineStart": 14,
+                "lineEnd": 14,
+                "fullText": "- Missing and duplicate handlers rejected"
+            },
+            {
+                "criterionId": "F01-T03.AC-02",
+                "path": "docs/implementation/tasks/F01/F01-T03.md",
+                "lineStart": 15,
+                "lineEnd": 15,
+                "fullText": "- Typed results and errors propagated"
+            },
+            {
+                "criterionId": "F01-T03.AC-03",
+                "path": "docs/implementation/tasks/F01/F01-T03.md",
+                "lineStart": 16,
+                "lineEnd": 16,
+                "fullText": "- Command and query dispatch tests; no cross-context transaction"
+            },
+            {
+                "criterionId": "F01-T03.AC-VALIDATION",
+                "path": "docs/implementation/tasks/F01/F01-T03.md",
+                "lineStart": 17,
+                "lineEnd": 17,
+                "fullText": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+            }
+        ],
+        "F01-T04": [
+            {
+                "criterionId": "F01-T04.AC-01",
+                "path": "docs/implementation/tasks/F01/F01-T04.md",
+                "lineStart": 14,
+                "lineEnd": 14,
+                "fullText": "- Real PostgreSQL 18 connection and migration fixture"
+            },
+            {
+                "criterionId": "F01-T04.AC-02",
+                "path": "docs/implementation/tasks/F01/F01-T04.md",
+                "lineStart": 15,
+                "lineEnd": 15,
+                "fullText": "- Pool cleanup and configuration failure tested"
+            },
+            {
+                "criterionId": "F01-T04.AC-03",
+                "path": "docs/implementation/tasks/F01/F01-T04.md",
+                "lineStart": 16,
+                "lineEnd": 16,
+                "fullText": "- No secrets or production service configuration"
+            },
+            {
+                "criterionId": "F01-T04.AC-VALIDATION",
+                "path": "docs/implementation/tasks/F01/F01-T04.md",
+                "lineStart": 17,
+                "lineEnd": 17,
+                "fullText": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+            }
+        ],
+        "F01-T05": [
+            {
+                "criterionId": "F01-T05.AC-01",
+                "path": "docs/implementation/tasks/F01/F01-T05.md",
+                "lineStart": 16,
+                "lineEnd": 16,
+                "fullText": "- Real PG commit and rollback including caught nested failure"
+            },
+            {
+                "criterionId": "F01-T05.AC-02",
+                "path": "docs/implementation/tasks/F01/F01-T05.md",
+                "lineStart": 17,
+                "lineEnd": 17,
+                "fullText": "- Concurrent ALS scopes isolated; identity map per scope"
+            },
+            {
+                "criterionId": "F01-T05.AC-03",
+                "path": "docs/implementation/tasks/F01/F01-T05.md",
+                "lineStart": 18,
+                "lineEnd": 18,
+                "fullText": "- CAS conflict and flush failure rollback"
+            },
+            {
+                "criterionId": "F01-T05.AC-04",
+                "path": "docs/implementation/tasks/F01/F01-T05.md",
+                "lineStart": 19,
+                "lineEnd": 19,
+                "fullText": "- No implicit flush or external I/O"
+            },
+            {
+                "criterionId": "F01-T05.AC-VALIDATION",
+                "path": "docs/implementation/tasks/F01/F01-T05.md",
+                "lineStart": 20,
+                "lineEnd": 20,
+                "fullText": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+            }
+        ],
+        "F01-T06": [
+            {
+                "criterionId": "F01-T06.AC-01",
+                "path": "docs/implementation/tasks/F01/F01-T06.md",
+                "lineStart": 14,
+                "lineEnd": 14,
+                "fullText": "- Cross-tenant reads and writes rejected in real PG"
+            },
+            {
+                "criterionId": "F01-T06.AC-02",
+                "path": "docs/implementation/tasks/F01/F01-T06.md",
+                "lineStart": 15,
+                "lineEnd": 15,
+                "fullText": "- Missing scope fails closed"
+            },
+            {
+                "criterionId": "F01-T06.AC-03",
+                "path": "docs/implementation/tasks/F01/F01-T06.md",
+                "lineStart": 16,
+                "lineEnd": 16,
+                "fullText": "- Pool reuse after commit and rollback leaks no scope"
+            },
+            {
+                "criterionId": "F01-T06.AC-04",
+                "path": "docs/implementation/tasks/F01/F01-T06.md",
+                "lineStart": 17,
+                "lineEnd": 17,
+                "fullText": "- Privileged discovery explicit and restricted"
+            },
+            {
+                "criterionId": "F01-T06.AC-VALIDATION",
+                "path": "docs/implementation/tasks/F01/F01-T06.md",
+                "lineStart": 18,
+                "lineEnd": 18,
+                "fullText": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+            }
+        ],
+        "F01-T07": [
+            {
+                "criterionId": "F01-T07.AC-01",
+                "path": "docs/implementation/tasks/F01/F01-T07.md",
+                "lineStart": 16,
+                "lineEnd": 16,
+                "fullText": "- Events emitted by handlers drained in order"
+            },
+            {
+                "criterionId": "F01-T07.AC-02",
+                "path": "docs/implementation/tasks/F01/F01-T07.md",
+                "lineStart": 17,
+                "lineEnd": 17,
+                "fullText": "- Failure and cycle limit rollback"
+            },
+            {
+                "criterionId": "F01-T07.AC-03",
+                "path": "docs/implementation/tasks/F01/F01-T07.md",
+                "lineStart": 18,
+                "lineEnd": 18,
+                "fullText": "- No events leaked after rollback"
+            },
+            {
+                "criterionId": "F01-T07.AC-VALIDATION",
+                "path": "docs/implementation/tasks/F01/F01-T07.md",
+                "lineStart": 19,
+                "lineEnd": 19,
+                "fullText": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+            }
+        ],
+        "F01-T08": [
+            {
+                "criterionId": "F01-T08.AC-01",
+                "path": "docs/implementation/tasks/F01/F01-T08.md",
+                "lineStart": 16,
+                "lineEnd": 16,
+                "fullText": "- Real PG business write and outbox atomic"
+            },
+            {
+                "criterionId": "F01-T08.AC-02",
+                "path": "docs/implementation/tasks/F01/F01-T08.md",
+                "lineStart": 17,
+                "lineEnd": 17,
+                "fullText": "- Duplicate consumer delivery applies business effect once"
+            },
+            {
+                "criterionId": "F01-T08.AC-03",
+                "path": "docs/implementation/tasks/F01/F01-T08.md",
+                "lineStart": 18,
+                "lineEnd": 18,
+                "fullText": "- Envelope version and scope validated"
+            },
+            {
+                "criterionId": "F01-T08.AC-04",
+                "path": "docs/implementation/tasks/F01/F01-T08.md",
+                "lineStart": 19,
+                "lineEnd": 19,
+                "fullText": "- Rollback leaves no false acknowledgement"
+            },
+            {
+                "criterionId": "F01-T08.AC-VALIDATION",
+                "path": "docs/implementation/tasks/F01/F01-T08.md",
+                "lineStart": 20,
+                "lineEnd": 20,
+                "fullText": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+            }
+        ],
+        "F01-T09": [
+            {
+                "criterionId": "F01-T09.AC-01",
+                "path": "docs/implementation/tasks/F01/F01-T09.md",
+                "lineStart": 14,
+                "lineEnd": 14,
+                "fullText": "- Independent subscriber delivery and duplicate jobs tested"
+            },
+            {
+                "criterionId": "F01-T09.AC-02",
+                "path": "docs/implementation/tasks/F01/F01-T09.md",
+                "lineStart": 15,
+                "lineEnd": 15,
+                "fullText": "- Redis loss recovery from PG durable state"
+            },
+            {
+                "criterionId": "F01-T09.AC-03",
+                "path": "docs/implementation/tasks/F01/F01-T09.md",
+                "lineStart": 16,
+                "lineEnd": 16,
+                "fullText": "- Eight attempts with documented backoff and jitter; dead-letter/redrive tested"
+            },
+            {
+                "criterionId": "F01-T09.AC-04",
+                "path": "docs/implementation/tasks/F01/F01-T09.md",
+                "lineStart": 17,
+                "lineEnd": 17,
+                "fullText": "- No Redis I/O in business transaction"
+            },
+            {
+                "criterionId": "F01-T09.AC-VALIDATION",
+                "path": "docs/implementation/tasks/F01/F01-T09.md",
+                "lineStart": 18,
+                "lineEnd": 18,
+                "fullText": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+            }
+        ],
+        "F01-T10": [
+            {
+                "criterionId": "F01-T10.AC-01",
+                "path": "docs/implementation/tasks/F01/F01-T10.md",
+                "lineStart": 14,
+                "lineEnd": 14,
+                "fullText": "- Supertest validates errors and malformed input"
+            },
+            {
+                "criterionId": "F01-T10.AC-02",
+                "path": "docs/implementation/tasks/F01/F01-T10.md",
+                "lineStart": 15,
+                "lineEnd": 15,
+                "fullText": "- No untrusted tenant header accepted as authority"
+            },
+            {
+                "criterionId": "F01-T10.AC-03",
+                "path": "docs/implementation/tasks/F01/F01-T10.md",
+                "lineStart": 16,
+                "lineEnd": 16,
+                "fullText": "- Logs redact credentials; startup fails on invalid config"
+            },
+            {
+                "criterionId": "F01-T10.AC-VALIDATION",
+                "path": "docs/implementation/tasks/F01/F01-T10.md",
+                "lineStart": 17,
+                "lineEnd": 17,
+                "fullText": "- Run configured affected lint, typecheck, tests, build and architecture checks; record evidence. No unrelated scaffolding. Report missing targets or material decisions; do not claim completion with missing mandatory checks."
+            }
+        ],
+        "UX-T01": [
+            {
+                "criterionId": "UX-T01.AC-01",
+                "path": "docs/implementation/tasks/UX/UX-T01.md",
+                "lineStart": 5,
+                "lineEnd": 5,
+                "fullText": "Acceptance: both portal navigation proposals, narrow and desktop layouts, keyboard and contrast considerations, approved reference under docs/design/."
+            },
+            {
+                "criterionId": "UX-T01.AC-VISUAL",
+                "path": "docs/implementation/tasks/UX/UX-T01.md",
+                "lineStart": 5,
+                "lineEnd": 5,
+                "fullText": "Acceptance: both portal navigation proposals, narrow and desktop layouts, keyboard and contrast considerations, approved reference under docs/design/."
+            }
+        ]
+    },
+    "futureBindings": [
+        {
+            "taskId": "F01-T02",
+            "project": "@project/shared-kernel",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact project and mandatory behavioral suite before reservation; creation is this task's deliverable, not a pre-reservation target.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": true
+        },
+        {
+            "taskId": "F01-T03",
+            "project": "@project/shared-application",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact project and mandatory behavioral suite before reservation; creation is this task's deliverable, not a pre-reservation target.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": true
+        },
+        {
+            "taskId": "F01-T04",
+            "project": "@project/shared-persistence",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact project and mandatory behavioral suite before reservation; creation is this task's deliverable, not a pre-reservation target.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": true
+        },
+        {
+            "taskId": "F01-T05",
+            "project": "@project/shared-persistence",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T06",
+            "project": "@project/shared-persistence",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T07",
+            "project": "@project/shared-application",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T08",
+            "project": "@project/shared-messaging",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact project and mandatory behavioral suite before reservation; creation is this task's deliverable, not a pre-reservation target.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": true
+        },
+        {
+            "taskId": "F01-T09",
+            "project": "@project/worker",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T10",
+            "project": "@project/core-api",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T01",
+            "project": "task-harness",
+            "targets": [
+                "lint",
+                "test"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T05",
+            "project": "@project/shared-application",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T06",
+            "project": "@project/shared-application",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T07",
+            "project": "@project/shared-kernel",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T08",
+            "project": "@project/shared-persistence",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T09",
+            "project": "@project/shared-messaging",
+            "targets": [
+                "lint",
+                "typecheck",
+                "test",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        },
+        {
+            "taskId": "F01-T01",
+            "project": "configured workspace projects (not task-harness)",
+            "targets": [
+                "typecheck",
+                "build"
+            ],
+            "decision": "PROPOSED_NOT_APPROVED",
+            "reservationPrerequisite": "Explicitly approve exact existing/upstream project and mandatory behavioral binding before reservation; no creation claim or implicit exemption.",
+            "candidatePrerequisite": "Execute exact configured targets on final candidate, archive identifiable positive nonempty reports (real behavioral tests); no empty suite/no-op aggregate as success.",
+            "creationIsDeliverable": false
+        }
+    ],
+    "ineligible": [
+        {
+            "taskId": "UX-T02",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F02-T01",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F02-T02",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F02-T03",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F03-T01",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F03-T02",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F03-T03",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F03-T04",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F04-T01",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F04-T02",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F04-T03",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F04-T04",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F04-T05",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "UX-T03",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F04-T06",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F05-T01",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F05-T02",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "UX-T04",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F05-T03",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F06-T01",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F06-T02",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "UX-T05",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F06-T03",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F07-T01",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F07-T02",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F07-T03",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F08-T01",
+            "reason": "UNREFINED; no policy mapping"
+        },
+        {
+            "taskId": "F01-T02",
+            "reason": "PENDING_MANDATORY_BEHAVIORAL_BINDINGS: future project targets and criterion-specific nonempty suites require separate approval before mapping/reservation"
+        },
+        {
+            "taskId": "F01-T03",
+            "reason": "PENDING_MANDATORY_BEHAVIORAL_BINDINGS: future project targets and criterion-specific nonempty suites require separate approval before mapping/reservation"
+        },
+        {
+            "taskId": "F01-T04",
+            "reason": "PENDING_MANDATORY_BEHAVIORAL_BINDINGS: future project targets and criterion-specific nonempty suites require separate approval before mapping/reservation"
+        },
+        {
+            "taskId": "F01-T05",
+            "reason": "PENDING_MANDATORY_BEHAVIORAL_BINDINGS: future project targets and criterion-specific nonempty suites require separate approval before mapping/reservation"
+        },
+        {
+            "taskId": "F01-T06",
+            "reason": "PENDING_MANDATORY_BEHAVIORAL_BINDINGS: future project targets and criterion-specific nonempty suites require separate approval before mapping/reservation"
+        },
+        {
+            "taskId": "F01-T07",
+            "reason": "PENDING_MANDATORY_BEHAVIORAL_BINDINGS: future project targets and criterion-specific nonempty suites require separate approval before mapping/reservation"
+        },
+        {
+            "taskId": "F01-T08",
+            "reason": "PENDING_MANDATORY_BEHAVIORAL_BINDINGS: future project targets and criterion-specific nonempty suites require separate approval before mapping/reservation"
+        },
+        {
+            "taskId": "F01-T09",
+            "reason": "PENDING_MANDATORY_BEHAVIORAL_BINDINGS: future project targets and criterion-specific nonempty suites require separate approval before mapping/reservation"
+        },
+        {
+            "taskId": "F01-T10",
+            "reason": "PENDING_MANDATORY_BEHAVIORAL_BINDINGS: future project targets and criterion-specific nonempty suites require separate approval before mapping/reservation"
+        }
+    ],
+    "remainingDecisions": [
+        "Approve deterministic future project/target names and explicit deliverable coverage; no product task has been edited",
+        "Approve real service/test bindings and criterion-specific coverage before admitting relevant reservations",
+        "Approve exact trusted PR repository and visual gates",
+        "Review and integrate the locally implemented narrow reconciliation contract, approve a real policy and gather current-target evidence before any F01-T01/UX-T01 gate clears",
+        "Approve every proposed multi-project binding and task-specific suite; no future target was created or activated.",
+        "UX technical assessment is separate from human approval of exact reference; tests cannot confer human authorization.",
+        "Nine proposed F01-T02..T10 mappings are excluded from runtime policy.tasks until criterion-specific behavioral suites and bindings are approved. Unrefined tasks remain unmapped.",
+        "UX-T01 NO_AFFECTED_PROJECTS is documentation-only. A legacy completion audit still needs positive nonempty check reports; if no affected projects, stop rather than invent evidence.",
+        "Human must approve refs/heads/dev as logical target, refs/remotes/origin/dev as fetched observation, and externally verify origin identity and worker/PR inventory."
+    ],
+    "auditBaselineRule": {
+        "kind": "FIRST_PARENT_ROOT",
+        "command": "git rev-list --first-parent --max-parents=0 <current-target-sha>",
+        "requiresNonemptySpan": true,
+        "scope": "Current-target audit only; never historical implementation baseline",
+        "requiredProof": "Archive actual positive independent checks, meaningful nonempty mandatory tests, exact target and visual approval where applicable"
+    },
+    "proposedTaskMappings": {
+        "F01-T02": {
+            "profiles": [
+                "F01-T02"
+            ],
+            "visualApprovalRequired": false
+        },
+        "F01-T03": {
+            "profiles": [
+                "F01-T03"
+            ],
+            "visualApprovalRequired": false
+        },
+        "F01-T04": {
+            "profiles": [
+                "F01-T04"
+            ],
+            "visualApprovalRequired": false
+        },
+        "F01-T05": {
+            "profiles": [
+                "F01-T05"
+            ],
+            "visualApprovalRequired": false
+        },
+        "F01-T06": {
+            "profiles": [
+                "F01-T06"
+            ],
+            "visualApprovalRequired": false
+        },
+        "F01-T07": {
+            "profiles": [
+                "F01-T07"
+            ],
+            "visualApprovalRequired": false
+        },
+        "F01-T08": {
+            "profiles": [
+                "F01-T08"
+            ],
+            "visualApprovalRequired": false
+        },
+        "F01-T09": {
+            "profiles": [
+                "F01-T09"
+            ],
+            "visualApprovalRequired": false
+        },
+        "F01-T10": {
+            "profiles": [
+                "F01-T10"
+            ],
+            "visualApprovalRequired": false
+        }
+    }
+}

@@ -1,0 +1,2077 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "cli.schema.json",
+    "title": "Normalized mutation input (command and taskId injected from argv; reject conflicting duplicate fields)",
+    "oneOf": [
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "init"
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "targetRef": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "observationRef": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": ["command", "requestId", "targetRef", "observationRef"],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "migrate"
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "targetRef": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "observationRef": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "sourceDigest": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                },
+                "authorization": {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "authorizedBy": {
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "const": "HUMAN"
+                                },
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": ["role", "id"],
+                            "additionalProperties": false
+                        },
+                        "authorizedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+                    "additionalProperties": false
+                },
+                "reconciliation": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "taskId": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "decision": {
+                                "enum": [
+                                    "PRESERVE_COMPLETED",
+                                    "HOLD_BLOCKED",
+                                    "PRESERVE_ACTIVE_PHASE"
+                                ]
+                            },
+                            "reason": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "evidenceRefs": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "minItems": 0
+                            }
+                        },
+                        "required": ["taskId", "decision", "reason", "evidenceRefs"],
+                        "additionalProperties": false
+                    },
+                    "minItems": 0
+                }
+            },
+            "required": [
+                "command",
+                "requestId",
+                "targetRef",
+                "observationRef",
+                "sourceDigest",
+                "authorization",
+                "reconciliation"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "reserve"
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "owner": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "mode": {
+                    "enum": ["MANUAL", "ORCHESTRATED"]
+                },
+                "targetCommit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                }
+            },
+            "required": ["command", "requestId", "taskId", "owner", "mode", "targetCommit"],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "implemented"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "result": {
+                    "allOf": [
+                        {
+                            "$ref": "execution-result.schema.json"
+                        },
+                        {
+                            "properties": {
+                                "type": {
+                                    "enum": ["IMPLEMENTATION", "CORRECTION"]
+                                },
+                                "outcome": {
+                                    "const": "SUCCEEDED"
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "result"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "start-review"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "candidateCommit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "candidateCommit"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "request-changes"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "result": {
+                    "allOf": [
+                        {
+                            "$ref": "execution-result.schema.json"
+                        },
+                        {
+                            "properties": {
+                                "type": {
+                                    "const": "REVIEW"
+                                },
+                                "outcome": {
+                                    "const": "SUCCEEDED"
+                                },
+                                "output": {
+                                    "properties": {
+                                        "decision": {
+                                            "const": "CHANGES_REQUESTED"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "result"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "approve-review"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "result": {
+                    "allOf": [
+                        {
+                            "$ref": "execution-result.schema.json"
+                        },
+                        {
+                            "properties": {
+                                "type": {
+                                    "const": "REVIEW"
+                                },
+                                "outcome": {
+                                    "const": "SUCCEEDED"
+                                },
+                                "output": {
+                                    "properties": {
+                                        "decision": {
+                                            "const": "APPROVED"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "result"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "resume"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "resolution": {
+                    "anyOf": [
+                        {
+                            "type": "object",
+                            "properties": {
+                                "interventionId": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "authorizedBy": {
+                                    "type": "object",
+                                    "properties": {
+                                        "role": {
+                                            "const": "HUMAN"
+                                        },
+                                        "id": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    },
+                                    "required": ["role", "id"],
+                                    "additionalProperties": false
+                                },
+                                "authorizedAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "Z$"
+                                },
+                                "reason": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": [
+                                "interventionId",
+                                "authorizedBy",
+                                "authorizedAt",
+                                "reason"
+                            ],
+                            "additionalProperties": false
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "reason",
+                "resolution"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "invalidate-review"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "candidateCommit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "candidateCommit",
+                "reason"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "integrated"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "candidateCommit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                },
+                "integration": {
+                    "type": "object",
+                    "properties": {
+                        "method": {
+                            "const": "MERGE_COMMIT"
+                        },
+                        "mergeCommit": {
+                            "type": "string",
+                            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                        },
+                        "targetRef": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "pullRequestNumber": {
+                            "anyOf": [
+                                {
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "mergedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "humanAuthorization": {
+                            "type": "object",
+                            "properties": {
+                                "interventionId": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "authorizedBy": {
+                                    "type": "object",
+                                    "properties": {
+                                        "role": {
+                                            "const": "HUMAN"
+                                        },
+                                        "id": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    },
+                                    "required": ["role", "id"],
+                                    "additionalProperties": false
+                                },
+                                "authorizedAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "Z$"
+                                },
+                                "reason": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": [
+                                "interventionId",
+                                "authorizedBy",
+                                "authorizedAt",
+                                "reason"
+                            ],
+                            "additionalProperties": false
+                        }
+                    },
+                    "required": [
+                        "method",
+                        "mergeCommit",
+                        "targetRef",
+                        "pullRequestNumber",
+                        "mergedAt",
+                        "humanAuthorization"
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "candidateCommit",
+                "integration"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "complete"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "result": {
+                    "allOf": [
+                        {
+                            "$ref": "execution-result.schema.json"
+                        },
+                        {
+                            "properties": {
+                                "type": {
+                                    "const": "INTEGRATION_VALIDATION"
+                                },
+                                "outcome": {
+                                    "const": "SUCCEEDED"
+                                },
+                                "output": {
+                                    "properties": {
+                                        "decision": {
+                                            "const": "PASSED"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "result"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "block"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "block": {
+                    "type": "object",
+                    "properties": {
+                        "reasonCode": {
+                            "enum": [
+                                "SPECIFICATION_AMBIGUOUS",
+                                "ARCHITECTURE_DECISION_REQUIRED",
+                                "SCOPE_EXTENSION_REQUIRED",
+                                "DESIGN_APPROVAL_REQUIRED",
+                                "DEPENDENCY_INVALIDATED",
+                                "REVIEW_DISPUTE",
+                                "CORRECTION_LIMIT_REACHED",
+                                "INTEGRATION_VALIDATION_FAILED",
+                                "UNEXPECTED_REPOSITORY_CHANGE",
+                                "MANUAL_INTERVENTION_REQUIRED"
+                            ]
+                        },
+                        "description": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "requiresHuman": {
+                            "type": "boolean"
+                        },
+                        "resumeCondition": {
+                            "type": "object",
+                            "properties": {
+                                "type": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "description": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "paths": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "common.schema.json#/$defs/relativePath"
+                                    },
+                                    "minItems": 0
+                                }
+                            },
+                            "required": ["type", "description", "paths"],
+                            "additionalProperties": false
+                        },
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "reasonCode",
+                        "description",
+                        "requiresHuman",
+                        "resumeCondition",
+                        "interventionId"
+                    ],
+                    "additionalProperties": false
+                },
+                "observedIntegration": {
+                    "anyOf": [
+                        {
+                            "type": "object",
+                            "properties": {
+                                "mergeCommit": {
+                                    "type": "string",
+                                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                                },
+                                "candidateCommit": {
+                                    "type": "string",
+                                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                                },
+                                "pullRequestNumber": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 1
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                },
+                                "observedAt": {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "Z$"
+                                }
+                            },
+                            "required": [
+                                "mergeCommit",
+                                "candidateCommit",
+                                "pullRequestNumber",
+                                "observedAt"
+                            ],
+                            "additionalProperties": false
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "block",
+                "observedIntegration"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "extend-scope"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "authorization": {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "authorizedBy": {
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "const": "HUMAN"
+                                },
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": ["role", "id"],
+                            "additionalProperties": false
+                        },
+                        "authorizedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+                    "additionalProperties": false
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "paths": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "common.schema.json#/$defs/relativePath"
+                    },
+                    "minItems": 1
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "authorization",
+                "reason",
+                "paths"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "waive-finding"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "authorization": {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "authorizedBy": {
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "const": "HUMAN"
+                                },
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": ["role", "id"],
+                            "additionalProperties": false
+                        },
+                        "authorizedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+                    "additionalProperties": false
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "candidateCommit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                },
+                "findingId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "reviewEvidenceId": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "authorization",
+                "reason",
+                "candidateCommit",
+                "findingId",
+                "reviewEvidenceId"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "approve-design"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "authorization": {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "authorizedBy": {
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "const": "HUMAN"
+                                },
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": ["role", "id"],
+                            "additionalProperties": false
+                        },
+                        "authorizedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+                    "additionalProperties": false
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "candidateCommit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                },
+                "artifactRefs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "common.schema.json#/$defs/relativePath"
+                    },
+                    "minItems": 1
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "authorization",
+                "reason",
+                "candidateCommit",
+                "artifactRefs"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "request-human-changes"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "authorization": {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "authorizedBy": {
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "const": "HUMAN"
+                                },
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": ["role", "id"],
+                            "additionalProperties": false
+                        },
+                        "authorizedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+                    "additionalProperties": false
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "candidateCommit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                },
+                "findings": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "severity": {
+                                "enum": ["BLOCKER", "HIGH", "MEDIUM", "LOW"]
+                            },
+                            "category": {
+                                "enum": [
+                                    "CORRECTNESS",
+                                    "ARCHITECTURE",
+                                    "SECURITY",
+                                    "TESTING",
+                                    "RELIABILITY",
+                                    "MAINTAINABILITY",
+                                    "SCOPE",
+                                    "DOCUMENTATION"
+                                ]
+                            },
+                            "location": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "path": {
+                                                "$ref": "common.schema.json#/$defs/relativePath"
+                                            },
+                                            "line": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "integer",
+                                                        "minimum": 1
+                                                    },
+                                                    {
+                                                        "type": "null"
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "required": ["path", "line"],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "description": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "evidence": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "impact": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "requiredAction": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "verification": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "status": {
+                                "enum": ["OPEN", "RESOLVED", "ACCEPTED", "SUPERSEDED"]
+                            },
+                            "supersededBy": {
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            },
+                            "waiverId": {
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    {
+                                        "type": "null"
+                                    }
+                                ]
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "severity",
+                            "category",
+                            "location",
+                            "description",
+                            "evidence",
+                            "impact",
+                            "requiredAction",
+                            "verification",
+                            "status",
+                            "supersededBy",
+                            "waiverId"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "minItems": 1
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "authorization",
+                "reason",
+                "candidateCommit",
+                "findings"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "record-repair"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "authorization": {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "authorizedBy": {
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "const": "HUMAN"
+                                },
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": ["role", "id"],
+                            "additionalProperties": false
+                        },
+                        "authorizedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+                    "additionalProperties": false
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "repairs": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "integration": {
+                                "type": "object",
+                                "properties": {
+                                    "method": {
+                                        "const": "MERGE_COMMIT"
+                                    },
+                                    "mergeCommit": {
+                                        "type": "string",
+                                        "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                                    },
+                                    "targetRef": {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "pullRequestNumber": {
+                                        "anyOf": [
+                                            {
+                                                "type": "integer",
+                                                "minimum": 1
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    },
+                                    "mergedAt": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "pattern": "Z$"
+                                    },
+                                    "humanAuthorization": {
+                                        "type": "object",
+                                        "properties": {
+                                            "interventionId": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                    },
+                                                    {
+                                                        "type": "null"
+                                                    }
+                                                ]
+                                            },
+                                            "authorizedBy": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "role": {
+                                                        "const": "HUMAN"
+                                                    },
+                                                    "id": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                    }
+                                                },
+                                                "required": ["role", "id"],
+                                                "additionalProperties": false
+                                            },
+                                            "authorizedAt": {
+                                                "type": "string",
+                                                "format": "date-time",
+                                                "pattern": "Z$"
+                                            },
+                                            "reason": {
+                                                "type": "string",
+                                                "minLength": 1
+                                            }
+                                        },
+                                        "required": [
+                                            "interventionId",
+                                            "authorizedBy",
+                                            "authorizedAt",
+                                            "reason"
+                                        ],
+                                        "additionalProperties": false
+                                    }
+                                },
+                                "required": [
+                                    "method",
+                                    "mergeCommit",
+                                    "targetRef",
+                                    "pullRequestNumber",
+                                    "mergedAt",
+                                    "humanAuthorization"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "candidateCommit": {
+                                "type": "string",
+                                "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                            },
+                            "reviewEvidenceId": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "changedPaths": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "common.schema.json#/$defs/relativePath"
+                                },
+                                "minItems": 1
+                            }
+                        },
+                        "required": [
+                            "integration",
+                            "candidateCommit",
+                            "reviewEvidenceId",
+                            "changedPaths"
+                        ],
+                        "additionalProperties": false
+                    },
+                    "minItems": 1
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "authorization",
+                "reason",
+                "repairs"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "reconcile-revert"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "authorization": {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "authorizedBy": {
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "const": "HUMAN"
+                                },
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": ["role", "id"],
+                            "additionalProperties": false
+                        },
+                        "authorizedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+                    "additionalProperties": false
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "revertCommit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                },
+                "safeRelease": {
+                    "type": "object",
+                    "properties": {
+                        "workersCannotInterfere": {
+                            "const": true
+                        },
+                        "effectsReconciled": {
+                            "const": true
+                        },
+                        "openPullRequestsResolved": {
+                            "const": true
+                        },
+                        "noPendingIntegration": {
+                            "const": true
+                        },
+                        "summary": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": [
+                        "workersCannotInterfere",
+                        "effectsReconciled",
+                        "openPullRequestsResolved",
+                        "noPendingIntegration",
+                        "summary"
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "authorization",
+                "reason",
+                "revertCommit",
+                "safeRelease"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "release"
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "assignmentId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "actor": {
+                    "type": "object",
+                    "properties": {
+                        "role": {
+                            "enum": [
+                                "IMPLEMENTER",
+                                "CORRECTOR",
+                                "REVIEWER",
+                                "VALIDATOR",
+                                "COORDINATOR",
+                                "HUMAN"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["role", "id"],
+                    "additionalProperties": false
+                },
+                "authorization": {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "authorizedBy": {
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "const": "HUMAN"
+                                },
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": ["role", "id"],
+                            "additionalProperties": false
+                        },
+                        "authorizedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+                    "additionalProperties": false
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "safeRelease": {
+                    "type": "object",
+                    "properties": {
+                        "workersCannotInterfere": {
+                            "const": true
+                        },
+                        "effectsReconciled": {
+                            "const": true
+                        },
+                        "openPullRequestsResolved": {
+                            "const": true
+                        },
+                        "noPendingIntegration": {
+                            "const": true
+                        },
+                        "summary": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": [
+                        "workersCannotInterfere",
+                        "effectsReconciled",
+                        "openPullRequestsResolved",
+                        "noPendingIntegration",
+                        "summary"
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            "required": [
+                "command",
+                "taskId",
+                "requestId",
+                "assignmentId",
+                "expectedRevision",
+                "actor",
+                "authorization",
+                "reason",
+                "safeRelease"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "$ref": "legacy-completion-audit.schema.json#/$defs/mutation"
+        }
+    ]
+}

@@ -1,0 +1,166 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$comment": "H11-02 subset copied from the delivered cli.schema.json; command/taskId are normalized from argv.",
+    "oneOf": [
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "init"
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "targetRef": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "observationRef": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": ["command", "requestId", "targetRef", "observationRef"],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "migrate"
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "targetRef": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "observationRef": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "sourceDigest": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                },
+                "authorization": {
+                    "type": "object",
+                    "properties": {
+                        "interventionId": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "authorizedBy": {
+                            "type": "object",
+                            "properties": {
+                                "role": {
+                                    "const": "HUMAN"
+                                },
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": ["role", "id"],
+                            "additionalProperties": false
+                        },
+                        "authorizedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "Z$"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "required": ["interventionId", "authorizedBy", "authorizedAt", "reason"],
+                    "additionalProperties": false
+                },
+                "reconciliation": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "taskId": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "decision": {
+                                "enum": [
+                                    "PRESERVE_COMPLETED",
+                                    "HOLD_BLOCKED",
+                                    "PRESERVE_ACTIVE_PHASE"
+                                ]
+                            },
+                            "reason": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "evidenceRefs": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "minItems": 0
+                            }
+                        },
+                        "required": ["taskId", "decision", "reason", "evidenceRefs"],
+                        "additionalProperties": false
+                    },
+                    "minItems": 0
+                }
+            },
+            "required": [
+                "command",
+                "requestId",
+                "targetRef",
+                "observationRef",
+                "sourceDigest",
+                "authorization",
+                "reconciliation"
+            ],
+            "additionalProperties": false
+        },
+        {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "const": "reserve"
+                },
+                "requestId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "owner": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "mode": {
+                    "enum": ["MANUAL", "ORCHESTRATED"]
+                },
+                "targetCommit": {
+                    "type": "string",
+                    "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+                }
+            },
+            "required": ["command", "requestId", "taskId", "owner", "mode", "targetCommit"],
+            "additionalProperties": false
+        }
+    ]
+}
