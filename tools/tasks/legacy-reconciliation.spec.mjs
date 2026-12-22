@@ -231,6 +231,154 @@ test.each([
     60000,
 );
 
+test('UX-T01 phase-specific criterion coverage accepts review NOT_VERIFIED only with mandatory integrated visual evidence and human approval', () => {
+    const f = fixture(),
+        action = auditAction(f, 'UX-T01');
+    expect(action.audit.review.criteria).toMatchObject([
+        { id: 'UX-T01.AC-01', status: 'SATISFIED' },
+        { id: 'UX-T01.AC-VISUAL', status: 'NOT_VERIFIED', checkRefs: [] },
+    ]);
+    expect(action.audit.validation.criteria).toMatchObject([
+        { id: 'UX-T01.AC-01', status: 'SATISFIED' },
+        { id: 'UX-T01.AC-VISUAL', status: 'SATISFIED' },
+    ]);
+    expect(legacyCompletionAuditSchema.safeParse(action.audit).success).toBe(true);
+    expect(action.apply()).toMatchObject({ status: 'COMPLETED', validatedCommit: f.target });
+    expect(f.service().execute('show', { id: 'UX-T01' }).task.record.requiresReconciliation).toBe(
+        false,
+    );
+}, 60000);
+
+test('UX-T01 accepts a non-required review criterion marked SATISFIED with distinct valid stage check references', () => {
+    const f = fixture(),
+        action = auditAction(f, 'UX-T01', {
+            mutate: ({ audit }) => {
+                audit.review.criteria[1].status = 'SATISFIED';
+                audit.review.criteria[1].checkRefs = audit.review.checks.map((check) => check.id);
+            },
+        });
+    expect(action.audit.review.criteria[1].checkRefs.length).toBeGreaterThan(1);
+    expect(action.apply()).toMatchObject({ status: 'COMPLETED', validatedCommit: f.target });
+    expect(f.service().execute('show', { id: 'UX-T01' }).task.record.requiresReconciliation).toBe(
+        false,
+    );
+}, 60000);
+
+test.each([
+    [
+        'missing visual authorization',
+        ({ audit }) => {
+            audit.visualApproval = null;
+        },
+        'HUMAN_AUTHORIZATION_REQUIRED',
+    ],
+    [
+        'mandatory review criterion not verified',
+        ({ audit }) => {
+            audit.review.criteria[0].status = 'NOT_VERIFIED';
+            audit.review.criteria[0].checkRefs = [];
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'mandatory integrated visual criterion not verified',
+        ({ audit }) => {
+            audit.validation.criteria[1].status = 'NOT_VERIFIED';
+            audit.validation.criteria[1].checkRefs = [];
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'unverified visual criterion with check references',
+        ({ audit }) => {
+            audit.review.criteria[1].checkRefs = [audit.review.checks[0].id];
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'non-required satisfied review criterion without evidence references',
+        ({ audit }) => {
+            audit.review.criteria[1].status = 'SATISFIED';
+            audit.review.criteria[1].checkRefs = [];
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'non-required satisfied review criterion with unknown check reference',
+        ({ audit }) => {
+            audit.review.criteria[1].status = 'SATISFIED';
+            audit.review.criteria[1].checkRefs = ['unknown-check'];
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'non-required satisfied review criterion with duplicate check references',
+        ({ audit }) => {
+            audit.review.criteria[1].status = 'SATISFIED';
+            audit.review.criteria[1].checkRefs = [
+                audit.review.checks[0].id,
+                audit.review.checks[0].id,
+            ];
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'mandatory satisfied criterion with duplicate check references',
+        ({ audit }) => {
+            audit.validation.criteria[1].checkRefs = [
+                audit.validation.checks[0].id,
+                audit.validation.checks[0].id,
+            ];
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'satisfied criterion without evidence references',
+        ({ audit }) => {
+            audit.validation.criteria[1].checkRefs = [];
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'satisfied criterion with unknown check reference',
+        ({ audit }) => {
+            audit.validation.criteria[1].checkRefs = ['unknown-check'];
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'duplicate criterion',
+        ({ audit }) => {
+            audit.review.criteria.push(structuredClone(audit.review.criteria[0]));
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'missing visual criterion',
+        ({ audit }) => {
+            audit.review.criteria.pop();
+        },
+        'INVALID_EVIDENCE',
+    ],
+    [
+        'unknown criterion',
+        ({ audit }) => {
+            audit.review.criteria[1].id = 'unknown-criterion';
+        },
+        'INVALID_EVIDENCE',
+    ],
+])(
+    'UX-T01 rejects %s without clearing reconciliation',
+    (_name, mutate, code) => {
+        const f = fixture();
+        unchanged(f, auditAction(f, 'UX-T01', { mutate }).apply, code);
+        expect(
+            f.service().execute('show', { id: 'UX-T01' }).task.record.requiresReconciliation,
+        ).toBe(true);
+    },
+    60000,
+);
+
 test('visual historical completion requires separately authorized exact current reference, never only technical review', () => {
     const f = fixture();
     for (const mutate of [
@@ -244,12 +392,12 @@ test('visual historical completion requires separately authorized exact current 
             audit.visualApproval.authorizedAt = '2026-01-02T00:00:00.000Z';
         },
     ])
-        unchanged(f, auditAction(f, 'UX', { mutate }).apply, 'HUMAN_AUTHORIZATION_REQUIRED');
-    expect(auditAction(f, 'UX').apply()).toMatchObject({
+        unchanged(f, auditAction(f, 'UX-T01', { mutate }).apply, 'HUMAN_AUTHORIZATION_REQUIRED');
+    expect(auditAction(f, 'UX-T01').apply()).toMatchObject({
         status: 'COMPLETED',
         validatedCommit: f.target,
     });
-    expect(f.service().execute('show', { id: 'UX' }).task.record.requiresReconciliation).toBe(
+    expect(f.service().execute('show', { id: 'UX-T01' }).task.record.requiresReconciliation).toBe(
         false,
     );
 }, 60000);
@@ -260,14 +408,14 @@ test('visual approval cannot name an ancestor outside the imported scope even if
     const service = f.service(),
         allowed = 'docs/design/reference.html/only-this',
         reference = 'docs/design/reference.html';
-    expect(service.execute('show', { id: 'UX' }).task.record.effectiveScope).toEqual([allowed]);
+    expect(service.execute('show', { id: 'UX-T01' }).task.record.effectiveScope).toEqual([allowed]);
     expect(git(f.repository, 'ls-tree', f.baseline, '--', `${allowed}/historical.txt`)).toContain(
         'historical.txt',
     );
     expect(git(f.repository, 'ls-tree', f.target, '--', reference)).toContain('blob');
     expect(service.execute('ready').tasks.map((task) => task.id)).not.toContain('V');
-    unchanged(f, auditAction(f, 'UX').apply, 'HUMAN_AUTHORIZATION_REQUIRED');
-    expect(service.execute('show', { id: 'UX' }).task.record.requiresReconciliation).toBe(true);
+    unchanged(f, auditAction(f, 'UX-T01').apply, 'HUMAN_AUTHORIZATION_REQUIRED');
+    expect(service.execute('show', { id: 'UX-T01' }).task.record.requiresReconciliation).toBe(true);
     expect(service.execute('ready').tasks.map((task) => task.id)).not.toContain('V');
 }, 60000);
 

@@ -344,10 +344,15 @@ export function reconcileLegacyCompletion({
             const claim = stage.criteria.find((entry) => entry.id === criterion.id);
             if (
                 !claim ||
-                claim.checkRefs.some((id) => !stage.checks.some((check) => check.id === id)) ||
-                (criterion.required && (!claim.checkRefs.length || claim.status !== 'SATISFIED'))
+                (claim.status === 'SATISFIED' &&
+                    (!claim.checkRefs.length ||
+                        claim.checkRefs.some(
+                            (id) => !stage.checks.some((check) => check.id === id),
+                        ) ||
+                        new Set(claim.checkRefs).size !== claim.checkRefs.length)) ||
+                (claim.status === 'NOT_VERIFIED' && (criterion.required || claim.checkRefs.length))
             )
-                invalid('Current-target required criterion lacks validated check references', {
+                invalid('Criterion status or check references contradict current-target policy', {
                     phase,
                     criterionId: criterion.id,
                 });
