@@ -6,6 +6,7 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, expect, test } from 'vitest';
+import { isolatedGitEnvironment } from './test-support/git-environment.mjs';
 import {
     canonicalJson,
     developmentStoragePaths,
@@ -30,13 +31,12 @@ function git(cwd, ...args) {
     return execFileSync('git', ['-C', cwd, ...args], {
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],
-        env: {
-            ...process.env,
+        env: isolatedGitEnvironment({
             GIT_AUTHOR_NAME: 'Harness Test',
             GIT_AUTHOR_EMAIL: 'harness@example.invalid',
             GIT_COMMITTER_NAME: 'Harness Test',
             GIT_COMMITTER_EMAIL: 'harness@example.invalid',
-        },
+        }),
     }).trim();
 }
 

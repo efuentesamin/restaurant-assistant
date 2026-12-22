@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { taskStoragePaths, openTaskStore } from '../storage.mjs';
 import { taskService } from '../task-service.mjs';
+import { isolatedGitEnvironment } from './git-environment.mjs';
 
 export const cli = fileURLToPath(new URL('../cli.mjs', import.meta.url));
 export const namespace = 'h11-02-tests';
@@ -13,13 +14,12 @@ export function git(cwd, ...args) {
     return execFileSync('git', ['-C', cwd, ...args], {
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],
-        env: {
-            ...process.env,
+        env: isolatedGitEnvironment({
             GIT_AUTHOR_NAME: 'Harness Test',
             GIT_AUTHOR_EMAIL: 'harness@example.invalid',
             GIT_COMMITTER_NAME: 'Harness Test',
             GIT_COMMITTER_EMAIL: 'harness@example.invalid',
-        },
+        }),
     }).trim();
 }
 export function task(id, scope, dependencies = [], priority = 1) {

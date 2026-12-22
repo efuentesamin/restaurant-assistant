@@ -25,6 +25,12 @@ if [ -n "$(git status --porcelain)" ]; then
   exit 1
 fi
 
+# Git exports repository-scoped variables to hooks. Child tests create disposable
+# repositories; leaving these variables set redirects their Git commands here.
+for variable in $(git rev-parse --local-env-vars); do
+  unset "$variable"
+done
+
 bun run validate:push
 
 echo "Pre-push validations passed."
