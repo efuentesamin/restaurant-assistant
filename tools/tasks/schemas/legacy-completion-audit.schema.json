@@ -74,11 +74,10 @@
             "type": "object",
             "properties": {
                 "id": { "$ref": "#/$defs/text" },
-                "status": { "const": "SATISFIED" },
+                "status": { "enum": ["SATISFIED", "NOT_VERIFIED"] },
                 "checkRefs": {
                     "type": "array",
-                    "items": { "$ref": "#/$defs/text" },
-                    "minItems": 1
+                    "items": { "$ref": "#/$defs/text" }
                 },
                 "summary": { "$ref": "#/$defs/text" }
             },

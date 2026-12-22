@@ -6,7 +6,7 @@ import { preparedRepository } from './preparation.mjs';
 import { git, task } from './repository.mjs';
 import { gitContext } from '../git-context.mjs';
 import { sha256 } from '../execution-evidence.mjs';
-import { expectedCommand } from '../validation-policy.mjs';
+import { expectedCommand, specCriteria } from '../validation-policy.mjs';
 
 const reviewAt = '2026-01-01T00:02:00.000Z';
 const validationAt = '2026-01-01T00:03:00.000Z';
@@ -19,13 +19,28 @@ export function legacyReconciliationFixture({ visualAncestorScope = false } = {}
             task('A', ['src/a']),
             task('B', ['src/b'], ['A']),
             task('D', ['src/d'], ['B']),
-            task('UX', [
+            task('UX-T01', [
                 visualAncestorScope ? 'docs/design/reference.html/only-this' : 'docs/design',
             ]),
-            ...(visualAncestorScope ? [task('V', ['src/v'], ['UX'])] : []),
+            ...(visualAncestorScope ? [task('V', ['src/v'], ['UX-T01'])] : []),
         ],
         policy: (p) => {
-            p.tasks.UX.visualApprovalRequired = true;
+            p.tasks['UX-T01'].visualApprovalRequired = true;
+            p.criteria['UX-T01'] = [
+                {
+                    id: 'UX-T01.AC-01',
+                    description: 'Fixture UX review criterion',
+                    required: true,
+                    reference: 'Fixture specification',
+                },
+                {
+                    id: 'UX-T01.AC-VISUAL',
+                    description: 'Fixture visual criterion required at integration validation',
+                    required: true,
+                    requiredPhases: ['integrationValidation'],
+                    reference: 'Fixture specification',
+                },
+            ];
             p.checks['fixture.test'] = {
                 id: 'fixture.test',
                 required: true,
@@ -73,7 +88,7 @@ export function legacyReconciliationFixture({ visualAncestorScope = false } = {}
         {
             A: old(f.one, 'legacy-A'),
             B: old(f.two, 'legacy-B'),
-            UX: old(f.repository, 'legacy-UX'),
+            'UX-T01': old(f.repository, 'legacy-UX'),
         },
         [{ id: 'D', record: f.record('IN_PROGRESS', f.one), reason: 'Previously released' }],
     );
@@ -84,7 +99,7 @@ export function legacyReconciliationFixture({ visualAncestorScope = false } = {}
     const dry = f.service().execute('migrate', { dryRun: true });
     if (!dry.valid) throw new Error('Disposable migration fixture is invalid');
     const migration = f.migration(
-        ['A', 'B', 'UX'].map((id) => f.mapping(id, 'PRESERVE_COMPLETED')),
+        ['A', 'B', 'UX-T01'].map((id) => f.mapping(id, 'PRESERVE_COMPLETED')),
     );
     const receipt = f.service().execute('migrate', { input: migration });
     return { ...f, target, reviewer, validator, sources, migration, receipt };
@@ -197,10 +212,10 @@ export function auditAction(f, id, options = {}) {
             decision: phase === 'review' ? 'APPROVED' : 'PASSED',
             finishedAt,
             checks,
-            criteria: resolved.criteria.map((criterion) => ({
+            criteria: specCriteria(resolved, phase).map((criterion) => ({
                 id: criterion.id,
-                status: 'SATISFIED',
-                checkRefs: checks.map((check) => check.id),
+                status: criterion.required ? 'SATISFIED' : 'NOT_VERIFIED',
+                checkRefs: criterion.required ? checks.map((check) => check.id) : [],
                 summary: `Synthetic fixture assessment of ${criterion.id}`,
             })),
         };
@@ -230,7 +245,7 @@ export function auditAction(f, id, options = {}) {
             validationAt,
         ),
         visualApproval:
-            id === 'UX'
+            id === 'UX-T01'
                 ? {
                       interventionId: randomUUID(),
                       authorizedBy: { role: 'HUMAN', id: 'fixture-visual-human' },
