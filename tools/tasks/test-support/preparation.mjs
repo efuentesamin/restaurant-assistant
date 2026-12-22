@@ -6,8 +6,20 @@ import { randomUUID } from 'node:crypto';
 import { fixture, git } from './repository.mjs';
 import { lifecycleFixture } from './lifecycle.mjs';
 import { TaskError } from '../contracts.mjs';
+import { isolatedGitEnvironment } from './git-environment.mjs';
 
 export const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
+export const activationBaseCommit = '5d8a8500f53cfb13e1f8aa1dc8cd980a156b0544';
+export function basePreimage(destination) {
+    return spawnSync(
+        'git',
+        ['-C', repositoryRoot, 'show', `${activationBaseCommit}:${destination}`],
+        {
+            encoding: 'utf8',
+            env: isolatedGitEnvironment(),
+        },
+    );
+}
 export const releaseRoot = path.join(repositoryRoot, 'docs/implementation/harness-v1.1');
 export const manual = fs.readFileSync(path.join(releaseRoot, 'MANUAL.md'), 'utf8');
 export const manifest = JSON.parse(
@@ -111,7 +123,7 @@ export function cliService({ cwd, storageMode = 'operational', namespace }) {
 }
 export function preparedRepository(options = {}) {
     const files = { '.gitignore': 'node_modules\n.nx\n', ...options.files };
-    // Real runtime sources, schemas, current preimages, then the exact reviewed patch.
+    // Real runtime sources, schemas, pinned merged-target preimages, then the reviewed patch.
     for (const entry of fs.readdirSync(path.join(repositoryRoot, 'tools/tasks'))) {
         if (entry.endsWith('.mjs') && !entry.endsWith('.spec.mjs'))
             files['tools/tasks/' + entry] = fs.readFileSync(
@@ -125,11 +137,12 @@ export function preparedRepository(options = {}) {
             'utf8',
         );
     for (const entry of manifest.entries)
-        if (entry.previousDigest !== null)
-            files[entry.destination] = fs.readFileSync(
-                path.join(repositoryRoot, entry.destination),
-                'utf8',
-            );
+        if (entry.previousDigest !== null) {
+            const preimage = basePreimage(entry.destination);
+            if (preimage.status !== 0)
+                throw new Error(`Missing merged-target preimage: ${entry.destination}`);
+            files[entry.destination] = preimage.stdout;
+        }
     files['tools/tasks/storage-schema.sql'] = fs.readFileSync(
         path.join(repositoryRoot, 'tools/tasks/storage-schema.sql'),
         'utf8',

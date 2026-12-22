@@ -150,3 +150,7 @@ If references conflict or a material decision is missing, report it and ask befo
 - The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
 
 <!-- nx configuration end-->
+
+## Task coordination API 1.1
+
+The coordinated cutover replaces only task coordination, not the stack, architecture, security, Git authority or product rules above. Follow `.agents/workflows/EXECUTION-PROTOCOL.md` and `docs/implementation/COORDINATION.md`. Use the single installed `node tools/tasks/cli.mjs` entrypoint with structured API 1.1 payloads. Manual execution needs no Orca or orchestrator. No text-evidence mutations, checklist edits, implicit initialization, automatic approval/merge or automatic cleanup. Scheduling remains frozen until the operator completes the reviewed migration and legacy reconciliation runbook.

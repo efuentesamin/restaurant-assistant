@@ -11,6 +11,8 @@ import {
     manifest,
     repositoryRoot,
     releaseRoot,
+    activationBaseCommit,
+    basePreimage,
     traces,
 } from './test-support/preparation.mjs';
 import { lifecycleFixture, finding } from './test-support/lifecycle.mjs';
@@ -30,7 +32,6 @@ import { openTaskStore } from './storage.mjs';
 import { CAPABILITIES } from './task-service.mjs';
 import { policySchema, parse } from './contracts.mjs';
 import { resolvePolicy } from './validation-policy.mjs';
-import { overlayArtifacts } from './test-support/overlay-artifacts.mjs';
 
 const fixtures = [];
 function fixture(options) {
@@ -449,37 +450,50 @@ test('prepared entrypoint reports the implemented API, refuses implicit bootstra
     service.execute('init', { input: f.init });
     expect(service.execute('validate').valid).toBe(true);
     expect(fs.readFileSync(path.join(repositoryRoot, 'tools/tasks/cli.mjs'), 'utf8')).toContain(
-        "await import('./legacy-cli.mjs')",
+        'else await runOperationalCli(args)',
     );
 }, 60000);
 
-test('overlay manifest is exact and the proposed policy remains inactive with exact full source anchors', () => {
-    const generated = overlayArtifacts();
-    expect(fs.readFileSync(path.join(releaseRoot, 'cutover.patch'), 'utf8')).toBe(generated.patch);
-    expect(fs.readFileSync(path.join(releaseRoot, 'overlay-manifest.json'), 'utf8')).toBe(
-        generated.manifest,
-    );
+test('merged-target overlay preimages and prepared sources are pinned; only F01-T02 gains active authority', () => {
+    expect(activationBaseCommit).toBe('5d8a8500f53cfb13e1f8aa1dc8cd980a156b0544');
+    expect(manifest.entries).toHaveLength(23);
     for (const entry of manifest.entries) {
-        expect(sha256(fs.readFileSync(path.join(repositoryRoot, entry.source)))).toBe(
-            entry.preparedDigest,
-        );
-        if (entry.previousDigest !== null)
-            expect(sha256(fs.readFileSync(path.join(repositoryRoot, entry.destination)))).toBe(
-                entry.previousDigest,
+        const prepared = fs.readFileSync(path.join(repositoryRoot, entry.source), 'utf8');
+        expect(sha256(prepared)).toBe(entry.preparedDigest);
+        if (entry.previousDigest !== null) {
+            const preimage = basePreimage(entry.destination);
+            expect(preimage.status).toBe(0);
+            expect(sha256(preimage.stdout)).toBe(entry.previousDigest);
+        } else expect(basePreimage(entry.destination).status).not.toBe(0);
+        const active = fs.readFileSync(path.join(repositoryRoot, entry.destination), 'utf8');
+        if (entry.destination === 'docs/implementation/harness-v1.1/TASK-CLI.md') {
+            expect(active).toBe(
+                prepared.replace(
+                    'Configure logical targetRef (refs/heads/dev) and observationRef (refs/heads/dev for local mode, refs/remotes/origin/dev for GitHub automation). Orchestrator fetches',
+                    'For approved operational MANUAL and ORCHESTRATED runs, configure logical targetRef `refs/heads/dev` and fetched observationRef `refs/remotes/origin/dev`. Use `refs/heads/dev` as the observation only in explicitly isolated local fixtures, not as evidence of remote freshness. Orchestrator fetches',
+                ),
             );
+        } else expect(sha256(active)).toBe(entry.preparedDigest);
     }
     const proposal = JSON.parse(
         fs.readFileSync(path.join(releaseRoot, 'validation-policy.proposal.json')),
     );
+    const policy = JSON.parse(fs.readFileSync(path.join(releaseRoot, 'validation-policy.json')));
     expect(policySchema.safeParse(proposal).success).toBe(false);
-    parse(policySchema, proposal.policy);
-    expect(fs.existsSync(path.join(releaseRoot, 'validation-policy.json'))).toBe(false);
+    parse(policySchema, policy);
+    expect(policy.tasks['F01-T02']).toEqual(proposal.proposedTaskMappings['F01-T02']);
+    expect(Object.keys(policy.tasks).toSorted()).toEqual(['F01-T01', 'F01-T02', 'UX-T01']);
+    expect(policy.checks['F01-T02.behavior']).toMatchObject({
+        commandKind: 'EXECUTABLE',
+        required: true,
+        allowNotApplicable: false,
+    });
+    expect(policy.checks['F01-T02.behavior'].command).toContain('src/kernel.behavior.spec.ts');
+    expect(policy.checks['F01-T02.behavior'].command).toContain('numPassedTests>=2');
     for (const [id, anchors] of Object.entries(proposal.sourceAnchors)) {
         const file = fs.readFileSync(path.join(repositoryRoot, anchors[0].path), 'utf8');
-        expect(sha256(file)).toBe(proposal.policy.specDigests[id]);
-        expect(resolvePolicy(proposal.policy, { id }, file) !== null).toBe(
-            Object.hasOwn(proposal.policy.tasks, id),
-        );
+        expect(sha256(file)).toBe(policy.specDigests[id]);
+        expect(resolvePolicy(policy, { id }, file) !== null).toBe(Object.hasOwn(policy.tasks, id));
         for (const anchor of anchors)
             expect(
                 file
@@ -488,8 +502,13 @@ test('overlay manifest is exact and the proposed policy remains inactive with ex
                     .join('\n'),
             ).toBe(anchor.fullText);
     }
-    expect(proposal.ineligible).toHaveLength(36);
-    expect(Object.keys(proposal.policy.tasks).toSorted()).toEqual(['F01-T01', 'UX-T01']);
+    expect(proposal.ineligible).toHaveLength(36); // archived preparation envelope
+    expect(fs.readFileSync(path.join(releaseRoot, 'MANUAL.md'), 'utf8')).toContain(
+        '--observation-ref refs/remotes/origin/dev',
+    );
+    expect(fs.readFileSync(path.join(releaseRoot, 'CUTOVER-RUNBOOK.md'), 'utf8')).toContain(
+        '--observation-ref refs/remotes/origin/dev',
+    );
 });
 
 test('proposed future target binding remains ineligible yet fails closed when approved in a disposable fixture', () => {
@@ -549,6 +568,56 @@ test('proposed future target binding remains ineligible yet fails closed when ap
     const attempt = f.prepare('IMPLEMENTATION');
     attempt.result.checks[0].exitCode = observed.status;
     expect(f.accept(attempt).status).toBe('IMPLEMENTED');
+}, 60000);
+
+test('F01-T02 behavioral command fails closed until a scoped, nonempty named suite exists', () => {
+    const policy = JSON.parse(fs.readFileSync(path.join(releaseRoot, 'validation-policy.json')));
+    const command = policy.checks['F01-T02.behavior'].command;
+    const f = fixture({
+        tasks: [task('A', ['libs/shared/kernel'])],
+        files: {
+            'nx.json': '{"plugins":[]}',
+            'package.json':
+                '{"name":"manual-fixture","private":true,"type":"module","packageManager":"bun@1.4.2"}',
+        },
+    });
+    const run = () =>
+        spawnSync('sh', ['-c', command], {
+            cwd: f.one,
+            encoding: 'utf8',
+            timeout: 30000,
+            env: { ...process.env, CI: 'true' },
+        });
+    expect(run().status).not.toBe(0); // missing project is not a prerequisite to reserve
+    f.commit(
+        'libs/shared/kernel/project.json',
+        JSON.stringify({
+            name: '@project/shared-kernel',
+            targets: {
+                test: {
+                    executor: 'nx:run-commands',
+                    options: { command: 'vitest', cwd: 'libs/shared/kernel' },
+                },
+            },
+        }),
+    );
+    f.commit(
+        'libs/shared/kernel/vitest.config.mjs',
+        "export default {test:{include:['src/kernel.behavior.spec.ts'],passWithNoTests:true}};",
+    );
+    expect(run().status).not.toBe(0); // missing mandatory behavioral file
+    f.commit(
+        'libs/shared/kernel/src/kernel.behavior.spec.ts',
+        "import{test,expect}from'vitest';test('unrelated passing assertion',()=>expect(1).toBe(1));test('another unrelated assertion',()=>expect(2).toBe(2));",
+    );
+    expect(run().status).not.toBe(0); // nonempty generic tests cannot satisfy the two named cases
+    f.commit(
+        'libs/shared/kernel/src/kernel.behavior.spec.ts',
+        "import{test,expect}from'vitest';test('domain events are immutable and recorded in order',()=>{const events=Object.freeze([1,2]);expect(Object.isFrozen(events)).toBe(true);expect(events).toEqual([1,2])});test('UUIDv7 respects injected clock',()=>{const clock=()=>123;expect(clock()).toBe(123)});",
+    );
+    const observed = run();
+    expect(observed.status, observed.stdout + observed.stderr).toBe(0);
+    // Synthetic command-binding proof only; a real product suite requires substantive assertions and independent review.
 }, 60000);
 
 test('active/released legacy facts remain auditable and an actual old CLI participant forces migrationRequired', () => {

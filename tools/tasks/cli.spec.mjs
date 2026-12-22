@@ -66,17 +66,35 @@ function concurrentCli(f, cwd, id) {
     });
 }
 
-test('default entrypoint retains operational v1 JSON behavior without opening development SQLite', () => {
+test('default entrypoint reports operational v1.1 and holds legacy input without writing SQLite', () => {
     const f = setup();
-    expect(f.invoke(f.repository, ['init', 'refs/heads/dev'], undefined, false).status).toBe(0);
-    const status = f.invoke(f.one, ['status'], undefined, false);
-    expect(status.status).toBe(0);
-    expect(JSON.parse(status.stdout).target).toBe('refs/heads/dev');
-    expect(JSON.parse(status.stdout)).not.toHaveProperty('apiVersion');
+    const directory = path.join(f.paths.commonDirectory, 'restaurant-tasks');
+    fs.mkdirSync(directory, { recursive: true });
+    const legacy = path.join(directory, 'state.json');
+    const source = '{"target":"refs/heads/dev","records":{}}\n';
+    fs.writeFileSync(legacy, source);
+    const info = f.invoke(
+        f.repository,
+        ['info', '--api-version', '1.1', '--json'],
+        undefined,
+        false,
+    );
+    expect(info.status).toBe(0);
+    expect(JSON.parse(info.stdout)).toMatchObject({
+        apiVersion: '1.1',
+        ok: true,
+        data: { initialized: false, migrationRequired: true },
+    });
+    const status = f.invoke(f.one, ['status', '--api-version', '1.1', '--json'], undefined, false);
+    expect(status.status).toBe(1);
+    expect(JSON.parse(status.stdout)).toMatchObject({
+        apiVersion: '1.1',
+        ok: false,
+        error: { code: 'MIGRATION_REQUIRED' },
+    });
+    expect(fs.readFileSync(legacy, 'utf8')).toBe(source);
+    expect(fs.existsSync(path.join(directory, 'state.sqlite'))).toBe(false);
     expect(fs.existsSync(f.paths.databasePath)).toBe(false);
-    expect(
-        fs.existsSync(path.join(f.paths.commonDirectory, 'restaurant-tasks', 'state.json')),
-    ).toBe(true);
 });
 
 test('uninitialized info and queries are read-only; stdin is ignored without --input -', () => {

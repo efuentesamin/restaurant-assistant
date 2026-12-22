@@ -57,3 +57,7 @@ For relevant UI changes follow [FRONTEND-GUARDRAILS.md](FRONTEND-GUARDRAILS.md).
 - Hook failures must be resolved before proceeding.
 - Passing Git hooks does not replace task-specific acceptance criteria or integrated validation.
 - CI remains the authoritative quality gate.
+
+## Harness v1.1 evidence gates
+
+Freeze spec, policy, assignment, revision, scope and exact candidate before execution. Required future targets must have approved deterministic bindings before reservation and exist with meaningful nonempty tests at candidate validation. Never pass an empty/missing suite through a successful aggregate Nx command. Review and validation use independent clean exact snapshots. Evidence publishing uses the existing exclusive no-replace publisher outside linked worktrees; hashes bind bytes, not provider/human authenticity. Negative integrated validation retains ownership; repair needs pre-merge independent review, distinct applicable visual approval and human merge authorization. Unknown writers or ambiguous receipts require reconciliation, never takeover.

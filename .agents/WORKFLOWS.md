@@ -25,3 +25,7 @@ Read [TASK-LIFECYCLE](workflows/TASK-LIFECYCLE.md) for task-driven work. Use tem
 
 ## Validation
 Inspect configured Nx targets and actual package scripts. Run relevant focused checks and affected lint/typecheck/test/build where configured. Use Vitest, not bun test. Record exact commands, exit status, skipped checks and reasons; use uncached checks when proving new guardrails or investigating cache-sensitive failures. Never claim a missing target passed. No external service provisioning; missing services may block required acceptance checks.
+
+## Harness v1.1 execution routing
+
+All task-driven roles first read `workflows/EXECUTION-PROTOCOL.md`. Implementation → independent REVIEW → optional CORRECTION → human INTEGRATION → independent INTEGRATION-VALIDATION. TASK-LIFECYCLE defines functional state; manual/orchestrated differ in who registers evidence, not in gates. Actual transports and executable examples: `docs/implementation/harness-v1.1/MANUAL.md`. Do not use superseded prose-only coordination commands.
