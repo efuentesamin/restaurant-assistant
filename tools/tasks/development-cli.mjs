@@ -101,7 +101,7 @@ export function parseArguments(args, { storageMode = 'development' } = {}) {
 export async function runDevelopmentCli(args = process.argv.slice(2)) {
     return runTaskCli(args, 'development');
 }
-// Only the staged cutover entrypoint calls this. The installed CLI still defaults to legacy v1.
+// The versioned cutover entrypoint calls this for operational v1.1; migration stays explicit.
 export async function runOperationalCli(args = process.argv.slice(2)) {
     return runTaskCli(args, 'operational');
 }

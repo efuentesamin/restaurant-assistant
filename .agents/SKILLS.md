@@ -39,3 +39,7 @@ Before editing: identify task, inspect integrated prerequisites, check scope and
 - [review-ui](skills/review-ui/SKILL.md): Review portal UI against approved references, accessibility and behavior.
 
 For UI design use design-screen or extend-design-system; for visual review use review-ui. Additional personal skills are permitted.
+
+## Harness v1.1 role preflight
+
+Existing implementation, test, review, documentation and UI skills remain in force. Every selected role also follows `workflows/EXECUTION-PROTOCOL.md`. Skills cannot grant Git mutations, waive criteria, replace structured evidence, bypass independent review or clear legacy reconciliation gates. Use existing templates for reports derived from the same ExecutionResult; no alternative mutation API.

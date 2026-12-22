@@ -20,7 +20,7 @@ Run `pi --version`, then `pi` from the root. Recent Pi versions discover `.agent
 
 ## Worktrees
 
-Commit the reviewed harness through your normal authorized Git workflow before creating worktrees. Each worktree must contain its own tracked copy of the canonical files at the correct revision. Start agents in separate roots; do not point them at a different worktree's skills. Isolate test services. Task reservation and integration coordination are deferred to phase 6; until then assign explicit non-overlapping tasks manually. Never infer completion from another worktree.
+Commit the reviewed harness through your normal authorized Git workflow before creating worktrees. Each worktree must contain its own tracked copy of the canonical files at the correct revision. Start agents in separate roots; do not point them at a different worktree's skills. Isolate test services. Use the installed Task CLI API 1.1 for exclusive reservation and functional transitions in both execution modes; read docs/implementation/COORDINATION.md and the execution protocol. Never infer completion from another worktree.
 
 ## References
 

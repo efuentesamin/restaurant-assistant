@@ -180,7 +180,7 @@ node tools/tasks/cli.mjs invalidate-review "$TASK" --input "$INPUT" --api-versio
 
 Blocked `invalidate-review` explicitly revokes stale candidate/review evidence while retaining the functional block. It consumes **no** decision bundle; use the current assignment, revision, candidate commit and a reason in the mutation. The distinct human resolution required to resume the block still uses `--evidence-bundle FILE`.
 
-During development, append `--development NAME` to every command, without changing payload shapes. Development migration reads only NAME/legacy; operational migration reads the original common-directory JSON files. `migrate-dry-run` also accepts explicit `--target-ref refs/heads/dev --observation-ref refs/heads/dev`; confirm fetched/local observation facts manually. No query or ordinary mutation initializes a missing operational database.
+During development, append `--development NAME` to every command, without changing payload shapes. Development migration reads only NAME/legacy; operational migration reads the original common-directory JSON files. For a separately authorized operational migration dry-run, use `--target-ref refs/heads/dev --observation-ref refs/remotes/origin/dev` **after fetching and verifying** that remote observation. `refs/heads/dev` alone is not proof of remote freshness. Include the same approved targetRef and observationRef in the reviewed `init` or `migrate --input` payload as applicable. No query or ordinary mutation initializes a missing operational database.
 
 ## Construct the immutable execution spec
 

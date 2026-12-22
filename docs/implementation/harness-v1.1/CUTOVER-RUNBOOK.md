@@ -29,7 +29,7 @@ Read `git worktree list --porcelain`, branch/HEAD/status in each registered chec
 
 ## 4 — Confirm target and observation refs
 
-Confirm `refs/heads/dev` is still authorized; distinguish logical target from actually observed/fetched ref. Do not infer remote freshness from local existence. Inspect registry/spec/policy on the exact observation commit and verify completion ancestry/dependencies. Record exact refs and commit in the approval. A target rewrite or changed policy/spec invalidates preparation.
+Confirm `refs/heads/dev` is still authorized as the logical target and `refs/remotes/origin/dev` is the freshly fetched, approved observation ref; distinguish logical target from actually observed/fetched ref. Do not infer remote freshness from local existence. Inspect registry/spec/policy on the exact observation commit and verify completion ancestry/dependencies. Record exact refs and commit in the approval. A target rewrite or changed policy/spec invalidates preparation.
 
 ## 5 — Approve real validation authority
 
@@ -60,7 +60,7 @@ The last command must report API 1.1 and no implicit initialization. Installatio
 Keep all participants offline. Preserve the full original operational directory and original-byte state.json/released.jsonl, lock facts, Git ref/worktree inventory, policy/registry/spec identities and human approvals in a private immutable archive outside tracked source. Do not overwrite originals or copy a live SQLite file without its WAL. Before first migration, ensure no existing initialized/populated v1.1 database is being adopted or overwritten.
 
 ```sh
-node tools/tasks/cli.mjs migrate --dry-run --target-ref refs/heads/dev --observation-ref refs/heads/dev --api-version 1.1 --json
+node tools/tasks/cli.mjs migrate --dry-run --target-ref refs/heads/dev --observation-ref refs/remotes/origin/dev --api-version 1.1 --json
 ```
 
 Dry-run reads original legacy inputs without creating a database. Review sourceDigest, targetCommit, diagnostics, all current records, released history and worktrees. Open PR state remains NOT_VERIFIED_REQUIRES_HUMAN_RECONCILIATION until the human settles it. A lock/malformed source/ambiguous active phase/scope conflict/incompatible definition is not repaired automatically. Dry-run is not migration approval.

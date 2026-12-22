@@ -1,14 +1,9 @@
-# Select next task
+# Select one task · Harness v1.1
 
-1. Locate the plan and task specs. If absent, report that automatic selection is unavailable and ask for an explicit task. Do not generate a roadmap implicitly.
-2. Inspect the authorized target branch and commit, registry and known assignments. Do not assume the current worktree is the integration baseline.
-3. Validate unique IDs, existing dependency IDs and acyclic dependencies. Report malformed plans; do not repair them silently.
-4. Filter to tasks with all dependencies COMPLETED and present in target code. Exclude blocked, assigned and already completed tasks. Respect explicit phase gates; otherwise phases are grouping, not implicit dependencies.
-5. Check declared write scope, shared contracts, migrations and active worktrees. Select by plan priority, then stable task ID as tie-breaker unless the plan specifies another order.
-6. Obtain exclusive assignment using the phase 6 mechanism when available; until then request explicit manual assignment confirmation. If reservation fails, re-read and select again; never race by editing a local checklist.
-7. Load the selected mini-PRD and invoke IMPLEMENTATION. A request to continue authorizes the selected task only, not a chain of subsequent tasks.
+1. Read AGENTS.md, execution protocol and `docs/implementation/COORDINATION.md`.
+2. Run `info`, `status`, `validate`, `ready` and `next` through API 1.1. Stop for uninitialized/migration-required state, incompatible history or unresolved legacy prerequisites. A global ready list is not local worktree availability.
+3. Inspect exact target/observation refs, refined specification, frozen approved policy, dependencies, effective scope and existing linked worktrees. Unrefined/unmapped tasks are ineligible.
+4. With explicit assignment and Git authority, reserve an explicit ID using current `targetCommit`, new requestId, owner and MANUAL/ORCHESTRATED mode. Reservation is atomic; a preview is not ownership. On conflict reread, never edit coordination JSON/SQLite.
+5. Read the returned assignment and revision, then invoke IMPLEMENTATION and matching skills. Do not implement prerequisites or automatically select another task. No branch/worktree/commit/push/merge authority is implied by task selection.
 
-If no task is eligible, report incomplete dependencies, active assignments and blockers. Do not implement a prerequisite or choose a blocked task. Return task ID, baseline, dependency evidence and assignment status.
-
-## Active phase 6 protocol (supersedes provisional reservation instructions)
-Read `docs/implementation/COORDINATION.md`. Use the task CLI for selection, reservation and transitions. No manual checklist state. Unrefined tasks are ineligible. Git mutations still require explicit authorization.
+Executable queries/reservation: `docs/implementation/harness-v1.1/MANUAL.md`.
