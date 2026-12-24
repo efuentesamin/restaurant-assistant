@@ -91,6 +91,10 @@
       "name": "@project/worker-e2e",
       "version": "0.0.1",
     },
+    "libs/shared/kernel": {
+      "name": "@project/shared-kernel",
+      "version": "0.0.1",
+    },
   },
   "packages": {
     "@acemir/cssom": ["@acemir/cssom@0.9.33", "", {}, "sha512-52IMmrBsIsDZLp/KFM+KmaMLJ8GTj113K+iFGFCoOjstZSZbsAxMJE8KYtwao7bz1LsEG810ts1m5wvkVEqPlg=="],
@@ -720,6 +724,8 @@
     "@project/restaurant-portal": ["@project/restaurant-portal@workspace:apps/restaurant-portal"],
 
     "@project/restaurant-portal-e2e": ["@project/restaurant-portal-e2e@workspace:apps/restaurant-portal-e2e"],
+
+    "@project/shared-kernel": ["@project/shared-kernel@workspace:libs/shared/kernel"],
 
     "@project/worker": ["@project/worker@workspace:apps/worker"],
 

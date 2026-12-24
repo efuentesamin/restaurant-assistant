@@ -1,0 +1,19 @@
+{
+    "name": "@project/shared-kernel",
+    "version": "0.0.1",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": {
+            "@project/source": "./src/index.ts",
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "nx": {
+        "tags": [
+            "scope:shared",
+            "type:shared"
+        ]
+    }
+}
