@@ -26,6 +26,9 @@
         },
         {
             "path": "./apps/admin-portal"
+        },
+        {
+            "path": "./libs/shared/kernel"
         }
     ],
     "compilerOptions": {}
